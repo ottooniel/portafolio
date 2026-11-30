@@ -17,7 +17,7 @@ Aprobado por Ottoniel el 2026-11-13. Si hay que cambiar el orden o el alcance de
 - [x] Fase 6 — Contacto + pie
 - [x] Fase 7 — SEO, accesibilidad, og, 404 y pulido
 - [x] Fase 7.1 — Animaciones al hacer scroll
-- [ ] Fase 7.2 — Contenido v6
+- [x] Fase 7.2 — Contenido v6
 - [ ] Fase 7.3 — Rediseño editorial v6
 - [ ] Fase 8 — Despliegue y release v1.0.0
 
@@ -236,7 +236,7 @@ Razón: `CLAUDE.md` exige "vista previa por PR" y revisión visual en cada fase;
   - Orden de proyectos: banguat-mcp, Portal 360, Portal para agentes de campo, Echo, Este portafolio.
   - `SectionHeader`: solo el H2 (sin rótulo `[ 0N ]`).
   - `ProjectRow`: sin número grande ni insignia sobre el medio; categoría en `label` `accent`; etiquetas en `label`; caja del diagrama sin alto mínimo y nota debajo.
-  - Bloque "Cómo está hecho" en la fila Este portafolio; eliminar `HowIWork.tsx` y `.reveal-stagger`.
+  - Bloque "Cómo está hecho" en la fila Este portafolio (antes de mostrarlo, agregar `howItsMade` al tipo `ProjectMeta`); eliminar `HowIWork.tsx` y `.reveal-stagger`.
   - Hero: enlaces de texto GitHub ↗ · LinkedIn ↗ en lugar del botón circular `</>`.
   - Formulario con campos de borde completo (token `field-border`); menú móvil sin números; 404 sin rótulo; pie y fechas sin mono en mayúsculas.
   - Nueva captura `public/portafolio.webp` con el hero v6 (procedimiento en `diseno.md` → Assets).
