@@ -29,7 +29,8 @@ export default function Hero() {
         className="absolute inset-x-0 bottom-0 -z-10 hidden h-40 bg-linear-to-b from-transparent to-bg md:block"
       />
 
-      <div className="site-container pt-[104px] pb-[72px] md:pt-[136px] md:pb-[120px]">
+      {/* En móvil, fondo `bg` al 85 % detrás del texto para que no se lea sobre las líneas del circuito. */}
+      <div className="site-container pt-[104px] pb-[72px] max-md:bg-linear-to-b max-md:from-transparent max-md:to-bg/85 max-md:to-[104px] md:pt-[136px] md:pb-[120px]">
         <h1 id="hero-title" className="type-display text-text">
           {hero.firstName}
           <br />
@@ -43,11 +44,13 @@ export default function Hero() {
         </p>
         <div className="mt-8 flex items-center gap-6 md:mt-10 md:gap-8">
           <Button href={hero.primary.href}>{hero.primary.label}</Button>
-          <TextLink href={hero.secondary.href}>{hero.secondary.label}</TextLink>
+          <TextLink href={hero.secondary.href} standalone>
+            {hero.secondary.label}
+          </TextLink>
         </div>
         <div className="mt-10 flex items-center gap-6 md:mt-14 md:gap-7">
           {socialLinks.map((link) => (
-            <TextLink key={link.href} href={link.href} external className="type-ui text-text-body">
+            <TextLink key={link.href} href={link.href} external standalone className="type-ui text-text-body">
               {link.label}
             </TextLink>
           ))}

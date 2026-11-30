@@ -131,7 +131,7 @@ Criterio de aceptación: en la página principal del sitio construido, el númer
 - Altura mínima 810 px (móvil 760 px).
 - Fondo: `hero_loop.mp4` a pantalla completa, `object-fit: cover`, `object-position: right center` (móvil `78% center`). Atributos `muted autoplay loop playsinline` y póster `hero_poster.webp`. Con `prefers-reduced-motion: reduce`, solo el póster.
 - Contenido alineado a la izquierda (en móvil, anclado abajo), en este orden: H1, subtítulo, frase, botones, fila de GitHub + ubicación.
-- Capa de legibilidad en móvil, con tres paradas (como la maqueta): `rgba(3,10,26,.55)` arriba, `rgba(3,10,26,.2)` al 40 % y `bg` abajo. En escritorio, abajo del hero, desvanecido de 160 px hacia `bg`.
+- Capa de legibilidad en móvil, con tres paradas (como la maqueta): `rgba(3,10,26,.55)` arriba, `rgba(3,10,26,.2)` al 40 % y `bg` abajo. Encima, detrás del bloque de texto, un degradado de transparente a `bg` al 85 % en los primeros 104 px (el padding superior del bloque), que sigue al 85 % hasta abajo: el texto no se lee sobre las líneas del circuito. En escritorio, abajo del hero, desvanecido de 160 px hacia `bg`.
 - Medidas (escritorio ≥ 768 px / móvil). El contenido va dentro del contenedor de 1200 px:
   - Posición: escritorio, centrado en vertical; el padding del contenido es 56 px arriba y 120 px abajo, medido debajo de la barra de 80 px. Móvil: anclado abajo, padding `40px 20px 72px`.
   - H1: Space Grotesk 700, `clamp(52px, 7.2vw, 104px)` (móvil 52 px), `line-height: .98`, tracking −.035em.
@@ -166,11 +166,12 @@ Estructura de cada fila (≥ 1024 px): dos columnas, medio a la izquierda (≈ 5
 **Columna de texto, en orden:**
 1. Categoría en `label`, color `accent` (por ejemplo "Servidor MCP · npm y MCP Registry", "Juego arcade · Build&Play de Open2", "Sitio web", "Caso de estudio"). En los casos de estudio, debajo y en `label` color `text-muted`: "Proyecto privado de cliente, sin demo pública". **Sin número grande** (v6).
 2. H3 (`title-2`).
-3. Proyectos públicos: descripción (`body-lg`, `text-body`) y, con hairline arriba, dos definiciones apiladas: "Arquitectura" (valor en `body`, `text-body`, piezas separadas por ` · `) y "Stack" (valor en `body`, `text`). Casos de estudio: lista de definiciones en cuadrícula de 2 columnas con hairline arriba: Contexto (ancho completo), Mi rol / Qué construí (o Integraciones), Decisión clave (ancho completo, etiqueta en `label` `text-muted` como las demás, texto en `body` peso 500 color `text`) y Stack (ancho completo, valor en `body`). **Sin "Resultado"** (v6). Todas las etiquetas en `label`.
+3. Proyectos públicos: descripción (`body-lg`, `text-body`) y, con hairline arriba, dos definiciones apiladas: "Arquitectura" (valor en `body`, `text-body`, piezas separadas por ` · `) y "Stack" (valor en `body`, `text`). Casos de estudio: lista de definiciones en cuadrícula de 2 columnas con hairline arriba: Contexto (ancho completo), Mi rol / Qué construí, Integraciones si aplica (ancho completo), Decisión clave (ancho completo, etiqueta en `label` `text-muted` como las demás, texto en `body` peso 500 color `text`) y Stack (ancho completo, valor en `body`). **Sin "Resultado"** (v6). Todas las etiquetas en `label`.
 4. Públicos: enlaces de texto con subrayado fino y flecha ↗ ("Repositorio ↗", "npm ↗", "Jugar ↗"), separación 28 px. Casos de estudio: sin enlaces.
 5. Solo en "Este portafolio": bloque **"Cómo está hecho"** (ver abajo).
 
 **Columna de medio:**
+- Desde 1024 px es `position: sticky` con `top: 96px`, alineada arriba: acompaña la lectura cuando la columna de texto es más larga.
 - banguat-mcp: captura 16:10 (`banguat-mcp.webp`), radio 6, borde `line`.
 - Echo: el tráiler vertical (4:5) dentro del marco 16:10 con fondo `#000` y `object-fit: contain`. El fondo del juego es negro, así que las franjas laterales no se notan. `<video muted loop playsinline preload="none" poster="echo_poster.webp">` con `echo_preview.mp4`. Se reproduce solo mientras está en pantalla (IntersectionObserver) y se pausa al salir; con `prefers-reduced-motion: reduce` se queda en el póster. Sin controles ni sonido; el video es decorativo (`aria-hidden="true"`) porque el texto de la fila ya lo describe. En móvil, el marco pasa a 4:5 y el video ocupa todo el ancho.
 - Este portafolio: miniatura 16:10, radio 6, borde `line`, con la captura del hero del sitio construido (`portafolio.webp`, 1296 × 810; ver "Assets"). Se vuelve a tomar al terminar el rediseño v6.
@@ -188,6 +189,7 @@ Estructura de cada fila (≥ 1024 px): dos columnas, medio a la izquierda (≈ 5
 - Columna de texto: bloques separados 20 / 18 px. Categoría → H3: 12 px.
 - Lista de definiciones: hairline arriba con padding superior de 20 / 18 px. Públicos: apiladas con 20 / 18 px entre ellas. Casos de estudio: dos columnas desde 640 px (separación 24 px vertical, 28 px horizontal); en móvil, una sola columna con 20 px entre filas. Etiqueta → valor: 6 px.
 - Enlaces: separación 28 / 24 px, con 4 px extra arriba en escritorio.
+- Código en línea: `white-space: nowrap`, no se parte entre líneas.
 - Caja del diagrama: radio 6, borde `line`, fondo `rgba(255,255,255,.02)`, padding 40 × 32 px (móvil 28 × 16 px). Diagrama centrado; nota a 24 / 20 px debajo, alineada a la izquierda. Nodos con padding 12 × 10 px (móvil 10 × 6 px).
 - Mayúsculas: el texto de cada valor empieza con mayúscula en el propio contenido (no se resuelve con CSS). Las piezas de "Arquitectura" y "Stack" solo llevan mayúscula en la primera pieza de la línea, salvo nombres propios ("Funciones serverless" abre su línea de stack; en "Arquitectura" solo la primera pieza).
 
@@ -205,7 +207,7 @@ HTML y CSS, no imágenes (accesibles y editables).
 
 - Un solo `h1`. HTML semántico: `header`, `nav`, `section` con `id`, `article`, `dl`.
 - Foco visible: contorno blanco de 2 px con desplazamiento de 4 px en enlaces y botones.
-- Áreas táctiles de al menos 44 px (hamburguesa) y 48 px en botones de texto. Los enlaces de texto (nav, pie, menú móvil, "↗") amplían su área de toque a 44 px con un pseudoelemento invisible, sin cambiar su caja ni su aspecto.
+- Áreas táctiles de al menos 44 px (hamburguesa) y 48 px en botones de texto. Los enlaces de texto dentro de la nav, el pie, el menú móvil y los párrafos amplían su área de toque a 44 px con un pseudoelemento invisible, sin cambiar su caja ni su aspecto. Los enlaces de texto sueltos (hero, enlaces de proyecto, pruebas de "Cómo está hecho", GitHub y LinkedIn de Contacto) miden 44 px de alto con `padding-block` de 11 px y el mismo margen negativo, sin mover el layout; su contorno de foco rodea esa caja.
 - Enlace "Saltar al contenido": primer elemento enfocable de la página (antes de la nav), con destino el `main` (`id="contenido"`, `tabIndex={-1}` para que reciba el foco). Oculto hasta recibir foco; con foco aparece arriba a la izquierda, fijo a 16 px del borde, por encima de la nav (`z-index` mayor), con el estilo del botón primario (fondo `text`, texto `bg`, radio 6, Inter 15 px peso 600, padding `12px 20px`) y el contorno de foco blanco de 2 px con 4 px de separación. También en la 404.
 - Iconos decorativos con `aria-hidden="true"`. La foto lleva `alt` ("Retrato de Ottoniel Menéndez"); las miniaturas decorativas, `alt=""`.
 - Movimiento: solo las transiciones de hover (≤ 250 ms), el video del hero, el tráiler de Echo y, al hacer scroll, el revelado y el trazo del hairline de cada sección (ver "Movimiento al hacer scroll"). Los videos y las animaciones de scroll respetan `prefers-reduced-motion: reduce`: con esa preferencia, los videos quedan en su póster y el contenido se muestra estático y completo.

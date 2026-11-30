@@ -26,7 +26,7 @@ export default function Contact() {
           <ul className="mt-6 flex gap-6 md:mt-8 md:gap-7">
             {socialLinks.map((link) => (
               <li key={link.href}>
-                <TextLink href={link.href} external>
+                <TextLink href={link.href} external standalone>
                   {link.label}
                 </TextLink>
               </li>

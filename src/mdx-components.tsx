@@ -3,7 +3,7 @@ import Fact from "@/components/Fact";
 
 const components: MDXComponents = {
   Fact,
-  code: (props) => <code className="type-mono" {...props} />,
+  code: (props) => <code className="type-mono whitespace-nowrap" {...props} />,
 };
 
 export function useMDXComponents(): MDXComponents {
