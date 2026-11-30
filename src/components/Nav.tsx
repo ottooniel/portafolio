@@ -9,7 +9,7 @@ export default function Nav({ overHero = false }: { overHero?: boolean }) {
       {/* Primer elemento enfocable: fuera de pantalla hasta recibir foco; entonces queda sobre la barra. */}
       <a
         href={skipLink.href}
-        className="fixed top-4 left-4 z-60 -translate-y-[200%] rounded-[6px] bg-text px-5 py-3 text-[15px] font-semibold text-bg focus:translate-y-0"
+        className="fixed top-4 left-4 z-60 -translate-y-[200%] rounded-[6px] bg-text px-5 py-3 type-ui font-semibold text-bg focus:translate-y-0"
       >
         {skipLink.label}
       </a>
@@ -25,7 +25,7 @@ export default function Nav({ overHero = false }: { overHero?: boolean }) {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="tap-target text-sm font-medium text-text-muted transition-colors duration-200 hover:text-text motion-reduce:transition-none"
+                    className="tap-target type-ui text-[14px] text-text-muted transition-colors duration-200 hover:text-text motion-reduce:transition-none"
                   >
                     {link.label}
                   </a>

@@ -179,7 +179,8 @@ Estructura de cada fila (≥ 1024 px): dos columnas, medio a la izquierda (≈ 5
 
 **Cómo está hecho (solo en la fila "Este portafolio"):**
 - Después de los enlaces, a 32 / 28 px, un `h4` "Cómo está hecho" en `label` color `text-muted`.
-- Lista de definiciones con hairline arriba de cada fila: a la izquierda el punto en `body` peso 500 color `text` ("Diseño antes de código"); a la derecha, una línea en `body` `text-body` y el enlace de prueba ("Ver docs ↗", "Ver pull requests ↗", "Ver CI ↗") como enlace de texto. Desde 640 px, dos columnas (punto 200 px · detalle); en móvil, el detalle debajo.
+- Lista de definiciones con hairline arriba de cada fila: a la izquierda el punto en `body` peso 500 color `text` ("Diseño antes de código"); a la derecha, una línea en `body` `text-body` y el enlace de prueba ("Ver docs ↗", "Ver pull requests ↗", "Ver CI ↗") como enlace de texto. Desde 640 px, dos columnas (punto 200 px · detalle, separación 20 px); en móvil, el detalle debajo.
+- Medidas (escritorio / móvil): `h4` → lista 12 px; filas con padding 16 / 14 px; punto → detalle en móvil y línea → enlace 6 px.
 - Puntos y enlaces en `contenido.md`. El punto "Historial legible" solo se muestra cuando exista el CHANGELOG y el tag v1.0.0.
 
 **Medidas de las filas (escritorio / móvil):**
@@ -193,7 +194,7 @@ Estructura de cada fila (≥ 1024 px): dos columnas, medio a la izquierda (≈ 5
 ### Diagramas
 HTML y CSS, no imágenes (accesibles y editables).
 
-- Nodos: texto en `mono` (13 / 12 px; en móvil puede bajar a 11 px para que quepan los tres en fila), borde 1 px `line-strong`, radio 4, sin relleno, centrados.
+- Nodos: texto en `mono` (13 / 12 px), borde 1 px `line-strong`, radio 4, sin relleno, centrados.
 - Conectores: líneas de 1 px `rgba(255,255,255,.3)`; 32 px horizontales (14 px en móvil). Una línea vertical de 40 px (28 px en móvil) baja del nodo central al nodo de datos.
 - El nodo de datos (HubDB) es el único con borde `accent`, al 46 % del ancho (62 % en móvil). En el portal de campo, el nodo central ("Portal responsive") lleva borde `rgba(255,255,255,.55)` para marcarlo.
 - Portal 360: Pantallas HubL → Funciones serverless → API de HubSpot; debajo, HubDB · formularios dinámicos.

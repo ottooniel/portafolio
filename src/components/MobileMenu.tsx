@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { name, navLinks, social } from "@/content/site";
+import { name, navLinks, social, socialLinks } from "@/content/site";
 
 // Menú móvil sobre <dialog> con showModal(): el navegador atrapa el foco, cierra con Esc
 // y devuelve el foco a la hamburguesa al cerrar.
@@ -37,7 +37,7 @@ export default function MobileMenu() {
         className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-bg p-0 text-text md:hidden"
       >
         <div className="flex h-16 items-center justify-between border-b border-white/8 px-5">
-          <Link href="/" onClick={close} className="tap-target font-display text-[17px] font-semibold">
+          <Link href="/" onClick={close} className="tap-target type-wordmark">
             {name}
           </Link>
           <button
@@ -52,30 +52,24 @@ export default function MobileMenu() {
         </div>
 
         <nav aria-label="Principal">
-          <ol className="px-5 pt-8">
-            {navLinks.map((link, i) => (
+          <ul className="px-5 pt-8">
+            {navLinks.map((link) => (
               <li key={link.href} className="border-t border-line last:border-b">
-                <a href={link.href} onClick={close} className="flex items-baseline gap-4 py-5">
-                  <span className="font-mono text-[11px] font-medium text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-display text-[32px] leading-none font-semibold">{link.label}</span>
+                <a href={link.href} onClick={close} className="type-title-2 block py-5 leading-none">
+                  {link.label}
                 </a>
               </li>
             ))}
-          </ol>
+          </ul>
         </nav>
 
         <div className="flex flex-col gap-4 px-5 pt-6 pb-10">
           {/* El área de toque del correo sube 8 px para no pisar la de los enlaces de abajo. */}
-          <a href={`mailto:${social.email}`} className="tap-target text-base font-medium after:-mt-2">
+          <a href={`mailto:${social.email}`} className="tap-target type-body after:-mt-2">
             {social.email}
           </a>
-          <div className="flex gap-6 font-mono text-xs font-medium tracking-[0.08em] text-text-muted">
-            {[
-              ["GITHUB", social.github],
-              ["LINKEDIN", social.linkedin],
-            ].map(([label, href]) => (
+          <div className="type-ui flex gap-6 text-text-muted">
+            {socialLinks.map(({ label, href }) => (
               <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="tap-target hover:text-text">
                 {label}
                 <span aria-hidden="true"> ↗</span>

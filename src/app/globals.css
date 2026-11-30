@@ -17,6 +17,7 @@
   --color-line: rgba(255, 255, 255, 0.1);
   --color-line-strong: rgba(255, 255, 255, 0.22);
   --color-outline-num: rgba(255, 255, 255, 0.3);
+  --color-field-border: rgba(255, 255, 255, 0.38);
   --color-danger: #ff7a7a;
   --color-white: #ffffff;
   --color-black: #000000;
@@ -116,21 +117,144 @@
   }
 }
 
-/* Números grandes solo trazo (proyectos, 404). Dentro de una fila (.group), el trazo pasa a `accent` en hover. */
+/* "404" solo trazo. */
 @utility text-outline {
   color: transparent;
   -webkit-text-stroke: 1px var(--color-outline-num);
-  transition: -webkit-text-stroke-color 250ms;
+}
 
-  :where(.group):hover & {
-    -webkit-text-stroke-color: var(--color-accent);
+/*
+ * Escala tipográfica cerrada (diseno.md → Tipografía): 10 estilos y dos excepciones. El color va aparte.
+ * Móvil por defecto y escritorio desde 768 px.
+ */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(52px, 7.2vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+@utility type-title-1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+
+  @media (width >= 48rem) {
+    font-size: 48px;
+  }
+}
+
+@utility type-title-2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+
+  @media (width >= 48rem) {
+    font-size: 32px;
+  }
+}
+
+@utility type-title-3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.4;
+
+  @media (width >= 48rem) {
+    font-size: 22px;
+  }
+}
+
+@utility type-body-lg {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
+
+  @media (width >= 48rem) {
+    font-size: 18px;
+  }
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.6;
+
+  @media (width >= 48rem) {
+    font-size: 16px;
+  }
+}
+
+/* En la nav y el pie baja a 14 px; en botones sube a peso 600. */
+@utility type-ui {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@utility type-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+@utility type-small {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@utility type-mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.6;
+
+  @media (width >= 48rem) {
+    font-size: 13px;
+  }
+}
+
+/* Excepción: subtítulo del hero. */
+@utility type-hero-subtitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+
+  @media (width >= 48rem) {
+    font-size: clamp(26px, 3vw, 40px);
+  }
+}
+
+/* Excepción: nombre en la barra y en el menú móvil. */
+@utility type-wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: -0.035em;
+
+  @media (width >= 48rem) {
+    font-size: 18px;
   }
 }
 
 /*
  * Movimiento al hacer scroll, solo con CSS y sobre opacity/transform.
  * Sin soporte de scroll-driven animations o con movimiento reducido, todo queda estático y visible.
- * `reveal`: fundido y 24 px hacia arriba al entrar. `--i` retrasa cada hijo de `reveal-stagger`.
+ * `reveal`: fundido y 24 px hacia arriba al entrar.
  * `section-line`: el hairline superior de la sección se dibuja de izquierda a derecha.
  */
 @keyframes reveal {
@@ -146,9 +270,6 @@
   }
 }
 
-.reveal {
-  --i: 0;
-}
 
 .section-line {
   position: relative;
@@ -168,7 +289,7 @@
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry calc(var(--i) * 8%) cover calc(25% + var(--i) * 8%);
+      animation-range: entry 0% cover 25%;
     }
 
     /* El ::before mide 1 px: su línea de tiempo es la de la sección completa. */
@@ -184,17 +305,3 @@
   }
 }
 
-/* Desde 1280 px la cuadrícula tiene 4 columnas; con menos, el retraso no corresponde a una fila. */
-@media (width >= 80rem) {
-  .reveal-stagger > .reveal:nth-child(2) {
-    --i: 1;
-  }
-
-  .reveal-stagger > .reveal:nth-child(3) {
-    --i: 2;
-  }
-
-  .reveal-stagger > .reveal:nth-child(4) {
-    --i: 3;
-  }
-}

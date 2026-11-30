@@ -14,7 +14,7 @@ export default function NotFoundPath() {
   if (!path) return null;
 
   return (
-    <p className="mt-4 w-fit max-w-full rounded-[4px] border border-line px-3 py-[9px] font-mono text-xs font-medium wrap-anywhere text-text-muted md:mt-5 md:px-3.5 md:py-2.5 md:text-[13px]">
+    <p className="mt-4 w-fit max-w-full rounded-[4px] border border-line px-3 py-[9px] type-mono wrap-anywhere text-text-muted md:mt-5 md:px-3.5 md:py-2.5">
       GET <span className="text-text">{path}</span> → 404
     </p>
   );

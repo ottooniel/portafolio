@@ -1,37 +1,22 @@
 import Image from "next/image";
-import { diagramNote, type ProjectMeta } from "@/content/projects";
+import { diagramNote, type HowItsMade as HowItsMadeData, type ProjectMeta } from "@/content/projects";
 import EchoTrailer from "./EchoTrailer";
+import Fact from "./Fact";
 import FlowDiagram from "./FlowDiagram";
 import TextLink from "./TextLink";
 
-const monoLabel = "font-mono text-[11px] font-medium tracking-[0.14em] uppercase";
-
-// Insignia sobre el medio, igual en el tráiler, la miniatura y los diagramas.
-function MediaBadge({ children }: { children: string }) {
-  return (
-    <span className="absolute top-3.5 left-3.5 rounded-[3px] bg-bg/85 px-2.5 py-[5px] font-mono text-[11px] font-medium tracking-[0.1em] text-text-body uppercase">
-      {children}
-    </span>
-  );
-}
-
-function Media({ meta }: { meta: ProjectMeta }) {
-  const { media, mediaLabel } = meta;
-
+function Media({ media }: { media: ProjectMeta["media"] }) {
   if (media.type === "diagram") {
     return (
-      <div className="relative flex items-center rounded-[6px] border border-line bg-white/2 px-4 pt-10 pb-11 md:min-h-[420px] md:px-12 md:py-14">
-        <MediaBadge>{mediaLabel}</MediaBadge>
+      <div className="rounded-[6px] border border-line bg-white/2 px-4 py-7 md:px-8 md:py-10">
         <FlowDiagram nodes={media.nodes} data={media.data} emphasizeCenter={media.emphasizeCenter} />
-        <p className="absolute bottom-3.5 left-4 font-mono text-[9px] font-medium tracking-[0.1em] text-text-muted uppercase md:bottom-4 md:left-12 md:text-[10px] md:tracking-[0.12em]">
-          {diagramNote}
-        </p>
+        <p className="type-small mt-5 text-text-muted md:mt-6">{diagramNote}</p>
       </div>
     );
   }
 
   return (
-    <div className="relative overflow-hidden rounded-[6px] border border-line">
+    <div className="overflow-hidden rounded-[6px] border border-line">
       {media.type === "trailer" ? (
         <div className="aspect-[4/5] bg-black md:aspect-[16/10]">
           <EchoTrailer />
@@ -47,57 +32,68 @@ function Media({ meta }: { meta: ProjectMeta }) {
           className="aspect-[16/10] w-full object-cover object-right"
         />
       )}
-      <MediaBadge>{mediaLabel}</MediaBadge>
+    </div>
+  );
+}
+
+// Prueba de cómo se construyó el sitio: cada punto enlaza a su evidencia.
+function HowItsMade({ title, items }: HowItsMadeData) {
+  return (
+    <div className="mt-2.5 md:mt-3">
+      <h4 className="type-label text-text-muted">{title}</h4>
+      <dl className="mt-3">
+        {items.map((item) => (
+          <div key={item.title} className="border-t border-line py-[14px] sm:grid sm:grid-cols-[200px_1fr] sm:gap-5 md:py-4">
+            <dt className="type-body font-medium text-text">{item.title}</dt>
+            <dd className="type-body mt-1.5 sm:mt-0">
+              <p>{item.text}</p>
+              <p className="mt-1.5">
+                <TextLink href={item.link.href} external>
+                  {item.link.label}
+                </TextLink>
+              </p>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
 
 export default function ProjectRow({ meta, children }: { meta: ProjectMeta; children: React.ReactNode }) {
-  const titleId = `proyecto-${meta.number}`;
+  const titleId = `proyecto-${meta.title.toLowerCase().replaceAll(" ", "-")}`;
   const stack = meta.stack.join(" · ");
 
   return (
     <article
       aria-labelledby={titleId}
-      className="reveal group grid gap-[18px] border-t border-line py-12 md:gap-12 md:py-[72px] lg:grid-cols-[55fr_45fr] lg:items-start xl:gap-[72px]"
+      className="reveal grid gap-6 border-t border-line py-12 md:gap-8 md:py-[72px] lg:grid-cols-[55fr_45fr] lg:items-start lg:gap-12 xl:gap-[72px]"
     >
-      <Media meta={meta} />
+      <Media media={meta.media} />
 
       {/* Todos los bloques de la columna de texto van separados 20 px (18 en móvil). */}
       <div className="flex flex-col gap-[18px] md:gap-5">
-        <div className="flex items-end gap-4 md:gap-5">
-          <span
-            aria-hidden="true"
-            className="text-outline mt-1.5 font-display text-[56px] leading-[0.8] font-semibold md:mt-0 md:text-7xl"
-          >
-            {meta.number}
-          </span>
-          <p className="font-mono text-[11px] leading-normal font-medium tracking-[0.12em] text-accent uppercase">
+        <div className="flex flex-col gap-3">
+          <p className="type-label text-accent">
             {meta.tag}
-            {meta.note && (
-              <span className="mt-1.5 block tracking-normal normal-case text-text-muted">{meta.note}</span>
-            )}
+            {meta.note && <span className="mt-1.5 block text-text-muted">{meta.note}</span>}
           </p>
+          <h3 id={titleId} className="type-title-2 text-text">
+            {meta.title}
+          </h3>
         </div>
-
-        <h3
-          id={titleId}
-          className="font-display text-[30px] leading-[1.05] font-semibold tracking-[-0.03em] text-text md:text-4xl"
-        >
-          {meta.title}
-        </h3>
 
         {meta.kind === "public" ? (
           <>
-            <div className="text-base leading-[1.65] md:text-[17px]">{children}</div>
+            <div className="type-body-lg">{children}</div>
             <dl className="flex flex-col gap-[18px] border-t border-line pt-[18px] md:gap-5 md:pt-5">
               <div>
-                <dt className={`text-text-muted ${monoLabel}`}>Arquitectura</dt>
-                <dd className="mt-2 text-[15px] leading-[1.65]">{meta.architecture.join(" · ")}</dd>
+                <dt className="type-label text-text-muted">Arquitectura</dt>
+                <dd className="type-body mt-1.5">{meta.architecture.join(" · ")}</dd>
               </div>
               <div>
-                <dt className={`text-text-muted ${monoLabel}`}>Stack</dt>
-                <dd className="mt-2 text-[15px] text-text md:text-base">{stack}</dd>
+                <dt className="type-label text-text-muted">Stack</dt>
+                <dd className="type-body mt-1.5 text-text">{stack}</dd>
               </div>
             </dl>
             <div className="flex flex-wrap gap-6 md:mt-1 md:gap-7">
@@ -107,14 +103,15 @@ export default function ProjectRow({ meta, children }: { meta: ProjectMeta; chil
                 </TextLink>
               ))}
             </div>
+            {meta.howItsMade && <HowItsMade {...meta.howItsMade} />}
           </>
         ) : (
-          <>
-            <dl className="grid gap-5 border-t border-line pt-[18px] sm:grid-cols-2 sm:gap-x-7 sm:gap-y-6 md:pt-5">
-              {children}
-            </dl>
-            <p className="font-mono text-xs leading-[1.7] text-text-muted">{stack}</p>
-          </>
+          <dl className="grid gap-5 border-t border-line pt-[18px] sm:grid-cols-2 sm:gap-x-7 sm:gap-y-6 md:pt-5">
+            {children}
+            <Fact label="Stack" wide>
+              {stack}
+            </Fact>
+          </dl>
         )}
       </div>
     </article>

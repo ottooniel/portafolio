@@ -17,16 +17,16 @@ type Copy = {
   error: { label: string; text: [string, string] };
 };
 
-const labelClass = "font-mono text-[11px] font-medium tracking-[0.14em] uppercase";
-// Sin caja: solo la línea inferior, que pasa a `accent` con foco (es el indicador de foco del campo).
+// Con foco, borde y sombra en `accent` (2 px visibles): es el indicador de foco del campo.
+// 16 px también en móvil: con menos, iOS hace zoom. `outline-hidden` conserva el contorno en colores forzados.
 const fieldClass =
-  "w-full rounded-none border-b border-line-strong bg-transparent text-base text-text outline-none transition-colors duration-200 focus:border-accent motion-reduce:transition-none md:text-[17px]";
+  "type-body w-full rounded-[6px] border border-field-border bg-white/2 px-4 text-[16px] text-text outline-hidden transition-[border-color,box-shadow] duration-200 focus:border-accent focus:shadow-[0_0_0_1px_var(--accent)] motion-reduce:transition-none";
 
 export default function ContactForm({ copy, mailto }: { copy: Copy; mailto: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const sending = status === "sending";
-  // Mientras se envía, el campo entero (etiqueta y línea incluidas) se atenúa.
-  const groupClass = `flex flex-col gap-1.5 transition-opacity duration-200 motion-reduce:transition-none ${sending ? "opacity-60" : ""}`;
+  // Mientras se envía, el campo entero (etiqueta y caja incluidas) se atenúa.
+  const groupClass = `flex flex-col gap-2 transition-opacity duration-200 motion-reduce:transition-none ${sending ? "opacity-60" : ""}`;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,7 +53,7 @@ export default function ContactForm({ copy, mailto }: { copy: Copy; mailto: stri
     <form onSubmit={handleSubmit} aria-busy={sending} className="relative">
       <div className="flex flex-col gap-7 md:gap-8">
         <div className={groupClass}>
-          <label htmlFor="contact-name" className={`${labelClass} text-text-muted`}>
+          <label htmlFor="contact-name" className="type-label text-text-body">
             {copy.name}
           </label>
           <input
@@ -63,11 +63,11 @@ export default function ContactForm({ copy, mailto }: { copy: Copy; mailto: stri
             autoComplete="name"
             required
             readOnly={sending}
-            className={`${fieldClass} h-[52px]`}
+            className={`${fieldClass} h-12`}
           />
         </div>
         <div className={groupClass}>
-          <label htmlFor="contact-email" className={`${labelClass} text-text-muted`}>
+          <label htmlFor="contact-email" className="type-label text-text-body">
             {copy.email}
           </label>
           <input
@@ -77,11 +77,11 @@ export default function ContactForm({ copy, mailto }: { copy: Copy; mailto: stri
             autoComplete="email"
             required
             readOnly={sending}
-            className={`${fieldClass} h-[52px]`}
+            className={`${fieldClass} h-12`}
           />
         </div>
         <div className={groupClass}>
-          <label htmlFor="contact-message" className={`${labelClass} text-text-muted`}>
+          <label htmlFor="contact-message" className="type-label text-text-body">
             {copy.message}
           </label>
           <textarea
@@ -89,7 +89,7 @@ export default function ContactForm({ copy, mailto }: { copy: Copy; mailto: stri
             name="message"
             required
             readOnly={sending}
-            className={`${fieldClass} block min-h-[120px] resize-y pt-3.5 leading-[1.6] md:min-h-32`}
+            className={`${fieldClass} block min-h-[120px] resize-y py-3.5 md:min-h-32`}
           />
         </div>
         {/* Trampa para bots: fuera de pantalla, sin foco y oculta a lectores de pantalla. */}
@@ -124,10 +124,10 @@ export default function ContactForm({ copy, mailto }: { copy: Copy; mailto: stri
       <div role="status" aria-live="polite">
         {(status === "sent" || status === "error") && (
           <div className={`mt-7 border-t pt-5 md:mt-8 ${status === "sent" ? "border-line" : "border-danger/35"}`}>
-            <p className={`${labelClass} ${status === "sent" ? "text-accent" : "text-danger"}`}>
+            <p className={`type-label ${status === "sent" ? "text-accent" : "text-danger"}`}>
               {copy[status].label}
             </p>
-            <p className="mt-2 text-base leading-[1.6] text-text">
+            <p className="type-body mt-2 text-text">
               {status === "sent" ? (
                 copy.sent.text
               ) : (
