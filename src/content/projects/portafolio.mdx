@@ -12,6 +12,27 @@ export const meta = {
   ],
   stack: ["Next.js", "TypeScript", "Tailwind", "GitHub Actions"],
   links: [{ label: "Repositorio", href: "https://github.com/ottooniel/portafolio" }],
+  // "Historial legible" se agrega cuando existan el CHANGELOG y el tag v1.0.0 (fase 8).
+  howItsMade: {
+    title: "Cómo está hecho",
+    items: [
+      {
+        title: "Diseño antes de código",
+        text: "Empezó como maqueta y una especificación escrita antes de programar.",
+        link: { label: "Ver docs", href: "https://github.com/ottooniel/portafolio/tree/main/docs" },
+      },
+      {
+        title: "Ramas cortas y PR",
+        text: "Cada cambio entra a main por pull request, aunque trabaje solo.",
+        link: { label: "Ver pull requests", href: "https://github.com/ottooniel/portafolio/pulls?q=is%3Apr+is%3Amerged" },
+      },
+      {
+        title: "CI en cada cambio",
+        text: "Lint, typecheck, build y Lighthouse antes de integrar.",
+        link: { label: "Ver CI", href: "https://github.com/ottooniel/portafolio/actions/workflows/ci.yml" },
+      },
+    ],
+  },
 };
 
 Sitio estático con contenido en MDX, CI con lint, typecheck, build y Lighthouse, y vista previa por PR.

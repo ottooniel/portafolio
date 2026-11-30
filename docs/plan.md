@@ -17,7 +17,7 @@ Aprobado por Ottoniel el 2026-11-13. Si hay que cambiar el orden o el alcance de
 - [x] Fase 6 — Contacto + pie
 - [x] Fase 7 — SEO, accesibilidad, og, 404 y pulido
 - [x] Fase 7.1 — Animaciones al hacer scroll
-- [ ] Fase 7.2 — Contenido v6
+- [x] Fase 7.2 — Contenido v6
 - [ ] Fase 7.3 — Rediseño editorial v6
 - [ ] Fase 8 — Despliegue y release v1.0.0
 

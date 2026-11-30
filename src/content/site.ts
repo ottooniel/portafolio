@@ -5,7 +5,7 @@ export const name = "Ottoniel Menéndez";
 export const meta = {
   title: "Ottoniel Menéndez | Full Stack Developer",
   description:
-    "Portafolio de Ottoniel Menéndez, Full Stack Developer en Guatemala. Proyectos con React, Node.js, MongoDB y MySQL.",
+    "Portafolio de Ottoniel Menéndez, Full Stack Developer en Guatemala. Portales web para el sector financiero sobre HubSpot CMS y proyectos propios que conectan agentes de IA con datos de Guatemala.",
 };
 
 export const social = {
@@ -33,15 +33,11 @@ export const hero = {
   lastName: "Menéndez",
   role: "Full Stack Developer",
   phrase: [
-    "Construyo aplicaciones web de punta a punta: interfaces en ",
-    { em: "React" },
-    ", APIs en ",
-    { em: "Node.js" },
-    " y datos en ",
-    { em: "MongoDB" },
-    " y ",
-    { em: "MySQL" },
-    ".",
+    "Construyo portales web para el ",
+    { em: "sector financiero" },
+    " sobre HubSpot CMS. En mis proyectos propios conecto ",
+    { em: "agentes de IA" },
+    " con datos de Guatemala.",
   ] satisfies RichText,
   primary: { label: "Ver proyectos", href: "/#proyectos" },
   secondary: { label: "Contactar", href: "/#contacto" },
@@ -54,14 +50,14 @@ export const about = {
   header: { number: "01", label: "Perfil", title: "Sobre mí" },
   photoAlt: "Retrato de Ottoniel Menéndez",
   paragraphs: [
-    "Soy desarrollador full stack. Construyo portales web para el sector financiero sobre HubSpot CMS, con JavaScript, funciones serverless y datos en HubDB.",
+    "Soy desarrollador full stack. En el trabajo construyo portales sobre HubSpot CMS con JavaScript, funciones serverless y datos en HubDB. En mis proyectos propios uso React, Next.js, Node.js y TypeScript.",
     "Me gusta cuidar el producto completo: desde la pantalla que usa el agente hasta cómo el área de negocio puede cambiarla sin tocar código.",
   ],
   // `link` va antes del valor, como enlace externo.
   facts: [
-    { label: "UBICACIÓN", value: "Guatemala" },
-    { label: "ESTUDIOS", value: "UMG (en curso)" },
-    { label: "TRABAJO", link: { label: "NIU Solutions", href: niuUrl }, value: "desde dic. 2024" },
+    { label: "Ubicación", value: "Guatemala" },
+    { label: "Estudios", value: "UMG (en curso)" },
+    { label: "Trabajo",link: { label: "NIU Solutions", href: niuUrl }, value: "desde dic. 2024" },
   ],
 };
 
@@ -90,7 +86,7 @@ export const howIWork = {
 export const experience = {
   header: { number: "03", label: "Trayectoria", title: "Experiencia" },
   job: {
-    dates: "dic. 2024 — Actualidad",
+    dates: "dic. 2024 – actualidad",
     mode: "Híbrido",
     role: "Ingeniero de software",
     company: "NIU Solutions",
@@ -142,8 +138,8 @@ export const stack = {
 };
 
 export const contact = {
-  header: { number: "05", label: "Contacto", title: "¿Tienes un proyecto o una oportunidad?" },
-  text: "Escríbeme y te respondo lo antes posible.",
+  header: { number: "05", label: "Contacto", title: "Contacto" },
+  text: "Para una oportunidad de trabajo o un proyecto, escríbeme con el formulario o al correo.",
   form: {
     name: "Nombre",
     email: "Correo",
