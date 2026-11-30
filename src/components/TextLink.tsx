@@ -3,7 +3,7 @@
 export default function TextLink({
   href,
   external = false,
-  className = "text-[15px] font-medium text-text",
+  className = "type-ui text-text",
   children,
 }: {
   href: string;

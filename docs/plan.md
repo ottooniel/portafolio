@@ -18,7 +18,7 @@ Aprobado por Ottoniel el 2026-11-13. Si hay que cambiar el orden o el alcance de
 - [x] Fase 7 — SEO, accesibilidad, og, 404 y pulido
 - [x] Fase 7.1 — Animaciones al hacer scroll
 - [x] Fase 7.2 — Contenido v6
-- [ ] Fase 7.3 — Rediseño editorial v6
+- [x] Fase 7.3 — Rediseño editorial v6
 - [ ] Fase 8 — Despliegue y release v1.0.0
 
 ## Reglas comunes a todas las fases
@@ -242,7 +242,7 @@ Razón: `CLAUDE.md` exige "vista previa por PR" y revisión visual en cada fase;
   - Nueva captura `public/portafolio.webp` con el hero v6 (procedimiento en `diseno.md` → Assets).
 - **No entra:** colores, video del hero, nuevas secciones, inglés, quitar el `noindex`.
 - **Rama / PR:** `feat/rediseno-v6` · `feat: aplicar rediseño editorial v6`
-- **Archivos:** `src/app/globals.css`, `src/app/not-found.tsx`, `src/components/{SectionHeader,Section,Hero,About,ProjectRow,Projects,FlowDiagram,Fact,Experience,Stack,Contact,ContactForm,MobileMenu,Footer}.tsx`, eliminar `HowIWork.tsx`, `src/content/site.ts`, `src/content/projects/index.ts`, `src/content/projects/{banguat-mcp,echo,portafolio,portal-360,portal-campo}.mdx`, `public/portafolio.webp`; `docs/plan.md`.
+- **Archivos:** `src/app/globals.css`, `src/app/not-found.tsx`, `src/mdx-components.tsx`, `src/components/{SectionHeader,Hero,About,ProjectRow,Projects,FlowDiagram,Fact,Experience,Stack,Contact,ContactForm,MobileMenu,Footer,Button,TextLink,Nav,NavBrand,NotFoundPath}.tsx`, eliminar `HowIWork.tsx`, `src/content/site.ts`, `src/content/projects/index.ts`, `src/content/projects/{banguat-mcp,echo,portafolio,portal-360,portal-campo}.mdx`, `public/portafolio.webp`; `docs/plan.md`.
 - **Criterios de aceptación:**
   - No queda en el sitio ningún `[ 0N ]`, número de proyecto de trazo, insignia `0N / NOMBRE` ni texto en mono con mayúsculas forzadas (`grep` de `uppercase` y `tracking-[.1` en `src/`).
   - El orden de proyectos sale de `index.ts`, no del orden de importación.

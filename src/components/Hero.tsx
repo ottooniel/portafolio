@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { hero, social } from "@/content/site";
+import { hero, socialLinks } from "@/content/site";
 import Button from "./Button";
 import HeroVideo from "./HeroVideo";
 import RichText from "./RichText";
@@ -30,40 +30,29 @@ export default function Hero() {
       />
 
       <div className="site-container pt-[104px] pb-[72px] md:pt-[136px] md:pb-[120px]">
-        <h1
-          id="hero-title"
-          className="font-display text-[clamp(52px,7.2vw,104px)] leading-[0.98] font-bold tracking-[-0.035em] text-text"
-        >
+        <h1 id="hero-title" className="type-display text-text">
           {hero.firstName}
           <br />
           {hero.lastName}
         </h1>
-        <p className="mt-4 font-display text-2xl leading-[1.1] font-semibold tracking-[-0.03em] text-text-muted md:mt-5 md:text-[clamp(26px,3vw,40px)]">
+        <p className="type-hero-subtitle mt-4 text-text-muted md:mt-5">
           {hero.role}
         </p>
-        <p className="mt-[22px] max-w-[520px] text-base leading-[1.65] md:mt-7 md:text-lg">
+        <p className="type-body-lg mt-[22px] max-w-[520px] md:mt-7">
           <RichText parts={hero.phrase} />
         </p>
         <div className="mt-8 flex items-center gap-6 md:mt-10 md:gap-8">
           <Button href={hero.primary.href}>{hero.primary.label}</Button>
           <TextLink href={hero.secondary.href}>{hero.secondary.label}</TextLink>
         </div>
-        <div className="mt-10 flex items-center gap-4 md:mt-14 md:gap-5">
-          <a
-            href={social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub de Ottoniel (abre en una pestaña nueva)"
-            className="flex size-11 items-center justify-center rounded-full border border-white/18 text-text transition-colors duration-200 hover:border-accent motion-reduce:transition-none"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[18px] fill-none stroke-current stroke-2">
-              <path d="M8 8l-4 4 4 4M16 8l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
-          <span aria-hidden="true" className="h-6 w-px bg-white/18" />
-          <span className="font-mono text-xs font-normal tracking-[0.08em] text-text-muted">
-            {hero.location}
-          </span>
+        <div className="mt-10 flex items-center gap-6 md:mt-14 md:gap-7">
+          {socialLinks.map((link) => (
+            <TextLink key={link.href} href={link.href} external className="type-ui text-text-body">
+              {link.label}
+            </TextLink>
+          ))}
+          <span aria-hidden="true" className="h-4 w-px bg-white/18" />
+          <span className="type-label text-text-muted">{hero.location}</span>
         </div>
       </div>
     </section>

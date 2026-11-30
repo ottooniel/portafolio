@@ -9,29 +9,32 @@ export type ProjectMedia =
   | { type: "image"; src: string; width: number; height: number }
   | { type: "diagram"; nodes: [string, string, string]; data: string; emphasizeCenter?: boolean };
 
+export type HowItsMade = {
+  title: string;
+  items: { title: string; text: string; link: { label: string; href: string } }[];
+};
+
 // Públicos: el cuerpo del MDX es la descripción. Casos de estudio: el cuerpo son <Fact> (lista de definiciones).
 export type ProjectMeta = {
-  number: string;
   title: string;
-  mediaLabel: string;
   tag: string;
   note?: string;
   media: ProjectMedia;
   stack: string[];
 } & (
-  | { kind: "public"; architecture: string[]; links: { label: string; href: string }[] }
+  | { kind: "public"; architecture: string[]; links: { label: string; href: string }[]; howItsMade?: HowItsMade }
   | { kind: "case" }
 );
 
-export const projectsHeader = { number: "02", label: "Trabajo seleccionado", title: "Proyectos" };
+export const projectsTitle = "Proyectos";
 
 export const diagramNote = "Diagrama simplificado, sin datos del cliente";
 
 // Orden de las filas.
 export const projects = [
-  { meta: echo, Body: Echo },
   { meta: banguatMcp, Body: BanguatMcp },
-  { meta: portafolio, Body: Portafolio },
   { meta: portal360, Body: Portal360 },
   { meta: portalCampo, Body: PortalCampo },
+  { meta: echo, Body: Echo },
+  { meta: portafolio, Body: Portafolio },
 ];

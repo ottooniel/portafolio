@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { about } from "@/content/site";
-import HowIWork from "./HowIWork";
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 import TextLink from "./TextLink";
@@ -11,7 +10,7 @@ export default function About() {
   return (
     <Section id="sobre-mi">
       <div className="lg:grid lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-24">
-        <SectionHeader id="sobre-mi-title" className="mb-8 lg:col-start-2 lg:mb-9" {...about.header} />
+        <SectionHeader id="sobre-mi-title" className="mb-8 lg:col-start-2 lg:mb-9" title={about.title} />
         <Image
           src="/hs_glasses.webp"
           alt={about.photoAlt}
@@ -25,7 +24,7 @@ export default function About() {
           {about.paragraphs.map((text, i) => (
             <p
               key={i}
-              className="max-w-[620px] text-base leading-[1.7] not-first:mt-[18px] md:text-[19px] md:not-first:mt-5"
+              className="type-body-lg max-w-[620px] leading-[1.7] not-first:mt-[18px] md:not-first:mt-5"
             >
               {text}
             </p>
@@ -33,10 +32,10 @@ export default function About() {
           <dl className="mt-10 max-w-[620px] border-b border-line md:mt-12">
             {about.facts.map((fact) => (
               <div key={fact.label} className="flex items-baseline gap-4 border-t border-line py-[14px] md:gap-6 md:py-4">
-                <dt className="w-[104px] shrink-0 font-mono text-[11px] font-medium tracking-[0.14em] text-text-muted md:w-[140px]">
+                <dt className="type-label w-[104px] shrink-0 text-text-muted md:w-[140px]">
                   {fact.label}
                 </dt>
-                <dd className="text-[15px] text-text md:text-base">
+                <dd className="type-body text-text">
                   {fact.link && (
                     <>
                       <TextLink href={fact.link.href} external className="text-text">
@@ -51,7 +50,6 @@ export default function About() {
           </dl>
         </div>
       </div>
-      <HowIWork />
     </Section>
   );
 }

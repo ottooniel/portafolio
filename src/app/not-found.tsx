@@ -31,19 +31,14 @@ export default function NotFound() {
         <main id="contenido" tabIndex={-1} className="site-container outline-none flex flex-1 flex-col justify-end pt-10 pb-12 md:justify-center md:pt-[72px] md:pb-24">
           <p
             aria-hidden="true"
-            className="text-outline font-display text-[132px] leading-[0.8] font-semibold tracking-[-0.04em] md:text-[clamp(140px,17vw,240px)]"
+            className="type-display text-outline text-[132px] leading-[0.8] md:text-[clamp(140px,17vw,240px)]"
           >
             {notFound.number}
           </p>
-          <p className="mt-9 font-mono text-[11px] font-medium tracking-[0.14em] whitespace-pre text-text-muted uppercase md:mt-12">
-            <span className="text-accent">[ {notFound.number} ]</span>
-            {"  "}
-            {notFound.label}
-          </p>
-          <h1 className="mt-4 font-display text-[38px] leading-[1.02] font-bold tracking-[-0.035em] text-text md:mt-5 md:text-[clamp(40px,4.4vw,64px)] md:leading-none">
+          <h1 className="type-title-1 mt-8 text-text md:mt-10">
             {notFound.title}
           </h1>
-          <p className="mt-[18px] max-w-[480px] text-base leading-[1.6] md:mt-6 md:text-lg md:leading-[1.65]">
+          <p className="type-body-lg mt-[18px] max-w-[480px] leading-[1.6] md:mt-6 md:leading-[1.65]">
             {notFound.text}
           </p>
           <NotFoundPath />
@@ -64,7 +59,7 @@ export default function NotFound() {
 
         <footer className="hidden border-t border-line md:block">
           {/* El año queda fijo en el HTML al hacer el build. */}
-          <p className="site-container py-8 font-mono text-xs font-medium tracking-[0.06em] text-text-muted">
+          <p className="type-small site-container py-8 text-text-muted">
             © {new Date().getFullYear()} {name}
           </p>
         </footer>

@@ -14,6 +14,11 @@ export const social = {
   email: "ottonielm64@gmail.com",
 };
 
+export const socialLinks = [
+  { label: "GitHub", href: social.github },
+  { label: "LinkedIn", href: social.linkedin },
+];
+
 // El destino es el <main> de cada página.
 export const skipLink = { label: "Saltar al contenido", href: "#contenido" };
 
@@ -47,7 +52,7 @@ export const hero = {
 const niuUrl = "https://niu.solutions/";
 
 export const about = {
-  header: { number: "01", label: "Perfil", title: "Sobre mí" },
+  title: "Sobre mí",
   photoAlt: "Retrato de Ottoniel Menéndez",
   paragraphs: [
     "Soy desarrollador full stack. En el trabajo construyo portales sobre HubSpot CMS con JavaScript, funciones serverless y datos en HubDB. En mis proyectos propios uso React, Next.js, Node.js y TypeScript.",
@@ -61,30 +66,9 @@ export const about = {
   ],
 };
 
-export const howIWork = {
-  title: "Cómo trabajo",
-  items: [
-    {
-      title: "Diseño antes de código.",
-      text: "Defino contenido, estructura y diseño antes de programar. Este sitio empezó como maqueta.",
-    },
-    {
-      title: "Ramas cortas y PR.",
-      text: "Cada cambio vive en una rama corta y entra a main por pull request, aunque trabaje solo.",
-    },
-    {
-      title: "Historial legible.",
-      text: "Commits convencionales (feat, fix, docs), tags de versión y CHANGELOG.",
-    },
-    {
-      title: "CI en cada cambio.",
-      text: "Lint, typecheck, build y Lighthouse antes de integrar. main siempre se puede desplegar.",
-    },
-  ],
-};
 
 export const experience = {
-  header: { number: "03", label: "Trayectoria", title: "Experiencia" },
+  title: "Experiencia",
   job: {
     dates: "dic. 2024 – actualidad",
     mode: "Híbrido",
@@ -127,7 +111,7 @@ export const experience = {
 };
 
 export const stack = {
-  header: { number: "04", label: "Herramientas", title: "Stack" },
+  title: "Stack",
   rows: [
     { label: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HubL"] },
     { label: "Backend", items: ["Node.js", "Funciones serverless"] },
@@ -138,7 +122,7 @@ export const stack = {
 };
 
 export const contact = {
-  header: { number: "05", label: "Contacto", title: "Contacto" },
+  title: "Contacto",
   text: "Para una oportunidad de trabajo o un proyecto, escríbeme con el formulario o al correo.",
   form: {
     name: "Nombre",
@@ -161,7 +145,6 @@ export const footer = { backToTop: "Volver arriba" };
 export const notFound = {
   tabTitle: "Página no encontrada | Ottoniel Menéndez",
   number: "404",
-  label: "Ruta no encontrada",
   title: "Página no encontrada",
   text: "La página que buscas no existe o cambió de lugar.",
   back: { label: "Volver al inicio", href: "/" },
