@@ -48,7 +48,7 @@ function HowItsMade({ title, items }: HowItsMadeData) {
             <dd className="type-body mt-1.5 sm:mt-0">
               <p>{item.text}</p>
               <p className="mt-1.5">
-                <TextLink href={item.link.href} external>
+                <TextLink href={item.link.href} external standalone>
                   {item.link.label}
                 </TextLink>
               </p>
@@ -69,7 +69,10 @@ export default function ProjectRow({ meta, children }: { meta: ProjectMeta; chil
       aria-labelledby={titleId}
       className="reveal grid gap-6 border-t border-line py-12 md:gap-8 md:py-[72px] lg:grid-cols-[55fr_45fr] lg:items-start lg:gap-12 xl:gap-[72px]"
     >
-      <Media media={meta.media} />
+      {/* Desde 1024 px el medio acompaña la lectura de las filas largas: 96 px = barra (80) y 16 de aire. */}
+      <div className="lg:sticky lg:top-24">
+        <Media media={meta.media} />
+      </div>
 
       {/* Todos los bloques de la columna de texto van separados 20 px (18 en móvil). */}
       <div className="flex flex-col gap-[18px] md:gap-5">
@@ -98,7 +101,7 @@ export default function ProjectRow({ meta, children }: { meta: ProjectMeta; chil
             </dl>
             <div className="flex flex-wrap gap-6 md:mt-1 md:gap-7">
               {meta.links.map((link) => (
-                <TextLink key={link.href} href={link.href} external>
+                <TextLink key={link.href} href={link.href} external standalone>
                   {link.label}
                 </TextLink>
               ))}

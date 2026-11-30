@@ -60,7 +60,7 @@ Servidor MCP que conecta agentes de IA como Claude y Cursor con el tipo de cambi
 
 - Arquitectura: Servidor MCP por stdio con seis herramientas · cliente SOAP del web service del Banguat con caché · conversión a quetzales de las monedas del catálogo
 - Stack: TypeScript, Node.js, MCP SDK, Zod, Vitest, GitHub Actions
-- Imagen: captura de Claude Code usando `convertir_monto` (250 euros a quetzales), con la llamada a la herramienta expandida (`banguat-mcp.webp`, 1296×810)
+- Imagen: captura de Claude Code usando `convertir_monto` (250 euros a quetzales), con la llamada a la herramienta expandida recortada a la pregunta, la llamada y el resultado (`banguat-mcp.webp`, 1600×1000)
 - Repositorio: https://github.com/ottooniel/banguat-mcp
 - npm: https://www.npmjs.com/package/banguat-mcp
 
