@@ -17,6 +17,8 @@ Aprobado por Ottoniel el 2026-11-13. Si hay que cambiar el orden o el alcance de
 - [x] Fase 6 — Contacto + pie
 - [x] Fase 7 — SEO, accesibilidad, og, 404 y pulido
 - [x] Fase 7.1 — Animaciones al hacer scroll
+- [ ] Fase 7.2 — Contenido v6
+- [ ] Fase 7.3 — Rediseño editorial v6
 - [ ] Fase 8 — Despliegue y release v1.0.0
 
 ## Reglas comunes a todas las fases
@@ -214,10 +216,46 @@ Razón: `CLAUDE.md` exige "vista previa por PR" y revisión visual en cada fase;
   - El tráiler de Echo sigue reproduciéndose solo en pantalla.
 - **Verificación:** comandos comunes; navegador a 390, 768, 1024, 1280 y 1440 px; emular movimiento reducido; Lighthouse antes y después.
 
+## Fase 7.2 — Contenido v6
+
+- **Objetivo:** aplicar el contenido nuevo de `docs/contenido.md` (v6) sin tocar todavía el diseño, para revisar los textos por separado.
+- **Entra:** frase del hero y meta descripción nuevas; primer párrafo de Sobre mí; etiquetas de datos con mayúscula inicial; fechas de Experiencia (`dic. 2024 – actualidad`); quitar "Resultado" de Portal 360; textos de Contacto (H2 "Contacto" y texto nuevo); etiquetas de estado del formulario con mayúscula inicial; datos de "Cómo está hecho" en `portafolio.mdx` (sin mostrarlos aún si el componente no existe).
+- **No entra:** cambios visuales, reordenar los proyectos, quitar `HowIWork`, nueva captura `portafolio.webp` (todo en la fase 7.3).
+- **Rama / PR:** `feat/contenido-v6` · `feat: actualizar contenido a la v6`
+- **Archivos:** `src/content/site.ts`, `src/content/projects/*.mdx`; `docs/plan.md`.
+- **Criterios de aceptación:**
+  - Los textos listados en «Entra» coinciden con `contenido.md` v6 (comparación línea por línea).
+  - Confidencialidad intacta: `grep` sin el nombre del cliente.
+- **Verificación:** comandos comunes; navegador 1440/390; leer los textos listados en «Entra» contra `contenido.md`.
+
+## Fase 7.3 — Rediseño editorial v6
+
+- **Objetivo:** aplicar `docs/diseno.md` v6: quitar las marcas de plantilla y cerrar la escala tipográfica.
+- **Entra:**
+  - Escala de 10 estilos como utilidades del tema (`display`, `title-1`, `title-2`, `title-3`, `body-lg`, `body`, `ui`, `label`, `small`, `mono`), más las dos excepciones de `diseno.md` (subtítulo del hero y nombre en la barra), y su uso en todos los componentes.
+  - Orden de proyectos: banguat-mcp, Portal 360, Portal para agentes de campo, Echo, Este portafolio.
+  - `SectionHeader`: solo el H2 (sin rótulo `[ 0N ]`).
+  - `ProjectRow`: sin número grande ni insignia sobre el medio; categoría en `label` `accent`; etiquetas en `label`; caja del diagrama sin alto mínimo y nota debajo.
+  - Bloque "Cómo está hecho" en la fila Este portafolio; eliminar `HowIWork.tsx` y `.reveal-stagger`.
+  - Hero: enlaces de texto GitHub ↗ · LinkedIn ↗ en lugar del botón circular `</>`.
+  - Formulario con campos de borde completo (token `field-border`); menú móvil sin números; 404 sin rótulo; pie y fechas sin mono en mayúsculas.
+  - Nueva captura `public/portafolio.webp` con el hero v6 (procedimiento en `diseno.md` → Assets).
+- **No entra:** colores, video del hero, nuevas secciones, inglés, quitar el `noindex`.
+- **Rama / PR:** `feat/rediseno-v6` · `feat: aplicar rediseño editorial v6`
+- **Archivos:** `src/app/globals.css`, `src/app/not-found.tsx`, `src/components/{SectionHeader,Section,Hero,About,ProjectRow,Projects,FlowDiagram,Fact,Experience,Stack,Contact,ContactForm,MobileMenu,Footer}.tsx`, eliminar `HowIWork.tsx`, `src/content/site.ts`, `src/content/projects/index.ts`, `src/content/projects/{banguat-mcp,echo,portafolio,portal-360,portal-campo}.mdx`, `public/portafolio.webp`; `docs/plan.md`.
+- **Criterios de aceptación:**
+  - No queda en el sitio ningún `[ 0N ]`, número de proyecto de trazo, insignia `0N / NOMBRE` ni texto en mono con mayúsculas forzadas (`grep` de `uppercase` y `tracking-[.1` en `src/`).
+  - El orden de proyectos sale de `index.ts`, no del orden de importación.
+  - Combinaciones de familia, tamaño y peso en la página principal, en escritorio, ≤ 15, mono ≤ 2 (medido con un script en DevTools sobre los nodos de texto visibles; se pega el resultado en el PR).
+  - "Cómo está hecho": tres puntos con enlaces que funcionan; "Historial legible" no aparece hasta la fase 8.
+  - Foco visible en los campos del formulario (borde + sombra en `accent`) y en el resto (blanco 2 px).
+  - Sin scroll horizontal a 390, 768, 1024 y 1440 px; Lighthouse ≥ 90 en las cuatro categorías.
+- **Verificación:** comandos comunes; navegador a 390, 768, 1024 y 1440 px; teclado de punta a punta; capturas antes/después en el PR (hero, Sobre mí, una fila de proyecto, Contacto).
+
 ## Fase 8 — Despliegue y release v1.0.0
 
 - **Objetivo:** producción en Vercel y primera versión etiquetada.
-- **Entra:** `README.md` propio (qué es, stack, comandos, flujo), `CHANGELOG.md` (formato Keep a Changelog, escrito a mano), `package.json` a `1.0.0`, `metadataBase` con la URL final, casillas del plan completas.
+- **Entra:** `README.md` propio (qué es, stack, comandos, flujo), `CHANGELOG.md` (formato Keep a Changelog, escrito a mano), `package.json` a `1.0.0`, `metadataBase` con la URL final, casillas del plan completas. Tras el tag, un PR `feat:` aparte agrega el punto "Historial legible" a "Cómo está hecho" con el enlace al CHANGELOG.
 - **No entra:** quitar el `noindex` (decisión aparte de Ottoniel, irá como PR `feat:` propio y v1.1.0), dominio propio si no está definido, inglés.
 - **Rama / PR:** `chore/release-1.0.0` · `chore: preparar release v1.0.0`
 - **Archivos:** `README.md`, `CHANGELOG.md`, `package.json`, `package-lock.json`, `src/app/layout.tsx`, `docs/plan.md`.
@@ -248,6 +286,8 @@ Las 21 dudas del plan inicial quedaron resueltas por Ottoniel el 2026-11-13 y es
 - **Release:** el tag `v1.0.0` y el GitHub Release los crea Ottoniel después del merge.
 - **Ruleset:** Ottoniel marca el check `ci` como requerido después de la fase 1.
 - **Año del pie:** calculado en el build.
+
+- **Rediseño v6 (2026-11-29):** el sitio v5 se leía como plantilla de portafolio hecha con IA. Se quitan rótulos `[ 0N ]`, números de trazo, insignias, "Cómo trabajo" y el exceso de mono; se cierra la escala tipográfica a 10 estilos y dos excepciones; banguat-mcp pasa a ser el primer proyecto; se quita "Resultado" de Portal 360. Contenido en fase 7.2; diseño y nuevo orden de proyectos en fase 7.3, ambas antes del release v1.0.0.
 
 ## Dudas abiertas
 

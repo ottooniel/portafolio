@@ -10,61 +10,47 @@ Fuente única de textos del sitio. Idioma: español. Voz: primera persona, direc
 - Sin etiquetas de estado: nada de "en desarrollo", "próximamente" ni "en progreso". Solo lo que ya existe.
 - No incluir hackathons ni eventos. Los proyectos nuevos se agregan cuando existan, como PR y versión nueva.
 - Sin cifras ni métricas inventadas.
+- Sin frases de relleno ni afirmaciones que no se puedan comprobar (v6): si se afirma algo sobre el proceso, un resultado o la calidad, va con un enlace que lo pruebe o no va.
+- Etiquetas con mayúscula inicial ("Arquitectura", "Mi rol"), no en mayúsculas sostenidas. Las mayúsculas las decide el texto, no el CSS.
 - El sitio se despliega pero no se difunde: debe llevar `noindex` hasta que Ottoniel decida hacerlo público.
 
 ## Meta (SEO)
 
 - Título: Ottoniel Menéndez | Full Stack Developer
-- Descripción: Portafolio de Ottoniel Menéndez, Full Stack Developer en Guatemala. Proyectos con React, Node.js, MongoDB y MySQL.
+- Descripción: Portafolio de Ottoniel Menéndez, Full Stack Developer en Guatemala. Portales web para el sector financiero sobre HubSpot CMS y proyectos propios que conectan agentes de IA con datos de Guatemala.
 
 ## Hero
 
 - H1: Ottoniel Menéndez
 - Subtítulo: Full Stack Developer
-- Frase: Construyo aplicaciones web de punta a punta: interfaces en React, APIs en Node.js y datos en MongoDB y MySQL.
+- Frase: Construyo portales web para el sector financiero sobre HubSpot CMS. En mis proyectos propios conecto agentes de IA con datos de Guatemala.
+- Palabras en color `text` dentro de la frase: sector financiero y agentes de IA.
 - Botones: `Ver proyectos` · `Contactar`
-- Palabras en color `text` dentro de la frase: React, Node.js, MongoDB y MySQL.
-- Debajo: enlace a GitHub y "Guatemala". Las tecnologías ya van en la frase; no se repiten como etiquetas.
+- Debajo, una fila de texto: `GitHub ↗` · `LinkedIn ↗` · Guatemala. Sin iconos: cada enlace se entiende por su nombre.
+- Por qué cambió en v6: la frase anterior ("Construyo aplicaciones web de punta a punta… React, Node.js, MongoDB y MySQL") podía estar en cualquier portafolio. La nueva dice qué haces y qué te diferencia; el stack completo vive en la sección Stack.
 
 ## Sobre mí
 
-Soy desarrollador full stack. Construyo portales web para el sector financiero sobre HubSpot CMS, con JavaScript, funciones serverless y datos en HubDB.
+Soy desarrollador full stack. En el trabajo construyo portales sobre HubSpot CMS con JavaScript, funciones serverless y datos en HubDB. En mis proyectos propios uso React, Next.js, Node.js y TypeScript.
 
 Me gusta cuidar el producto completo: desde la pantalla que usa el agente hasta cómo el área de negocio puede cambiarla sin tocar código.
 
 Sin palabras resaltadas en los párrafos. Ubicación, estudios y trabajo no se repiten en el texto: están en la lista de datos.
 
 Datos (etiqueta → valor, tal cual):
-- UBICACIÓN → Guatemala
-- ESTUDIOS → UMG (en curso)
-- TRABAJO → NIU Solutions desde dic. 2024 ("NIU Solutions" es enlace externo a https://niu.solutions/)
+- Ubicación → Guatemala
+- Estudios → UMG (en curso)
+- Trabajo → NIU Solutions desde dic. 2024 ("NIU Solutions" es enlace externo a https://niu.solutions/)
 
-### Cómo trabajo
-
-1. **Diseño antes de código.** Defino contenido, estructura y diseño antes de programar. Este sitio empezó como maqueta.
-2. **Ramas cortas y PR.** Cada cambio vive en una rama corta y entra a main por pull request, aunque trabaje solo.
-3. **Historial legible.** Commits convencionales (feat, fix, docs), tags de versión y CHANGELOG.
-4. **CI en cada cambio.** Lint, typecheck, build y Lighthouse antes de integrar. main siempre se puede desplegar.
-
-Regla: estos cuatro puntos tienen que ser verdad en el repo cuando el sitio se publique.
+La sección "Cómo trabajo" se quitó en v6: eran cuatro afirmaciones sin prueba. Ese contenido pasa, con enlaces que lo demuestran, a la fila "Este portafolio" (ver "Cómo está hecho").
 
 ## Proyectos
 
-Cinco filas, en este orden: Echo, banguat-mcp, Este portafolio, Portal 360, Portal para agentes de campo.
+Cinco filas, en este orden: banguat-mcp, Portal 360, Portal para agentes de campo, Echo, Este portafolio.
 
-Etiquetas sobre el medio: `01 / ECHO` · `02 / BANGUAT-MCP` · `03 / PORTAFOLIO` · `04 / PORTAL 360` · `05 / AGENTES DE CAMPO`.
+Criterio del orden (v6): primero lo que más te diferencia (IA, publicado y verificable) y tu trabajo profesional; después el juego y el propio sitio.
 
-### Echo
-
-Juego arcade · Build&Play de Open2
-
-Juego de supervivencia en el navegador: cada ronda graba tu recorrido y lo convierte en un eco que te persigue en la siguiente. Entero en 32 KB, sin librerías ni assets, con simulación determinista a 60 Hz.
-
-- Arquitectura: Bucle de juego con paso fijo a 60 Hz · render en Canvas 2D · sonido generado con Web Audio
-- Stack: JavaScript, Canvas 2D, Web Audio
-- Medio: tráiler del juego en bucle, sin sonido (`echo_preview.mp4`, póster `echo_poster.webp`). El tráiler confirma: index.html de 30.380 bytes y "hasta el sonido es código".
-- Jugar: https://ottooniel.github.io/echo/
-- Repositorio: https://github.com/ottooniel/echo
+Sin etiquetas sobre el medio (`01 / ECHO`…) ni números grandes: el título de cada fila ya identifica el proyecto.
 
 ### banguat-mcp
 
@@ -78,17 +64,6 @@ Servidor MCP que conecta agentes de IA como Claude y Cursor con el tipo de cambi
 - Repositorio: https://github.com/ottooniel/banguat-mcp
 - npm: https://www.npmjs.com/package/banguat-mcp
 
-### Este portafolio
-
-Sitio web
-
-Sitio estático con contenido en MDX, CI con lint, typecheck, build y Lighthouse, y vista previa por PR.
-
-- Arquitectura: Next.js con exportación estática · contenido en MDX · CI en GitHub Actions con vista previa por PR
-- Stack: Next.js, TypeScript, Tailwind, GitHub Actions
-- Imagen: captura del hero del sitio ya construido (`portafolio.webp`)
-- Repositorio: https://github.com/ottooniel/portafolio
-
 ### Portal 360
 
 Caso de estudio · Proyecto privado de cliente, sin demo pública
@@ -97,9 +72,9 @@ Caso de estudio · Proyecto privado de cliente, sin demo pública
 - Mi rol: Desarrollé la mayor parte, del frontend a la integración con funciones serverless de HubSpot.
 - Qué construí: Búsqueda de clientes, ficha del cliente y creación guiada de tickets en 3 pasos con seguimiento de gestiones.
 - Decisión clave: Formularios dinámicos configurados desde tablas HubDB, para que el área de negocio cambie razones, asuntos y campos sin tocar código.
-- Resultado: Los usuarios describieron la experiencia como fluida e intuitiva.
 - Stack: HubSpot CMS, HubL, JavaScript, Funciones serverless, HubDB
 - Visual: diagrama propio simplificado, sin datos ni marca del cliente.
+- Se quitó en v6 "Resultado: Los usuarios describieron la experiencia como fluida e intuitiva": sin un dato o una cita comprobable, resta credibilidad. Si más adelante hay un resultado concreto, vuelve.
 
 ### Portal para agentes de campo
 
@@ -112,9 +87,39 @@ Caso de estudio · Proyecto privado de cliente, sin demo pública
 - Integraciones: APIs de Google para ubicar clientes y sucursales en mapa y manejar rutas de visita.
 - Stack: HubSpot CMS, JavaScript, APIs de Google, HubDB
 
+### Echo
+
+Juego arcade · Build&Play de Open2
+
+Juego de supervivencia en el navegador: cada ronda graba tu recorrido y lo convierte en un eco que te persigue en la siguiente. Entero en 32 KB, sin librerías ni assets, con simulación determinista a 60 Hz.
+
+- Arquitectura: Bucle de juego con paso fijo a 60 Hz · render en Canvas 2D · sonido generado con Web Audio
+- Stack: JavaScript, Canvas 2D, Web Audio
+- Medio: tráiler del juego en bucle, sin sonido (`echo_preview.mp4`, póster `echo_poster.webp`). El tráiler confirma: index.html de 30.380 bytes y "hasta el sonido es código".
+- Jugar: https://ottooniel.github.io/echo/
+- Repositorio: https://github.com/ottooniel/echo
+
+### Este portafolio
+
+Sitio web
+
+Sitio estático con contenido en MDX, CI con lint, typecheck, build y Lighthouse, y vista previa por PR.
+
+- Arquitectura: Next.js con exportación estática · contenido en MDX · CI en GitHub Actions con vista previa por PR
+- Stack: Next.js, TypeScript, Tailwind, GitHub Actions
+- Imagen: captura del hero del sitio ya construido (`portafolio.webp`). Se vuelve a tomar después del rediseño v6.
+- Repositorio: https://github.com/ottooniel/portafolio
+
+Cómo está hecho (reemplaza a "Cómo trabajo"; cada punto lleva su prueba):
+
+- Diseño antes de código → Empezó como maqueta y una especificación escrita antes de programar. Enlace: `Ver docs ↗` → https://github.com/ottooniel/portafolio/tree/main/docs
+- Ramas cortas y PR → Cada cambio entra a main por pull request, aunque trabaje solo. Enlace: `Ver pull requests ↗` → https://github.com/ottooniel/portafolio/pulls?q=is%3Apr+is%3Amerged
+- CI en cada cambio → Lint, typecheck, build y Lighthouse antes de integrar. Enlace: `Ver CI ↗` → https://github.com/ottooniel/portafolio/actions/workflows/ci.yml
+- Historial legible → Commits convencionales, tags de versión y CHANGELOG. Enlace: `Ver CHANGELOG ↗` → https://github.com/ottooniel/portafolio/blob/main/CHANGELOG.md. **Este punto entra solo cuando existan el CHANGELOG y el tag v1.0.0 (fase 8).** Mientras tanto se omite.
+
 ## Experiencia
 
-**Ingeniero de software · NIU Solutions** (la empresa es enlace externo a https://niu.solutions/) · dic. 2024 – Actualidad · Híbrido
+**Ingeniero de software · NIU Solutions** (la empresa es enlace externo a https://niu.solutions/) · dic. 2024 – actualidad · Híbrido
 
 - Portales web para el sector financiero sobre HubSpot CMS (HubL, JavaScript, funciones serverless y HubDB).
 - Portal 360: desarrollé la mayor parte, del frontend a la integración con funciones serverless.
@@ -141,13 +146,14 @@ Criterio: solo lo que respalda el perfil (React/JavaScript, trabajo en equipo co
 
 ## Contacto
 
-- Título: ¿Tienes un proyecto o una oportunidad?
-- Texto: Escríbeme y te respondo lo antes posible.
+- Título (H2): Contacto
+- Texto: Para una oportunidad de trabajo o un proyecto, escríbeme con el formulario o al correo.
+- Por qué cambió en v6: "¿Tienes un proyecto o una oportunidad?" y "te respondo lo antes posible" son frases de plantilla. El H2 ahora sigue el mismo patrón que las demás secciones.
 - Formulario: Nombre · Correo · Mensaje · botón `Enviar mensaje →`
 - Validación: la nativa del navegador (campos `required`, correo con `type="email"`). Sin mensajes propios.
 - Enviando: el botón muestra un loader y el texto `Enviando` (sin flecha), queda deshabilitado y el formulario lleva `aria-busy="true"`.
-- Enviado: etiqueta `MENSAJE ENVIADO` y el texto "¡Gracias! Recibí tu mensaje y te responderé pronto." Los campos se vacían.
-- Error: etiqueta `NO SE ENVIÓ` y el texto "No se pudo enviar. Inténtalo de nuevo o escríbeme a ottonielm64@gmail.com." (el correo como enlace `mailto:`). Los campos conservan lo escrito y el botón dice `Reintentar →`.
+- Enviado: etiqueta `Mensaje enviado` y el texto "¡Gracias! Recibí tu mensaje y te responderé pronto." Los campos se vacían.
+- Error: etiqueta `No se envió` y el texto "No se pudo enviar. Inténtalo de nuevo o escríbeme a ottonielm64@gmail.com." (el correo como enlace `mailto:`). Los campos conservan lo escrito y el botón dice `Reintentar →`.
 - Enlaces:
   - GitHub: https://github.com/ottooniel
   - LinkedIn: https://www.linkedin.com/in/ottoniel-men%C3%A9ndez/
@@ -162,12 +168,12 @@ Criterio: solo lo que respalda el perfil (React/JavaScript, trabajo en equipo co
 ## Página 404
 
 - Número decorativo: 404
-- Rótulo: `[ 404 ]  Ruta no encontrada`
 - H1: Página no encontrada
 - Texto: La página que buscas no existe o cambió de lugar.
 - Línea de ruta: `GET {ruta} → 404`, con la ruta que el visitante intentó abrir (si no se puede leer, la línea no se muestra).
 - Botón: `← Volver al inicio` (a `/`). Enlaces: `Ver proyectos` (a `/#proyectos`) · `Contactar` (a `/#contacto`).
 - Título de la pestaña: Página no encontrada | Ottoniel Menéndez
+- Se quitó en v6 el rótulo `[ 404 ]  Ruta no encontrada`: repetía el número y el H1.
 
 ## Assets
 
