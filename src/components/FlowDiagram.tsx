@@ -17,7 +17,7 @@ export default function FlowDiagram({
     <div
       role="img"
       aria-label={`Diagrama: ${left}, ${center} y ${right} conectados en fila; ${center} se apoya en ${data}.`}
-      className="type-mono w-full text-[11px] text-text md:text-[13px]"
+      className="type-mono w-full text-text"
     >
       <div className="flex items-center">
         <span className={`${node} border-line-strong`}>{left}</span>

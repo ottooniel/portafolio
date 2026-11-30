@@ -194,7 +194,7 @@ Estructura de cada fila (≥ 1024 px): dos columnas, medio a la izquierda (≈ 5
 ### Diagramas
 HTML y CSS, no imágenes (accesibles y editables).
 
-- Nodos: texto en `mono` (13 / 12 px; en móvil puede bajar a 11 px para que quepan los tres en fila), borde 1 px `line-strong`, radio 4, sin relleno, centrados.
+- Nodos: texto en `mono` (13 / 12 px), borde 1 px `line-strong`, radio 4, sin relleno, centrados.
 - Conectores: líneas de 1 px `rgba(255,255,255,.3)`; 32 px horizontales (14 px en móvil). Una línea vertical de 40 px (28 px en móvil) baja del nodo central al nodo de datos.
 - El nodo de datos (HubDB) es el único con borde `accent`, al 46 % del ancho (62 % en móvil). En el portal de campo, el nodo central ("Portal responsive") lleva borde `rgba(255,255,255,.55)` para marcarlo.
 - Portal 360: Pantallas HubL → Funciones serverless → API de HubSpot; debajo, HubDB · formularios dinámicos.
