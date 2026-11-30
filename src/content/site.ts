@@ -57,7 +57,7 @@ export const about = {
   facts: [
     { label: "Ubicación", value: "Guatemala" },
     { label: "Estudios", value: "UMG (en curso)" },
-    { label: "Trabajo",link: { label: "NIU Solutions", href: niuUrl }, value: "desde dic. 2024" },
+    { label: "Trabajo", link: { label: "NIU Solutions", href: niuUrl }, value: "desde dic. 2024" },
   ],
 };
 
