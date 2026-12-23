@@ -29,7 +29,7 @@ function When({ children, note }: { children: React.ReactNode; note: string }) {
   return (
     <div className="md:pr-10 md:text-right">
       <p className={date}>{children}</p>
-      <p className="mono-meta text-tinta2">{note}</p>
+      <p className="mono-meta mt-0.5 text-tinta2">{note}</p>
     </div>
   );
 }
@@ -38,7 +38,7 @@ function Certification({ name, issuer, url }: { name: string; issuer: string; ur
   return (
     <div className="flex h-full flex-col rounded-[12px] border border-line-light bg-white p-5">
       <p className="mono-meta text-tinta2">{issuer}</p>
-      <p className="body mt-2 mb-2 font-semibold text-tinta">{name}</p>
+      <p className="body mt-2 mb-2 leading-snug font-semibold text-balance text-tinta">{name}</p>
       {url && (
         <a
           href={url}

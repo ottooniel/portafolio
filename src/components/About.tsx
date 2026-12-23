@@ -1,9 +1,11 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import { about, name } from "@/content/site";
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 
 // Sale 12 / 20 px por la derecha del retrato: cabe en el padding de `wrap`, sin desborde a 320 px.
+// Los meridianos van a un cuarto de vuelta: a media vuelta se verían superpuestos.
 function LocationPill() {
   const [place, zone] = about.location;
   return (
@@ -20,7 +22,7 @@ function LocationPill() {
           <circle cx="12" cy="12" r="9" />
           <ellipse className="origin-center animate-globe" cx="12" cy="12" rx="4.2" ry="9" />
           <ellipse
-            className="origin-center animate-globe [animation-delay:-3s]"
+            className="origin-center animate-globe [animation-delay:-1.5s]"
             cx="12"
             cy="12"
             rx="4.2"
@@ -34,6 +36,16 @@ function LocationPill() {
       </span>
     </p>
   );
+}
+
+// El guion de un nombre de paquete no es punto de corte de línea.
+function keepTogether(text: string, term: string) {
+  return text.split(term).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <span className="whitespace-nowrap">{term}</span>}
+      {part}
+    </Fragment>
+  ));
 }
 
 export default function About() {
@@ -55,7 +67,7 @@ export default function About() {
                 height={1152}
                 className="aspect-[4/5] w-full rounded-[12px] object-cover"
               />
-              <figcaption className="mono-meta flex justify-between gap-4 px-1.5 pt-2.5 text-tinta2">
+              <figcaption className="mono-meta flex justify-between gap-4 px-1.5 pt-2.5 pb-0.5 text-tinta2">
                 <span>{name}</span>
                 <span>{photoCaption}</span>
               </figcaption>
@@ -63,25 +75,32 @@ export default function About() {
             <LocationPill />
           </Reveal>
 
-          <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-10 md:pt-2">
             <Reveal>
               <p className="lead max-w-[680px] text-tinta">{lead}</p>
-              <p className="body mt-5 max-w-[640px] text-[17px] text-tinta2">{text}</p>
+              <p className="body mt-5 max-w-[640px] text-[17px] text-tinta2">
+                {keepTogether(text, "banguat-mcp")}
+              </p>
             </Reveal>
 
-            {/* Cada enlace mide 44 px de alto; en móvil las partes bajan de línea enteras. */}
-            <Reveal className="mono flex max-w-[680px] flex-wrap items-center gap-x-2 border-t border-line-light pt-2 text-tinta2">
+            {/* Cada enlace mide 44 px de alto. Hasta 1024 px van en lista; desde ahí, el último no cabe
+                en la primera línea y baja entero, así que no lleva separador antes. */}
+            <Reveal className="mono max-w-[680px] border-t border-line-light pt-4 text-tinta2 lg:flex lg:flex-wrap lg:items-center lg:gap-x-2 lg:pt-2">
               <p className="text-tinta">
-                {process.label} <span aria-hidden="true">·</span>
+                {process.label}
+                <span aria-hidden="true" className="hidden lg:inline">
+                  {" "}
+                  ·
+                </span>
               </p>
-              <ul className="contents">
+              <ul className="mt-1 lg:contents">
                 {process.links.map((link, i) => (
                   <li key={link.href} className="flex items-center gap-2">
                     <a
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center underline underline-offset-[6px] transition-colors duration-200 hover:text-accent"
+                      className="inline-flex min-h-11 items-center py-2.5 underline underline-offset-[6px] transition-colors duration-200 hover:text-accent"
                     >
                       {/* Un solo hijo flex, para que el texto oculto no parta la línea. */}
                       <span>
@@ -89,7 +108,11 @@ export default function About() {
                         <span className="sr-only"> (se abre en otra pestaña)</span>
                       </span>
                     </a>
-                    {i < process.links.length - 1 && <span aria-hidden="true">·</span>}
+                    {i < process.links.length - 2 && (
+                      <span aria-hidden="true" className="hidden lg:inline">
+                        ·
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

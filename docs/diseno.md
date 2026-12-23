@@ -107,7 +107,7 @@ Las cifras usan `tabular-nums`. Títulos con `text-wrap: balance` y párrafos co
 - **Botón secundario:** píldora con borde blanco 15 %, 14 px, alto 44 px, padding 16 px; hover con borde 40 % y fondo blanco 4 %.
 - **Botón magnético:** "Ver proyectos" (12 px), "Contactar" (8 px) y "Copiar correo" (10 px) siguen al cursor hasta esa distancia en X, y al 60 % en Y. Regresa en 350 ms con `cubic-bezier(.2,.75,.15,1)`. Solo con `(hover: hover) and (pointer: fine)` y sin movimiento reducido.
 - **Enlace externo:** Inter 500, `ink`, subrayado blanco 25 % a 6 px que pasa a `ink` en hover, flecha ↗ de 16 px que se mueve 2 px, alto mínimo 44 px. Abre en otra pestaña con `rel="noopener noreferrer"` y el texto oculto "(se abre en otra pestaña)".
-- **Chip:** mono 12 px, padding 4 × 10 px, radio 6. Oscuro: `soft`, borde blanco 10 %, fondo blanco 2 %. Claro: `tinta2`, borde `line`, fondo `white`. Van en una `<ul>` con `aria-label`. No son botones.
+- **Chip:** mono 12 px, padding 4 × 10 px, radio 6. Oscuro: `soft`, borde blanco 10 %, fondo blanco 2 %. Claro: `tinta2`, borde `line`, fondo `white`. Separación de 6 px. Van en una `<ul>` con `aria-label`. No son botones.
 - **Tarjeta:** `card`, borde blanco 10 %, radio 16.
 
 ## Encabezado
@@ -188,15 +188,15 @@ Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos
 - La banda clara (`bone`) envuelve Experiencia y Sobre mí, sin corte entre ellas.
 - Línea de tiempo en `<ol>`: desde 768 px, columna de 220 px con la fecha a la derecha, línea vertical de 1 px `line` y nodo circular de 11 px con borde `tinta` de 2 px. En móvil, la línea queda a la izquierda y la fecha encima del contenido. 48 px entre entradas; la última no lleva línea.
 - NIU Solutions: empresa en `title-2`, cargo en 15 px 500, texto en `tinta2` (máx. 640 px) y chips claros.
-- Certificaciones: tarjetas blancas en 2 columnas desde 640 px (máx. 780 px), borde `line`, radio 12, padding 20 px. Emisor en mono 12 px, nombre en Inter 600 de 16 px y "Ver credencial ↗" al pie. La que no tiene enlace se muestra sin esa línea.
+- Certificaciones: tarjetas blancas en 2 columnas desde 640 px (máx. 780 px), borde `line`, radio 12, padding 20 px. Emisor en mono 12 px, nombre en Inter 600 de 16 px (interlineado 1.375, líneas equilibradas) y "Ver credencial ↗" al pie. La que no tiene enlace se muestra sin esa línea.
 
 ## Sobre mí (`03 //`, banda clara)
 
 - Dos columnas desde 768 px: retrato de hasta 360 px y texto; separación 48 / 64 px. En móvil, el retrato va arriba.
 - Retrato 4:5 en marco blanco: borde `line`, radio exterior 18, padding 10, radio interior 12. Pie en mono 12 px con el nombre a la izquierda y "Full Stack" a la derecha. `alt="Retrato de Ottoniel Menéndez"`.
-- Pastilla de ubicación sobre la esquina superior derecha, a 20 px del borde superior y saliendo 12 / 20 px por la derecha: fondo `tinta`, globo de líneas que gira cada 6 s y "Guatemala · UTC-6" en mono 13 px. No puede causar desborde horizontal en 320 px.
+- Pastilla de ubicación sobre la esquina superior derecha, a 20 px del borde superior y saliendo 12 / 20 px por la derecha: fondo `tinta`, globo de líneas que gira cada 6 s, con sus dos meridianos desfasados 1.5 s, y "Guatemala · UTC-6" en mono 13 px. No puede causar desborde horizontal en 320 px.
 - Texto: primer párrafo en `lead` (máx. 680 px), segundo en 17 px `tinta2` (máx. 640 px).
-- Debajo, con hairline, la línea "Cómo trabajo" en mono 13 px. Cada una de sus tres partes es un enlace a su prueba, subrayado, con el subrayado y el texto en `accent` al pasar el cursor.
+- Debajo, con hairline, la línea "Cómo trabajo" en mono 13 px. Cada una de sus tres partes es un enlace a su prueba, subrayado, con el subrayado y el texto en `accent` al pasar el cursor. Hasta 1024 px las partes van en lista, una por línea; desde ahí van en línea, separadas por `·`, y la de CI baja entera a la segunda.
 
 ## Contacto (`04 //`)
 
@@ -272,5 +272,6 @@ Diferencias a propósito. Las primeras corrigen accesibilidad; las demás, datos
 | Marquee sin MongoDB ni MySQL | Los incluye | Decisión de Ottoniel |
 | Formulario que no envía | Formspree, con los estados de la v1 | Ya existe |
 | Línea "Cómo trabajo" sin enlaces | Tres enlaces de prueba | Regla de `contenido.md` |
+| Meridianos del globo desfasados 3 s | 1.5 s | Con media vuelta de diferencia se dibujan uno sobre otro y se ve uno solo |
 | Año fijo en el pie | Calculado en el build | Ya era así en la v1 |
 | Sin página 404, `og` ni favicon | Definidos aquí | Hacen falta para publicar |
