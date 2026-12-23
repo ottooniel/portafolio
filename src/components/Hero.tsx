@@ -11,6 +11,8 @@ const socialIcons: Record<string, string> = {
 };
 
 export default function Hero() {
+  const [place, timeZone] = hero.location.split(" · ");
+
   return (
     <section
       aria-labelledby="hero-title"
@@ -28,7 +30,7 @@ export default function Hero() {
             aria-hidden="true"
             className="mr-2 inline-block size-1.5 -translate-y-0.5 rounded-full bg-accent"
           />
-          {hero.location}
+          {place} <span className="text-meta">·</span> {timeZone}
         </p>
         {/* El espacio entre las dos líneas separa las palabras para los lectores de pantalla. */}
         <h1 id="hero-title" className="display text-ink">
@@ -53,7 +55,7 @@ export default function Hero() {
             </span>
           </PrimaryButton>
           <ContactButton href={hero.secondary.href}>{hero.secondary.label}</ContactButton>
-          <div className="flex items-center gap-1">
+          <div className="ml-1 flex items-center gap-1">
             {socialLinks.map((link) => (
               <a
                 key={link.href}
@@ -61,9 +63,16 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${link.label} (se abre en otra pestaña)`}
-                className="inline-flex size-11 items-center justify-center rounded-full text-soft transition-colors duration-200 hover:bg-white/6 hover:text-ink"
+                className="inline-flex size-11 items-center justify-center rounded-full text-soft transition-[color,background-color] duration-200 hover:bg-white/6 hover:text-ink"
               >
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" className="size-5">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  fillRule="evenodd"
+                  // El de LinkedIn es un cuadrado lleno: a 20 px se ve más grande que el de GitHub.
+                  className={link.label === "LinkedIn" ? "size-[18px]" : "size-5"}
+                >
                   <path d={socialIcons[link.label]} />
                 </svg>
               </a>

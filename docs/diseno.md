@@ -72,7 +72,7 @@ Tres familias con `next/font/google`:
 
 | Estilo | Familia y peso | Tamaño | Interlineado y tracking | Uso |
 |---|---|---|---|---|
-| `display` | Space Grotesk 700, mayúsculas | `clamp(44px, 15.5vw, 176px)` | 0.9 · −0.045em | H1 del hero |
+| `display` | Space Grotesk 700, mayúsculas | `clamp(44px, 15.5vw, 176px)` | 0.9 · −0.05em | H1 del hero |
 | `title-contact` | Space Grotesk 600 | `clamp(40px, 7.5vw, 96px)` | 0.95 · −0.04em | H2 de Contacto |
 | `title-1` | Space Grotesk 600 | `clamp(36px, 6vw, 72px)` | 0.95 · −0.035em | H2 de sección y H1 de la 404 |
 | `figure` | Space Grotesk 600 | `clamp(44px, 6vw, 72px)` | 1 · −0.03em | Cifra activa de Radar |
@@ -140,7 +140,7 @@ Las cifras usan `tabular-nums`. Títulos con `text-wrap: balance` y párrafos co
   2. H1 en dos líneas, "Ottoniel" y "Menéndez". Las mayúsculas las pone el CSS; el texto se escribe normal.
   3. Frase, a 24 px, ancho máximo 620 px, en `soft`, con "Full Stack Developer" en `ink`.
   4. A 36 px: "Ver proyectos →", "Contactar" y dos íconos de 44 px, GitHub y LinkedIn, con nombre accesible.
-- **Marquee de stack:** franja inferior con hairline arriba, padding vertical 16 px y mono 14 px en `soft`, separadores `/` en `meta`. Lista repetida para que nunca quede un hueco: dos copias iguales con el contenido duplicado, desplazadas −50 % en 96 s, lineal. Bordes desvanecidos al 10 %. Las repeticiones llevan `aria-hidden`: un lector de pantalla oye cada tecnología una vez. Se detiene con hover y con foco; la franja recibe foco con teclado (`tabIndex={0}`) para poder detenerla.
+- **Marquee de stack:** franja inferior con hairline arriba, padding vertical 16 px y mono 14 px en `soft`, separadores `/` en `meta`. Lista repetida para que nunca quede un hueco: dos copias iguales con el contenido duplicado, desplazadas −50 % en 96 s, lineal. Bordes desvanecidos al 10 %. Las repeticiones llevan `aria-hidden`: un lector de pantalla oye cada tecnología una vez. Se detiene con hover y con foco de teclado (`:focus-visible`: un clic no la deja detenida); la franja recibe foco con teclado (`tabIndex={0}`) para poder detenerla.
 
 ## Proyectos (`01 //`)
 
@@ -269,6 +269,7 @@ Diferencias a propósito. Las primeras corrigen accesibilidad; las demás, datos
 | Marquee que solo se detiene con el cursor | También con foco de teclado | WCAG 2.2.2 |
 | "ARQUITECTURA" y "DECISIÓN CLAVE" escritas en mayúsculas | "Arquitectura" y "Decisión clave" | Regla de `contenido.md` |
 | Tres herramientas de la terminal que no existen en el paquete, con JSON de ejemplo | Nombres y respuestas reales | Se comprueba contra `banguat-mcp` 1.0.2 |
+| H1 con tracking −0.045em | −0.05em | Con −0.045em queda una línea oscura entre las dos T de "OTTONIEL" |
 | Marquee sin MongoDB ni MySQL | Los incluye | Decisión de Ottoniel |
 | Formulario que no envía | Formspree, con los estados de la v1 | Ya existe |
 | Línea "Cómo trabajo" sin enlaces | Tres enlaces de prueba | Regla de `contenido.md` |
