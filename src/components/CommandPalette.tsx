@@ -122,6 +122,8 @@ export default function CommandPalette() {
   }, [query]);
 
   const openPalette = () => {
+    // Con un detalle de proyecto abierto, ⌘K lo cierra: si no, "Ir a" movería la página detrás del modal.
+    document.querySelectorAll<HTMLDialogElement>("dialog[open]").forEach((other) => other.close());
     lastFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setQuery("");
     setActive(0);

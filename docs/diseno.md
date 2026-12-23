@@ -18,8 +18,8 @@ La v7 reemplaza por completo a la v6 (azul marino, video de circuitos y filas ed
 
 ## Decisiones base
 
-- Referencia: herramienta de ingeniería sobria, mate y plana. **Sin glows, sin degradados de color y sin sombras**, salvo la sombra leve del encabezado sobre la banda clara. El único vidrio (`backdrop-blur`) es el del encabezado.
-- El azul es un acento puntual: puntos de estado, pestaña activa, foco, un nodo del mapa y de Echo, el punto de "OM." y el hover de "Ver credencial". Nunca como relleno de botones ni fondos.
+- Referencia: herramienta de ingeniería sobria, mate y plana. **Sin glows, sin degradados de color y sin sombras**, salvo la sombra leve del encabezado sobre la banda clara. El vidrio (`backdrop-blur`) es solo el del encabezado y, mínimo, el del botón del video de Echo.
+- El azul es un acento puntual: puntos de estado, pestaña activa, foco, el punto de "OM." y el hover de "Ver credencial". Nunca como relleno de botones ni fondos.
 - Un solo CTA primario por sección, en blanco hueso.
 - Animar solo `transform` y `opacity`; los cambios de hover pueden animar color.
 
@@ -171,17 +171,19 @@ Cuadrícula de 6 columnas desde 768 px, a 20 px de las insignia:
 
 Padding 20 / 24 px y separación 20 px. Cada tarjeta lleva meta, H3 `title-2`, texto, visual y, al pie, los chips y "Ver detalle →". Echo cambia los chips por los enlaces "Jugar" y "Repositorio".
 
-- **Visual de Portal 360:** tabla `hubdb.campos` con tres filas, flecha y tres campos de formulario esquemáticos. Genérico, `aria-hidden`.
-- **Visual de agentes de campo:** mapa esquemático de 132 px de alto, con ruta punteada `#D4D4D8`, tres paradas (la última en azul) y la etiqueta "roles y permisos · HubDB". `aria-hidden`.
-- **Visual de Echo:** `<canvas>` de al menos 220 px de alto. Un punto recorre una curva y deja una estela con tres ecos; el más cercano lleva el centro azul. Paso fijo a 60 Hz, `devicePixelRatio` hasta 2. Se detiene fuera de pantalla y con la pestaña oculta. Con movimiento reducido se dibuja un solo cuadro. `role="img"` con descripción.
+- **Portales:** flujo de arquitectura de tres nodos según `contenido.md`, en mono 12 px sobre `tinta`, con bordes de 1 px y flechas sutiles. Horizontal cuando hay espacio y vertical compacto en tarjetas estrechas.
+- **Echo:** video de gameplay completo con `object-contain` sobre negro puro, borde blanco al 8 % y radio de 12 px. Marco 4:5 en móvil y de al menos 220 px de alto desde 768 px. Usa `preload="metadata"`, póster, reproducción automática en línea, sin sonido y en bucle. Solo se carga y reproduce al entrar en pantalla. Se pausa fuera de pantalla y con la pestaña oculta. Con movimiento reducido se muestra el póster.
+- **Botón del video de Echo:** círculo de 32 px a 12 px de la esquina inferior derecha, con área táctil de 44 px e ícono de pausa o play sin texto. Fondo `obs` al 75 %, borde blanco 14 % (40 % en hover) y `backdrop-blur-sm`. Lo que elige la persona manda: si pausa, el video no se reanuda solo al volver a la pantalla; con movimiento reducido, puede reproducirlo.
 
 Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos del cliente.
 
 ### Modal de detalle
 
-- Panel `lift`, máx. 640 px, radio 16, alto máximo 88vh con desplazamiento interno, padding 24 / 32 px, sobre un velo negro al 65 %. En móvil sale desde abajo a todo el ancho, con radio solo arriba.
+- Panel `lift`, máx. 640 px, radio 16, alto máximo 88dvh con desplazamiento interno, padding 24 / 32 px, sobre un velo negro al 65 %. En móvil sale desde abajo a todo el ancho, con radio solo arriba.
 - Meta, título (`h2`), botón de cerrar de 44 px, resumen, "Arquitectura" (`dl` con hairlines y etiqueta de 112 px), un recuadro `obs` con "Decisión clave" y, según el proyecto, enlaces o la nota de proyecto privado.
-- Se prefiere `<dialog>` nativo con `showModal()`, como ya hacía el menú móvil: da foco atrapado y Esc sin código propio. Se cierra también con el velo. El foco entra en "Cerrar" y vuelve al botón que lo abrió.
+- Se prefiere `<dialog>` nativo con `showModal()`, como ya hacía el menú móvil: da foco atrapado y Esc sin código propio. Se cierra también con el velo. Un arrastre que empieza dentro del panel no lo cierra. El foco entra en "Cerrar" y vuelve al botón que lo abrió.
+- Entra como en el prototipo: `opacity` 0 → 1 y 14 px hacia arriba en 0.4 s.
+- ⌘K / Ctrl + K cierra el modal y abre la paleta; nunca quedan los dos abiertos. Al abrir cualquiera de los dos, la página no se desplaza ni cambia de ancho.
 
 ## Experiencia (`02 //`, banda clara)
 
@@ -231,7 +233,7 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 - **Tarjetas insignia:** al cambiar de pestaña o de herramienta, la cifra (0.45 s) y el JSON (0.35 s) aparecen 14 px hacia arriba, como en el prototipo.
 - La clase que oculta el contenido antes del reveal se agrega con JavaScript: **sin JavaScript, todo se ve**.
 - Curva común: `cubic-bezier(.2,.75,.15,1)`.
-- **Con `prefers-reduced-motion: reduce`:** sin animaciones ni transiciones, sin botones magnéticos ni movimiento de la retícula, desplazamiento inmediato, Echo en un cuadro y el globo quieto. El marquee se vuelve una lista estática centrada, sin repeticiones.
+- **Con `prefers-reduced-motion: reduce`:** sin animaciones ni transiciones, sin botones magnéticos ni movimiento de la retícula, desplazamiento inmediato, Echo en el póster y el globo quieto. El marquee se vuelve una lista estática centrada, sin repeticiones.
 
 ## Accesibilidad
 
@@ -247,9 +249,11 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 | Archivo | Uso en v7 |
 |---|---|
 | `portrait.webp` | **Nuevo.** Retrato de Sobre mí, 864 × 1152, fondo gris oscuro, 82 KB. Es la misma imagen del prototipo aprobado, con su firma de procedencia (C2PA) |
+| `echo-trailer.mp4` | **Nuevo.** Tráiler de Echo para el bento, 720 × 900, 32.5 s, sin sonido, 1.5 MB |
+| `echo-poster.webp` | **Nuevo.** Póster del tráiler, 17 KB |
 | `og.jpg` | Se rehace, ver abajo |
 
-Al cerrar el rediseño se borran de `public/`, después de comprobar que nada los usa: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp`, `echo.webp`, `echo_poster.webp` y `echo_preview.mp4`. Quedan en el historial de git.
+Al cerrar el rediseño se borran de `public/`, después de comprobar que nada los usa: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp`, `echo.webp`, `echo_poster.webp` y `echo_preview.mp4`. Quedan en el historial de git. Se conservan `echo-poster.webp` y `echo-trailer.mp4` para el bento.
 
 **Imagen `og` (1200 × 630, JPG estático):** fondo `obs` con la retícula del hero. A 72 px del borde izquierdo e inferior, "Ottoniel Menéndez" en Space Grotesk 700 de 96 px, tracking −0.045em, en `ink`; debajo, a 20 px, "Full Stack Developer" en Space Grotesk 500 de 40 px, en `soft`. Sin la palabra "Portafolio", sin URL y sin adornos.
 
@@ -272,6 +276,9 @@ Diferencias a propósito. Las primeras corrigen accesibilidad; las demás, datos
 | Tres herramientas de la terminal que no existen en el paquete, con JSON de ejemplo | Nombres y respuestas reales | Se comprueba contra `banguat-mcp` 1.0.2 |
 | H1 con tracking −0.045em | −0.05em | Con −0.045em queda una línea oscura entre las dos T de "OTTONIEL" |
 | Marquee sin MongoDB ni MySQL | Los incluye | Decisión de Ottoniel |
+| Visuales esquemáticos de los portales (formulario y mapa) | Flujos de arquitectura de tres nodos | Decisión de Ottoniel |
+| Echo dibujado en `<canvas>`, con la etiqueta "60 Hz" | Tráiler del juego en video, completo y sin etiqueta | Decisión de Ottoniel |
+| Animación de Echo sin forma de detenerla | Botón de pausa en el video | WCAG 2.2.2 |
 | Formulario que no envía | Formspree, con los estados de la v1 | Ya existe |
 | Línea "Cómo trabajo" sin enlaces | Tres enlaces de prueba | Regla de `contenido.md` |
 | Meridianos del globo desfasados 3 s | 1.5 s | Con media vuelta de diferencia se dibujan uno sobre otro y se ve uno solo |

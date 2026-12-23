@@ -1,18 +1,28 @@
 export const meta = {
   title: "Echo",
-  kind: "public",
-  tag: "Juego arcade · Build&Play de Open2",
-  media: { type: "trailer" },
+  kind: "echo",
+  tag: "Juego arcade · 32 KB · 0 librerías",
+  summary: "Juego de supervivencia en Canvas 2D y Web Audio: el recorrido de cada ronda se vuelve un eco que te persigue.",
   architecture: [
-    "Bucle de juego con paso fijo a 60 Hz",
-    "render en Canvas 2D",
-    "sonido generado con Web Audio",
+    ["Render", "Canvas 2D, sin librerías ni assets externos."],
+    ["Sonido", "Web Audio generado en el navegador."],
+    ["Simulación", "Determinista a 60 Hz."],
+    ["Peso", "32 KB en total."]
   ],
-  stack: ["JavaScript", "Canvas 2D", "Web Audio"],
+  decision: "Simulación con paso fijo para que cada partida se reproduzca igual.",
+  description: "Animación de Echo: un punto se mueve y su recorrido se convierte en ecos que lo siguen",
+  playLabel: "Reproducir video",
+  pauseLabel: "Pausar video",
   links: [
-    { label: "Jugar", href: "https://ottooniel.github.io/echo/" },
-    { label: "Repositorio", href: "https://github.com/ottooniel/echo" },
-  ],
+    {
+      label: "Jugar",
+      href: "https://ottooniel.github.io/echo/"
+    },
+    {
+      label: "Repositorio",
+      href: "https://github.com/ottooniel/echo"
+    }
+  ]
 };
 
-Juego de supervivencia en el navegador: cada ronda graba tu recorrido y lo convierte en un eco que te persigue en la siguiente. Entero en 32 KB, sin librerías ni assets, con simulación determinista a 60 Hz.
+Supervivencia en Canvas 2D y Web Audio con simulación determinista a 60 Hz.
