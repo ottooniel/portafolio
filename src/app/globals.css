@@ -103,9 +103,15 @@
 
   /* El encabezado v7 usa scroll-mt-24 en las secciones. No se suma scroll-padding-top. */
 
-  /* Con el menú móvil abierto, la página de atrás no se desplaza. */
+  /* Con la paleta o un modal abierto, la página de atrás no se desplaza. */
   html:has(dialog[open]) {
     overflow: hidden;
+  }
+
+  /* La portada reserva el ancho de la barra de desplazamiento: al abrir un modal no se corre.
+     La 404 no, porque no se desplaza y quedaría una franja vacía. */
+  html:has(#proyectos) {
+    scrollbar-gutter: stable;
   }
 }
 

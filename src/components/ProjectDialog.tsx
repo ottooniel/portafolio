@@ -13,6 +13,7 @@ export default function ProjectDialog({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const pressedBackdrop = useRef(false);
 
   return (
     <>
@@ -29,10 +30,14 @@ export default function ProjectDialog({
         ref={dialog}
         aria-labelledby={titleId}
         onClose={() => trigger.current?.focus({ preventScroll: true })}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
+        // Solo cierra si el clic empieza en el velo: al seleccionar texto, el puntero puede soltarse fuera del panel.
+        onPointerDown={(event) => {
+          pressedBackdrop.current = event.target === event.currentTarget;
         }}
-        className="mx-auto mt-auto mb-0 max-h-[88vh] w-full max-w-[640px] overflow-y-auto overscroll-contain rounded-t-2xl bg-lift p-0 text-ink backdrop:bg-black/65 sm:my-auto sm:rounded-2xl"
+        onClick={(event) => {
+          if (pressedBackdrop.current && event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="mx-auto mt-auto mb-0 max-h-[88dvh] w-full max-w-[640px] overflow-y-auto overscroll-contain rounded-t-2xl bg-lift p-0 text-ink backdrop:bg-black/65 open:animate-swap open:[animation-duration:400ms] sm:my-auto sm:rounded-2xl"
       >
         <div className="body rounded-[inherit] border border-white/10 p-6 sm:p-8">
           <div className="mb-4 flex items-start justify-between gap-4">

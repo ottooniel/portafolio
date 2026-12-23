@@ -178,9 +178,11 @@ Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos
 
 ### Modal de detalle
 
-- Panel `lift`, máx. 640 px, radio 16, alto máximo 88vh con desplazamiento interno, padding 24 / 32 px, sobre un velo negro al 65 %. En móvil sale desde abajo a todo el ancho, con radio solo arriba.
+- Panel `lift`, máx. 640 px, radio 16, alto máximo 88dvh con desplazamiento interno, padding 24 / 32 px, sobre un velo negro al 65 %. En móvil sale desde abajo a todo el ancho, con radio solo arriba.
 - Meta, título (`h2`), botón de cerrar de 44 px, resumen, "Arquitectura" (`dl` con hairlines y etiqueta de 112 px), un recuadro `obs` con "Decisión clave" y, según el proyecto, enlaces o la nota de proyecto privado.
-- Se prefiere `<dialog>` nativo con `showModal()`, como ya hacía el menú móvil: da foco atrapado y Esc sin código propio. Se cierra también con el velo. El foco entra en "Cerrar" y vuelve al botón que lo abrió.
+- Se prefiere `<dialog>` nativo con `showModal()`, como ya hacía el menú móvil: da foco atrapado y Esc sin código propio. Se cierra también con el velo. Un arrastre que empieza dentro del panel no lo cierra. El foco entra en "Cerrar" y vuelve al botón que lo abrió.
+- Entra como en el prototipo: `opacity` 0 → 1 y 14 px hacia arriba en 0.4 s.
+- ⌘K / Ctrl + K cierra el modal y abre la paleta; nunca quedan los dos abiertos. Al abrir cualquiera de los dos, la página no se desplaza ni cambia de ancho.
 
 ## Experiencia (`02 //`, banda clara)
 
@@ -246,6 +248,8 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 | Archivo | Uso en v7 |
 |---|---|
 | `portrait.webp` | **Nuevo.** Retrato de Sobre mí, 864 × 1152, fondo gris oscuro, 82 KB. Es la misma imagen del prototipo aprobado, con su firma de procedencia (C2PA) |
+| `echo-trailer.mp4` | **Nuevo.** Tráiler de Echo para el bento, 720 × 900, 32.5 s, sin sonido, 1.5 MB |
+| `echo-poster.webp` | **Nuevo.** Póster del tráiler, 17 KB |
 | `og.jpg` | Se rehace, ver abajo |
 
 Al cerrar el rediseño se borran de `public/`, después de comprobar que nada los usa: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp`, `echo.webp`, `echo_poster.webp` y `echo_preview.mp4`. Quedan en el historial de git. Se conservan `echo-poster.webp` y `echo-trailer.mp4` para el bento.
@@ -271,6 +275,8 @@ Diferencias a propósito. Las primeras corrigen accesibilidad; las demás, datos
 | Tres herramientas de la terminal que no existen en el paquete, con JSON de ejemplo | Nombres y respuestas reales | Se comprueba contra `banguat-mcp` 1.0.2 |
 | H1 con tracking −0.045em | −0.05em | Con −0.045em queda una línea oscura entre las dos T de "OTTONIEL" |
 | Marquee sin MongoDB ni MySQL | Los incluye | Decisión de Ottoniel |
+| Visuales esquemáticos de los portales (formulario y mapa) | Flujos de arquitectura de tres nodos | Decisión de Ottoniel |
+| Echo dibujado en `<canvas>`, con la etiqueta "60 Hz" | Tráiler del juego en video, completo y sin etiqueta | Decisión de Ottoniel |
 | Formulario que no envía | Formspree, con los estados de la v1 | Ya existe |
 | Línea "Cómo trabajo" sin enlaces | Tres enlaces de prueba | Regla de `contenido.md` |
 | Meridianos del globo desfasados 3 s | 1.5 s | Con media vuelta de diferencia se dibujan uno sobre otro y se ve uno solo |

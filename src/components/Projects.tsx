@@ -33,7 +33,7 @@ export default function Projects() {
             meta.kind === "flagship" ? null : (
               <Reveal
                 key={meta.title}
-                delay={meta.kind === "echo" ? 100 : 0}
+                delay={meta.kind === "echo" ? 100 : meta.kind === "map" ? 60 : 0}
                 className={
                   meta.kind === "echo"
                     ? "md:col-span-3 lg:col-span-2 lg:row-span-2"
