@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonClass } from "@/components/Button";
-import Nav from "@/components/Nav";
+import Header from "@/components/Header";
 import NotFoundPath from "@/components/NotFoundPath";
 import TextLink from "@/components/TextLink";
 import { name, notFound } from "@/content/site";
@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: notFound.tabTitle };
 export default function NotFound() {
   return (
     <>
-      <Nav />
+      <Header />
       <div className="relative isolate flex min-h-dvh flex-col pt-16 md:pt-20">
         {/* Mismo fondo que el hero, pero fijo: solo el póster, atenuado y con degradado hacia `bg`. */}
         <Image

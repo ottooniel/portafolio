@@ -19,7 +19,7 @@ Aprobado por Ottoniel el 2026-11-13. Si hay que cambiar el orden o el alcance de
 - [x] Fase 7.1 — Animaciones al hacer scroll
 - [x] Fase 7.2 — Contenido v6
 - [x] Fase 7.3 — Rediseño editorial v6
-- [ ] Fase 7.4 — Base v7 y encabezado
+- [x] Fase 7.4 — Base v7 y encabezado
 - [ ] Fase 7.5 — Hero v7
 - [ ] Fase 7.6 — Proyectos insignia
 - [ ] Fase 7.7 — Bento y modal
