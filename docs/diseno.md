@@ -45,6 +45,8 @@ Se definen en `@theme` de Tailwind (`globals.css`). Ningún componente lleva un 
 | `danger-text` | `#FCA5A5` | Texto de error |
 | `white` | `#FFFFFF` | Hover del CTA, tarjetas de la banda clara, y base de los bordes sobre oscuro |
 
+Hasta la fase 7.9, `line` de la v6 sigue siendo blanco al 10 % sobre oscuro. El `line` de esta tabla (`#E4E4E7`, hairlines sobre claro) se usa como `line-light`. El `danger` de la v6 (`#FF7A7A`) se conserva; el de esta tabla (`#F87171`) se usa como `danger-v7`. La 7.8 no debe usar `border-line` sobre marfil: hoy no se ve.
+
 Bordes sobre oscuro, siempre blanco con opacidad: 10 % en tarjetas, paneles y hairlines; 15 % en botones secundarios; 20 % en el botón "Contactar"; 38 % en los campos del formulario.
 
 Contraste calculado (WCAG 2.1):

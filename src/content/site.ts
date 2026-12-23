@@ -37,6 +37,8 @@ export const navLinks = [
 
 export const palette = {
   openLabel: "Abrir paleta de comandos (Ctrl o Cmd + K)",
+  closeLabel: "Cerrar paleta (Esc)",
+  close: "Esc",
   menu: "Menú",
   shortcut: "⌘K",
   placeholder: "Escribe un comando o una sección…",
@@ -50,6 +52,16 @@ export const palette = {
     experiencia: "Experiencia",
     "sobre-mi": "Sobre mí",
     contacto: "Contacto",
+  },
+  hints: {
+    proyectos: "01 //",
+    experiencia: "02 //",
+    "sobre-mi": "03 //",
+    contacto: "04 //",
+    copyEmail: "ottonielm64@gmail.com",
+    github: "github.com/ottooniel",
+    linkedin: "linkedin.com/in/ottoniel-menendez",
+    radar: "radarguatecompras.com",
   },
   copyEmail: "Copiar correo",
   github: "Abrir GitHub",

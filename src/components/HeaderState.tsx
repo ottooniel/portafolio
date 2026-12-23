@@ -22,24 +22,17 @@ export default function HeaderState() {
       .map((link) => document.getElementById(link.id))
       .filter((node): node is HTMLElement => node !== null);
 
-    const visible = new Map<string, number>();
+    const crossing = new Set<string>();
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          visible.set(entry.target.id, entry.intersectionRatio);
+          if (entry.isIntersecting) crossing.add(entry.target.id);
+          else crossing.delete(entry.target.id);
         }
-        let best: string | null = null;
-        let bestRatio = 0;
-        for (const link of navLinks) {
-          const ratio = visible.get(link.id) ?? 0;
-          if (ratio > bestRatio) {
-            best = link.id;
-            bestRatio = ratio;
-          }
-        }
-        setActive(bestRatio > 0 ? best : null);
+        const active = [...navLinks].reverse().find((link) => crossing.has(link.id));
+        setActive(active?.id ?? null);
       },
-      { threshold: [0, 0.15, 0.35, 0.55, 0.75] },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
     );
     for (const section of sections) sectionObserver.observe(section);
 

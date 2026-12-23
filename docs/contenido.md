@@ -25,10 +25,20 @@ Fuente única de textos del sitio, según el rediseño v7 (prototipo aprobado el
 - Enlaces: `01 // proyectos` · `02 // experiencia` · `03 // sobre mí` · `04 // contacto`
 - Botón: `Menú` (solo debajo de 1024 px) y `⌘K`
 - Paleta, campo: "Escribe un comando o una sección…"
+- Paleta, cerrar: `Esc`, con `aria-label` "Cerrar paleta (Esc)"
 - Grupos y comandos:
   - Ir a: las cuatro secciones
   - Acciones: `Copiar correo`
   - Enlaces: `Abrir GitHub` · `Abrir LinkedIn` · `Abrir Radar Guatecompras`
+- Pistas de la paleta, a la derecha de cada fila:
+  - Proyectos: `01 //`
+  - Experiencia: `02 //`
+  - Sobre mí: `03 //`
+  - Contacto: `04 //`
+  - Copiar correo: `ottonielm64@gmail.com`
+  - Abrir GitHub: `github.com/ottooniel`
+  - Abrir LinkedIn: `linkedin.com/in/ottoniel-menendez`
+  - Abrir Radar Guatecompras: `radarguatecompras.com`
 - Avisos: "Correo copiado" · "No se pudo copiar el correo"
 - Sin resultados: "Nada coincide con “{búsqueda}”." y el botón `Ver todos los comandos`
 - Ayuda: `↑ ↓ moverse` · `Enter abrir` · `Esc cerrar`

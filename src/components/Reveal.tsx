@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ElementType } from "react";
 
 // Oculta el contenido solo con JavaScript. Sin JS se ve completo. El reveal ocurre una vez.
 export default function Reveal({
+  as,
   children,
   delay = 0,
   className = "",
 }: {
+  as?: "div" | "li" | "article";
   children: React.ReactNode;
   delay?: number;
   className?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const Tag = (as ?? "div") as ElementType;
+  const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const node = ref.current;
@@ -39,8 +42,8 @@ export default function Reveal({
   }, [delay]);
 
   return (
-    <div ref={ref} className={className}>
+    <Tag ref={ref} className={className}>
       {children}
-    </div>
+    </Tag>
   );
 }

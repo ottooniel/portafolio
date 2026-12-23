@@ -7,6 +7,7 @@ type Command = {
   id: string;
   group: string;
   label: string;
+  hint: string;
   href?: string;
   external?: boolean;
   action?: "copy-email";
@@ -17,12 +18,40 @@ const commands: Command[] = [
     id: link.id,
     group: palette.groups.go,
     label: palette.sections[link.id as keyof typeof palette.sections],
+    hint: palette.hints[link.id as keyof typeof palette.hints],
     href: link.href,
   })),
-  { id: "copy-email", group: palette.groups.actions, label: palette.copyEmail, action: "copy-email" },
-  { id: "github", group: palette.groups.links, label: palette.github, href: social.github, external: true },
-  { id: "linkedin", group: palette.groups.links, label: palette.linkedin, href: social.linkedin, external: true },
-  { id: "radar", group: palette.groups.links, label: palette.radar, href: social.radar, external: true },
+  {
+    id: "copy-email",
+    group: palette.groups.actions,
+    label: palette.copyEmail,
+    hint: palette.hints.copyEmail,
+    action: "copy-email",
+  },
+  {
+    id: "github",
+    group: palette.groups.links,
+    label: palette.github,
+    hint: palette.hints.github,
+    href: social.github,
+    external: true,
+  },
+  {
+    id: "linkedin",
+    group: palette.groups.links,
+    label: palette.linkedin,
+    hint: palette.hints.linkedin,
+    href: social.linkedin,
+    external: true,
+  },
+  {
+    id: "radar",
+    group: palette.groups.links,
+    label: palette.radar,
+    hint: palette.hints.radar,
+    href: social.radar,
+    external: true,
+  },
 ];
 
 function fold(value: string) {
@@ -71,11 +100,13 @@ export default function CommandPalette() {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
+  const fromKeyboard = useRef(false);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const listId = useId();
+  const labelId = useId();
   const inputId = useId();
 
   const filtered = useMemo(() => {
@@ -117,6 +148,11 @@ export default function CommandPalette() {
     window.location.assign(command.href);
   };
 
+  const moveActive = (next: number) => {
+    fromKeyboard.current = true;
+    setActive(next);
+  };
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
@@ -134,6 +170,14 @@ export default function CommandPalette() {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  useEffect(() => {
+    if (!fromKeyboard.current) return;
+    fromKeyboard.current = false;
+    const command = filtered[active];
+    if (!command) return;
+    document.getElementById(`${listId}-${command.id}`)?.scrollIntoView({ block: "nearest" });
+  }, [active, filtered, listId]);
+
   const groups = useMemo(() => {
     const order = [palette.groups.go, palette.groups.actions, palette.groups.links];
     return order
@@ -142,6 +186,7 @@ export default function CommandPalette() {
   }, [filtered]);
 
   const activeCommand = filtered[active];
+  const listboxId = filtered.length > 0 ? listId : undefined;
 
   return (
     <>
@@ -160,7 +205,7 @@ export default function CommandPalette() {
 
       <dialog
         ref={dialog}
-        aria-labelledby={inputId}
+        aria-labelledby={labelId}
         onClose={() => {
           setOpen(false);
           lastFocus.current?.focus();
@@ -170,15 +215,16 @@ export default function CommandPalette() {
         }}
         className="mx-auto mt-[12vh] mb-auto w-[min(560px,calc(100%-32px))] max-w-[560px] rounded-2xl border border-white/10 bg-lift p-0 text-ink backdrop:bg-black/60"
       >
-        <div className="border-b border-white/10 px-4 py-3">
-          <label id={inputId} className="sr-only">
+        <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+          <label id={labelId} htmlFor={inputId} className="sr-only">
             {palette.placeholder}
           </label>
           <input
             ref={input}
+            id={inputId}
             role="combobox"
-            aria-expanded="true"
-            aria-controls={listId}
+            aria-expanded={filtered.length > 0}
+            aria-controls={listboxId}
             aria-autocomplete="list"
             aria-activedescendant={activeCommand ? `${listId}-${activeCommand.id}` : undefined}
             value={query}
@@ -190,23 +236,31 @@ export default function CommandPalette() {
             onKeyDown={(event) => {
               if (event.key === "ArrowDown") {
                 event.preventDefault();
-                setActive((index) => (filtered.length === 0 ? 0 : (index + 1) % filtered.length));
+                moveActive(filtered.length === 0 ? 0 : (active + 1) % filtered.length);
               } else if (event.key === "ArrowUp") {
                 event.preventDefault();
-                setActive((index) => (filtered.length === 0 ? 0 : (index - 1 + filtered.length) % filtered.length));
+                moveActive(filtered.length === 0 ? 0 : (active - 1 + filtered.length) % filtered.length);
               } else if (event.key === "Home") {
                 event.preventDefault();
-                setActive(0);
+                moveActive(0);
               } else if (event.key === "End") {
                 event.preventDefault();
-                setActive(Math.max(filtered.length - 1, 0));
+                moveActive(Math.max(filtered.length - 1, 0));
               } else if (event.key === "Enter") {
                 event.preventDefault();
                 if (activeCommand) void run(activeCommand);
               }
             }}
-            className="w-full bg-transparent text-[16px] text-ink placeholder:text-soft"
+            className="min-w-0 flex-1 bg-transparent text-[16px] text-ink placeholder:text-soft"
           />
+          <button
+            type="button"
+            aria-label={palette.closeLabel}
+            onClick={closePalette}
+            className="mono-meta inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/15 text-soft"
+          >
+            {palette.close}
+          </button>
         </div>
 
         <div className="max-h-[52vh] overflow-y-auto py-2">
@@ -244,7 +298,8 @@ export default function CommandPalette() {
                         onClick={() => void run(command)}
                       >
                         <CommandIcon command={command} />
-                        <span className="ui flex-1">{command.label}</span>
+                        <span className="ui min-w-0 flex-1 truncate">{command.label}</span>
+                        <span className="mono-meta max-w-[45%] truncate text-soft">{command.hint}</span>
                       </div>
                     );
                   })}
