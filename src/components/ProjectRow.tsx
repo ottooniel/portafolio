@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { diagramNote, type HowItsMade as HowItsMadeData, type ProjectMeta } from "@/content/projects";
+import { diagramNote, type HowItsMade as HowItsMadeData, type RowMeta } from "@/content/projects";
 import EchoTrailer from "./EchoTrailer";
 import Fact from "./Fact";
 import FlowDiagram from "./FlowDiagram";
 import TextLink from "./TextLink";
 
-function Media({ media }: { media: ProjectMeta["media"] }) {
+function Media({ media }: { media: RowMeta["media"] }) {
   if (media.type === "diagram") {
     return (
       <div className="rounded-[6px] border border-line bg-white/2 px-4 py-7 md:px-8 md:py-10">
@@ -60,7 +60,7 @@ function HowItsMade({ title, items }: HowItsMadeData) {
   );
 }
 
-export default function ProjectRow({ meta, children }: { meta: ProjectMeta; children: React.ReactNode }) {
+export default function ProjectRow({ meta, children }: { meta: RowMeta; children: React.ReactNode }) {
   const titleId = `proyecto-${meta.title.toLowerCase().replaceAll(" ", "-")}`;
   const stack = meta.stack.join(" · ");
 

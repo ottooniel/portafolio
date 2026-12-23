@@ -1,0 +1,27 @@
+export const meta = {
+  title: "Radar Guatecompras",
+  kind: "flagship",
+  tag: "Producto propio · En producción · radarguatecompras.com",
+  stack: ["Next.js", "OCDS", "MCP"],
+  links: [
+    { label: "radarguatecompras.com", href: "https://radarguatecompras.com" },
+    { label: "Repositorio", href: "https://github.com/ottooniel/radar-guatecompras" },
+  ],
+  // Las cuatro cifras y la fecha de `source` se actualizan juntas, nunca una sola (docs/contenido.md).
+  panel: {
+    type: "radar",
+    domain: "radarguatecompras.com",
+    badge: "MCP",
+    tabsLabel: "Indicadores de Radar Guatecompras",
+    summaryLabel: "Todos los indicadores",
+    tabs: [
+      { label: "Abiertos", value: "1,424", name: "concursos abiertos", note: "Procesos de compra pública que reciben ofertas." },
+      { label: "Adjudicados", value: "100,621", name: "concursos adjudicados", note: "Procesos que ya tienen proveedor asignado." },
+      { label: "Compradoras", value: "968", name: "unidades compradoras", note: "Unidades del Estado con procesos adjudicados." },
+      { label: "Proveedores", value: "4,842", name: "proveedores", note: "Empresas y personas con procesos adjudicados." },
+    ],
+    source: "Fuente: datos públicos OCDS de compras del Estado · Datos al 22 dic. 2026",
+  },
+};
+
+Plataforma de datos públicos OCDS de compras del Estado de Guatemala, con servidor MCP para asistentes de IA.

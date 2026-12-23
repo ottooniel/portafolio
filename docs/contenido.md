@@ -63,6 +63,7 @@ En v7 este marquee reemplaza la sección Stack. Cada tarjeta de proyecto lleva a
 - H2: Proyectos
 - Nota: Productos propios en producción y trabajo de cliente.
 - Orden: Radar Guatecompras y banguat-mcp (insignia); Portal 360, Echo y Portal para agentes de campo (bento).
+- Nombre accesible de los chips: "Tecnologías de {proyecto}".
 - "Este portafolio" sale de la lista en v7. Su prueba de proceso queda en la línea "Cómo trabajo" de Sobre mí.
 
 ### Radar Guatecompras
@@ -84,6 +85,7 @@ Panel, con datos al 22 de diciembre de 2026:
 - Pie del panel: Fuente: datos públicos OCDS de compras del Estado · Datos al 22 dic. 2026
 - De dónde salen: la cifra de abiertos está en la portada de radarguatecompras.com; las otras tres, en el resumen de su herramienta `explorar_compras` sin filtros. El prototipo decía 1,459 abiertos: ese número cambia cada día.
 - Las cuatro cifras y la fecha se actualizan juntas, nunca una sola.
+- Nombres accesibles: pestañas, "Indicadores de Radar Guatecompras"; cuadrícula de cifras, "Todos los indicadores".
 
 ### banguat-mcp
 
@@ -132,6 +134,7 @@ Terminal. Los nombres de las herramientas son los del paquete 1.0.2 y las respue
 ```
 
 - Pie de la terminal: Respuestas de noviembre de 2026, recortadas · 6 herramientas por stdio
+- Nombres accesibles: opciones, "Herramienta del servidor MCP"; botón en reposo, "Copiar el comando npx -y banguat-mcp". Avisos al copiar: "Comando copiado" · "No se pudo copiar".
 - Las otras tres herramientas son `tipo_cambio_moneda`, `tipo_cambio_moneda_rango` y `convertir_monto`. No existen `tipo_cambio_dia`, `tipo_cambio_rango` ni `variables_disponibles`, que aparecían en el prototipo.
 
 ### Portal 360
