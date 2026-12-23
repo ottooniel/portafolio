@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
-import Stack from "@/components/Stack";
 
 export default function Home() {
   return (
@@ -16,8 +15,6 @@ export default function Home() {
         <Projects />
         <Experience />
         <About />
-        {/* Stack sale en la fase 7.5; se conserva aquí para no adelantar esa fase. */}
-        <Stack />
         <Contact />
       </main>
       <Footer />

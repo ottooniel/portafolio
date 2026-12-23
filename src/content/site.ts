@@ -78,23 +78,15 @@ export const palette = {
   },
 };
 
-// Las partes con `em` van en color `text` dentro de la frase.
-export type RichText = (string | { em: string })[];
-
 export const hero = {
   firstName: "Ottoniel",
   lastName: "Menéndez",
   role: "Full Stack Developer",
-  phrase: [
-    "Construyo portales web para el ",
-    { em: "sector financiero" },
-    " sobre HubSpot CMS. En mis proyectos propios conecto ",
-    { em: "agentes de IA" },
-    " con datos de Guatemala.",
-  ] satisfies RichText,
+  // Va después de `role`, que se muestra en color `ink`.
+  phrase: " · Portales financieros y productos con agentes de IA",
   primary: { label: "Ver proyectos", href: "/#proyectos" },
   secondary: { label: "Contactar", href: "/#contacto" },
-  location: "Guatemala",
+  location: "Guatemala · UTC-6",
 };
 
 const niuUrl = "https://niu.solutions/";
@@ -158,14 +150,20 @@ export const experience = {
   },
 };
 
+// Marquee del hero.
 export const stack = {
   title: "Stack",
-  rows: [
-    { label: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HubL"] },
-    { label: "Backend", items: ["Node.js", "Funciones serverless"] },
-    { label: "Datos", items: ["MongoDB", "MySQL", "HubDB"] },
-    { label: "CMS", items: ["HubSpot CMS"] },
-    { label: "Herramientas", items: ["Git", "GitHub", "GitHub Actions", "APIs de Google"] },
+  items: [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "MongoDB",
+    "MySQL",
+    "MCP",
+    "HubSpot CMS",
+    "GitHub Actions",
+    "Canvas 2D",
   ],
 };
 
