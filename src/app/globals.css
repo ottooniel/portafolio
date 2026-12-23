@@ -2,7 +2,7 @@
 
 /* El acento se cambia solo aquí. */
 :root {
-  --accent: #1e90ff;
+  --accent: #2563eb;
 }
 
 @theme inline {
@@ -22,6 +22,23 @@
   --color-white: #ffffff;
   --color-black: #000000;
 
+  /* Tokens v7. Conviven con los de la v6 hasta la fase 7.9.
+     `line` de la v7 (#E4E4E7, hairlines sobre claro) choca con `line` de la v6
+     (blanco 10 % sobre oscuro): queda como `line-light` hasta el remapeo. */
+  --color-obs: #0b0b0d;
+  --color-card: #131316;
+  --color-lift: #1a1a1e;
+  --color-ink: #f5f4f0;
+  --color-soft: #a1a1aa;
+  --color-meta: #80808a;
+  --color-code: #c9c9cf;
+  --color-bone: #f5f4f0;
+  --color-tinta: #111113;
+  --color-tinta2: #52525b;
+  --color-line-light: #e4e4e7;
+  --color-danger-v7: #f87171;
+  --color-danger-text: #fca5a5;
+
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -38,11 +55,11 @@
 
 @layer base {
   html {
-    background-color: var(--color-bg);
+    background-color: var(--color-obs);
   }
 
   body {
-    background-color: var(--color-bg);
+    background-color: var(--color-obs);
     color: var(--color-text-body);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -50,8 +67,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-white);
-    outline-offset: 4px;
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
   /* Tailwind 4 ya no pone el cursor de mano en los botones. */
@@ -60,14 +77,7 @@
     cursor: pointer;
   }
 
-  /* Las anclas y los elementos que reciben foco quedan debajo de la barra fija (80 px, móvil 64 px). */
-  html {
-    scroll-padding-top: 64px;
-
-    @media (width >= 48rem) {
-      scroll-padding-top: 80px;
-    }
-  }
+  /* El encabezado v7 usa scroll-mt-24 en las secciones. No se suma scroll-padding-top. */
 
   /* Con el menú móvil abierto, la página de atrás no se desplaza. */
   html:has(dialog[open]) {
@@ -302,6 +312,278 @@
       animation-timeline: --sec;
       animation-range: entry 0px entry 240px;
     }
+  }
+}
+
+/* Contenedor v7: máx. 1240 px, padding 16 px (24 px desde 640 px). */
+@utility wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 16px;
+
+  @media (width >= 40rem) {
+    padding-inline: 24px;
+  }
+}
+
+/* Grano mate: capa fija, ruido SVG de 160 px, opacidad 0.045, overlay. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/*
+ * Escala tipográfica v7 (diseno.md → Tipografía). Convive con las utilidades `type-*` de la v6.
+ * El color va aparte. Cifras: tabular-nums. Títulos: text-wrap balance. Párrafos: pretty.
+ */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(44px, 15.5vw, 176px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+@utility title-contact {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(40px, 7.5vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+@utility title-1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@utility figure {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility title-flag {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@utility title-flag-mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@utility title-modal {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility title-2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility lead {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+@utility hero-sub {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(17px, 1.9vw, 21px);
+  line-height: 1.375;
+  text-wrap: pretty;
+}
+
+@utility body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@utility ui {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@utility mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@utility mono-meta {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@utility mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* Encabezado de vidrio. El tema claro lo marca HeaderState con data-light. */
+.site-header {
+  background-color: color-mix(in srgb, var(--color-obs) 75%, transparent);
+  border-color: rgb(255 255 255 / 0.1);
+  color: var(--color-ink);
+  transition:
+    background-color 250ms,
+    border-color 250ms,
+    color 250ms,
+    box-shadow 250ms;
+}
+
+.site-header[data-light] {
+  background-color: color-mix(in srgb, var(--color-bone) 85%, transparent);
+  border-color: var(--color-line-light);
+  color: var(--color-tinta);
+  box-shadow: 0 6px 24px rgb(17 17 19 / 0.06);
+}
+
+.site-header .nav-link {
+  color: var(--color-soft);
+}
+
+.site-header[data-light] .nav-link {
+  color: var(--color-tinta2);
+}
+
+.site-header .nav-link[aria-current="true"] {
+  color: var(--color-ink);
+}
+
+.site-header .nav-link[aria-current="true"] .nav-dot {
+  display: inline-block;
+}
+
+.site-header[data-light] .nav-link[aria-current="true"] {
+  color: var(--color-tinta);
+}
+
+.site-header .palette-btn {
+  color: var(--color-ink);
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+.site-header[data-light] .palette-btn {
+  color: var(--color-tinta);
+  border-color: var(--color-line-light);
+}
+
+.palette-close {
+  color: var(--color-soft);
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+@media (hover: hover) {
+  .site-header .nav-link,
+  .site-header .palette-btn,
+  .palette-close {
+    transition:
+      color 150ms,
+      border-color 150ms,
+      background-color 150ms;
+  }
+
+  .site-header .nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .site-header[data-light] .nav-link:hover {
+    color: var(--color-tinta);
+  }
+
+  .site-header .palette-btn:hover,
+  .palette-close:hover {
+    color: var(--color-ink);
+    border-color: rgb(255 255 255 / 0.22);
+    background-color: rgb(255 255 255 / 0.06);
+  }
+
+  .site-header[data-light] .palette-btn:hover {
+    color: var(--color-tinta);
+    border-color: color-mix(in srgb, var(--color-tinta) 24%, transparent);
+    background-color: color-mix(in srgb, var(--color-tinta) 5%, transparent);
+  }
+}
+
+/*
+ * Reveal v7: la clase que oculta se agrega con JavaScript. Sin JS, todo se ve.
+ * opacity 0 → 1 y 22 px hacia arriba en 0.8 s, una sola vez.
+ */
+.reveal-v7 {
+  opacity: 0;
+  translate: 0 22px;
+}
+
+.reveal-v7.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.75, 0.15, 1),
+    translate 0.8s cubic-bezier(0.2, 0.75, 0.15, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-v7 {
+    opacity: 1;
+    translate: none;
   }
 }
 

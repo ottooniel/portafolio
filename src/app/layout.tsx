@@ -59,7 +59,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       {/* `#inicio` es el destino de "Volver arriba". */}
-      <body id="inicio">{children}</body>
+      <body id="inicio">
+        <div className="grain" aria-hidden="true" />
+        {children}
+      </body>
     </html>
   );
 }

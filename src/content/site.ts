@@ -10,8 +10,9 @@ export const meta = {
 
 export const social = {
   github: "https://github.com/ottooniel",
-  linkedin: "https://www.linkedin.com/in/ottoniel-men%C3%A9ndez/",
+  linkedin: "https://www.linkedin.com/in/ottoniel-menendez",
   email: "ottonielm64@gmail.com",
+  radar: "https://radarguatecompras.com",
 };
 
 export const socialLinks = [
@@ -22,13 +23,60 @@ export const socialLinks = [
 // El destino es el <main> de cada página.
 export const skipLink = { label: "Saltar al contenido", href: "#contenido" };
 
+export const brand = {
+  mark: "OM.",
+  ariaLabel: "Ottoniel Menéndez, ir al inicio",
+};
+
 export const navLinks = [
-  { label: "Sobre mí", href: "/#sobre-mi" },
-  { label: "Proyectos", href: "/#proyectos" },
-  { label: "Experiencia", href: "/#experiencia" },
-  { label: "Stack", href: "/#stack" },
-  { label: "Contacto", href: "/#contacto" },
+  { id: "proyectos", index: "01", label: "proyectos", href: "/#proyectos" },
+  { id: "experiencia", index: "02", label: "experiencia", href: "/#experiencia" },
+  { id: "sobre-mi", index: "03", label: "sobre mí", href: "/#sobre-mi" },
+  { id: "contacto", index: "04", label: "contacto", href: "/#contacto" },
 ];
+
+export const palette = {
+  openLabel: "Abrir paleta de comandos (Ctrl o Cmd + K)",
+  closeLabel: "Cerrar paleta (Esc)",
+  close: "Esc",
+  menu: "Menú",
+  shortcut: "⌘K",
+  placeholder: "Buscar sección o acción…",
+  groups: {
+    go: "Ir a",
+    actions: "Acciones",
+    links: "Enlaces",
+  },
+  sections: {
+    proyectos: "Proyectos",
+    experiencia: "Experiencia",
+    "sobre-mi": "Sobre mí",
+    contacto: "Contacto",
+  },
+  hints: {
+    proyectos: "01 //",
+    experiencia: "02 //",
+    "sobre-mi": "03 //",
+    contacto: "04 //",
+    copyEmail: "ottonielm64@gmail.com",
+    github: "github.com/ottooniel",
+    linkedin: "linkedin.com/in/ottoniel-menendez",
+    radar: "radarguatecompras.com",
+  },
+  copyEmail: "Copiar correo",
+  github: "Abrir GitHub",
+  linkedin: "Abrir LinkedIn",
+  radar: "Abrir Radar Guatecompras",
+  copied: "Correo copiado",
+  copyFailed: "No se pudo copiar el correo",
+  empty: "Nada coincide con “{búsqueda}”.",
+  showAll: "Ver todos los comandos",
+  help: {
+    move: "↑ ↓ moverse",
+    open: "Enter abrir",
+    close: "Esc cerrar",
+  },
+};
 
 // Las partes con `em` van en color `text` dentro de la frase.
 export type RichText = (string | { em: string })[];
