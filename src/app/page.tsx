@@ -14,8 +14,11 @@ export default function Home() {
       <main id="contenido" tabIndex={-1} className="outline-none">
         <Hero />
         <Projects />
-        <Experience />
-        <About />
+        {/* HeaderState usa data-band para pasar el encabezado a su versión clara. */}
+        <div data-band="light" className="bg-bone">
+          <Experience />
+          <About />
+        </div>
         {/* Stack sale en la fase 7.5; se conserva aquí para no adelantar esa fase. */}
         <Stack />
         <Contact />

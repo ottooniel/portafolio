@@ -245,7 +245,7 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 
 | Archivo | Uso en v7 |
 |---|---|
-| `portrait.webp` | **Nuevo.** Retrato de Sobre mí, 864 × 1152, fondo gris oscuro, 77 KB. Está en el prototipo aprobado; se copia a `public/` |
+| `portrait.webp` | **Nuevo.** Retrato de Sobre mí, 864 × 1152, fondo gris oscuro, 82 KB. Es la misma imagen del prototipo aprobado, con su firma de procedencia (C2PA) |
 | `og.jpg` | Se rehace, ver abajo |
 
 Al cerrar el rediseño se borran de `public/`, después de comprobar que nada los usa: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp`, `echo.webp`, `echo_poster.webp` y `echo_preview.mp4`. Quedan en el historial de git.
