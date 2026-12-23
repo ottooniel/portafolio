@@ -23,7 +23,7 @@ Aprobado por Ottoniel el 2026-11-13. Si hay que cambiar el orden o el alcance de
 - [ ] Fase 7.5 — Hero v7
 - [x] Fase 7.6 — Proyectos insignia
 - [ ] Fase 7.7 — Bento y modal
-- [ ] Fase 7.8 — Experiencia y Sobre mí
+- [x] Fase 7.8 — Experiencia y Sobre mí
 - [ ] Fase 7.9 — Contacto, 404 y limpieza
 - [ ] Fase 8 — Despliegue y release v1.0.0
 

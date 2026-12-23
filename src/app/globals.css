@@ -61,6 +61,15 @@
       transform: rotate(360deg);
     }
   }
+
+  /* Meridianos del globo de Sobre mí. */
+  --animate-globe: globe 6s linear infinite;
+
+  @keyframes globe {
+    50% {
+      transform: scaleX(-1);
+    }
+  }
 }
 
 @layer base {
