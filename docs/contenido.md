@@ -175,6 +175,7 @@ Modal:
 - Meta: Juego arcade · 32 KB · 0 librerías
 - Texto: Supervivencia en Canvas 2D y Web Audio con simulación determinista a 60 Hz.
 - Descripción accesible del video: Animación de Echo: un punto se mueve y su recorrido se convierte en ecos que lo siguen
+- Botón del video, solo con ícono. Nombre accesible: "Pausar video" mientras se reproduce y "Reproducir video" en pausa
 - Enlaces: `Jugar ↗` → https://ottooniel.github.io/echo/ · `Repositorio ↗` → https://github.com/ottooniel/echo
 - Botón: `Ver detalle →`
 

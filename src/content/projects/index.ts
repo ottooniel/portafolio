@@ -42,7 +42,7 @@ export type BentoMeta = {
   decision: string;
 } & (
   | { kind: "form" | "map"; stack: string[]; flow: [string, string, string] }
-  | { kind: "echo"; links: ProjectLink[]; description: string }
+  | { kind: "echo"; links: ProjectLink[]; description: string; playLabel: string; pauseLabel: string }
 );
 
 export type ProjectMeta = FlagshipMeta | BentoMeta;

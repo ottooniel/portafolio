@@ -50,7 +50,7 @@ export default function BentoCard({ meta, children }: { meta: BentoMeta; childre
         <div className="text-[15px] text-pretty text-soft">{children}</div>
       </div>
       {meta.kind === "echo" ? (
-        <EchoTrailer description={meta.description} />
+        <EchoTrailer description={meta.description} playLabel={meta.playLabel} pauseLabel={meta.pauseLabel} />
       ) : (
         <ArchitectureFlow steps={meta.flow} />
       )}

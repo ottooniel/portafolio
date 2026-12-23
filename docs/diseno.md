@@ -18,7 +18,7 @@ La v7 reemplaza por completo a la v6 (azul marino, video de circuitos y filas ed
 
 ## Decisiones base
 
-- Referencia: herramienta de ingeniería sobria, mate y plana. **Sin glows, sin degradados de color y sin sombras**, salvo la sombra leve del encabezado sobre la banda clara. El único vidrio (`backdrop-blur`) es el del encabezado.
+- Referencia: herramienta de ingeniería sobria, mate y plana. **Sin glows, sin degradados de color y sin sombras**, salvo la sombra leve del encabezado sobre la banda clara. El vidrio (`backdrop-blur`) es solo el del encabezado y, mínimo, el del botón del video de Echo.
 - El azul es un acento puntual: puntos de estado, pestaña activa, foco, el punto de "OM." y el hover de "Ver credencial". Nunca como relleno de botones ni fondos.
 - Un solo CTA primario por sección, en blanco hueso.
 - Animar solo `transform` y `opacity`; los cambios de hover pueden animar color.
@@ -173,6 +173,7 @@ Padding 20 / 24 px y separación 20 px. Cada tarjeta lleva meta, H3 `title-2`, t
 
 - **Portales:** flujo de arquitectura de tres nodos según `contenido.md`, en mono 12 px sobre `tinta`, con bordes de 1 px y flechas sutiles. Horizontal cuando hay espacio y vertical compacto en tarjetas estrechas.
 - **Echo:** video de gameplay completo con `object-contain` sobre negro puro, borde blanco al 8 % y radio de 12 px. Marco 4:5 en móvil y de al menos 220 px de alto desde 768 px. Usa `preload="metadata"`, póster, reproducción automática en línea, sin sonido y en bucle. Solo se carga y reproduce al entrar en pantalla. Se pausa fuera de pantalla y con la pestaña oculta. Con movimiento reducido se muestra el póster.
+- **Botón del video de Echo:** círculo de 32 px a 12 px de la esquina inferior derecha, con área táctil de 44 px e ícono de pausa o play sin texto. Fondo `obs` al 75 %, borde blanco 14 % (40 % en hover) y `backdrop-blur-sm`. Lo que elige la persona manda: si pausa, el video no se reanuda solo al volver a la pantalla; con movimiento reducido, puede reproducirlo.
 
 Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos del cliente.
 
@@ -277,6 +278,7 @@ Diferencias a propósito. Las primeras corrigen accesibilidad; las demás, datos
 | Marquee sin MongoDB ni MySQL | Los incluye | Decisión de Ottoniel |
 | Visuales esquemáticos de los portales (formulario y mapa) | Flujos de arquitectura de tres nodos | Decisión de Ottoniel |
 | Echo dibujado en `<canvas>`, con la etiqueta "60 Hz" | Tráiler del juego en video, completo y sin etiqueta | Decisión de Ottoniel |
+| Animación de Echo sin forma de detenerla | Botón de pausa en el video | WCAG 2.2.2 |
 | Formulario que no envía | Formspree, con los estados de la v1 | Ya existe |
 | Línea "Cómo trabajo" sin enlaces | Tres enlaces de prueba | Regla de `contenido.md` |
 | Meridianos del globo desfasados 3 s | 1.5 s | Con media vuelta de diferencia se dibujan uno sobre otro y se ve uno solo |
