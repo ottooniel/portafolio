@@ -294,12 +294,15 @@ export default function CommandPalette() {
                         role="option"
                         aria-selected={selected}
                         className={`mx-2 flex h-[46px] cursor-pointer items-center gap-3 rounded-xl px-3 ${selected ? "bg-white/6" : ""}`}
-                        onMouseEnter={() => setActive(index)}
+                        onPointerMove={(event) => {
+                          if (event.movementX === 0 && event.movementY === 0) return;
+                          setActive(index);
+                        }}
                         onClick={() => void run(command)}
                       >
                         <CommandIcon command={command} />
-                        <span className="ui min-w-0 flex-1 truncate">{command.label}</span>
-                        <span className="mono-meta max-w-[45%] truncate text-soft">{command.hint}</span>
+                        <span className="ui shrink-0">{command.label}</span>
+                        <span className="mono-meta ml-auto min-w-0 truncate text-soft">{command.hint}</span>
                       </div>
                     );
                   })}
