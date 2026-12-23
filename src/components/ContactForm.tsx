@@ -27,14 +27,25 @@ const rules: [Field, (value: string) => boolean][] = [
   ["message", (value) => value.length >= 10],
 ];
 
+// Con mala señal, `fetch` puede quedarse esperando varios minutos con el formulario bloqueado.
+const timeoutMs = 20_000;
+
+// Formspree valida el correo con más rigor que `rules`. Si lo rechaza, reintentar no sirve: hay que corregirlo.
+async function rejectedEmail(response: Response) {
+  const body: { errors?: { field?: string }[] } | null = await response.json().catch(() => null);
+  return Boolean(body?.errors?.some((error) => error.field === "email"));
+}
+
 export default function ContactForm({
   copy,
   mailto,
   onCancel,
+  onFinish,
 }: {
   copy: Copy;
   mailto: string;
   onCancel: () => void;
+  onFinish: () => void;
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [invalid, setInvalid] = useState<Field[]>([]);
@@ -49,8 +60,23 @@ export default function ContactForm({
     const active = document.activeElement;
     const form = formRef.current;
     const lost = !active || active.contains(form) || form?.contains(active);
-    flushSync(() => setStatus(next));
+    flushSync(() => {
+      setStatus(next);
+      onFinish();
+    });
     if (lost) (next === "sent" ? again : submit).current?.focus();
+  }
+
+  function showInvalid(form: HTMLFormElement, failed: Field[]) {
+    // Con los mensajes ya pintados, el lector de pantalla lee el del campo que recibe el foco.
+    flushSync(() => {
+      setInvalid(failed);
+      setStatus("idle");
+    });
+    const first = form.querySelector<HTMLElement>(`[name="${failed[0]}"]`);
+    first?.focus();
+    // `focus` no mueve la página si el campo ya se ve, aunque el encabezado tape su etiqueta.
+    first?.scrollIntoView({ block: "nearest" });
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -59,18 +85,12 @@ export default function ContactForm({
     const form = event.currentTarget;
     const data = new FormData(form);
     const failed = rules.filter(([name, valid]) => !valid(String(data.get(name)).trim())).map(([name]) => name);
-    // Con los mensajes ya pintados, el lector de pantalla lee el del campo que recibe el foco.
-    flushSync(() => {
-      setInvalid(failed);
-      setStatus(failed.length ? "idle" : "sending");
-    });
     if (failed.length) {
-      const first = form.querySelector<HTMLElement>(`[name="${failed[0]}"]`);
-      first?.focus();
-      // `focus` no mueve la página si el campo ya se ve, aunque el encabezado tape su etiqueta.
-      first?.scrollIntoView({ block: "nearest" });
+      showInvalid(form, failed);
       return;
     }
+    setInvalid([]);
+    setStatus("sending");
     try {
       const id = process.env.NEXT_PUBLIC_FORMSPREE_ID;
       if (!id) throw new Error("Falta NEXT_PUBLIC_FORMSPREE_ID");
@@ -78,7 +98,13 @@ export default function ContactForm({
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(Object.fromEntries(data)),
+        signal: AbortSignal.timeout(timeoutMs),
       });
+      if (!response.ok && (await rejectedEmail(response))) {
+        flushSync(onFinish);
+        showInvalid(form, ["email"]);
+        return;
+      }
       if (!response.ok) throw new Error(`Formspree respondió ${response.status}`);
       form.reset();
       finish("sent");

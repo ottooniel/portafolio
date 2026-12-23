@@ -21,10 +21,10 @@ export default function ContactPanel() {
           <button
             type="button"
             onClick={copy}
-            className="inline-flex min-h-14 min-w-0 items-center gap-3 rounded-full bg-bone pr-3 pl-5 font-mono text-[15px] text-obs transition-colors duration-200 hover:bg-white forced-colors:border"
+            className="inline-flex min-h-14 min-w-0 items-center gap-2 rounded-full bg-bone pr-2 pl-4 font-mono text-[12px] text-obs transition-colors duration-200 hover:bg-white min-[375px]:text-[13px] sm:gap-3 sm:pr-3 sm:pl-5 sm:text-[15px] forced-colors:border"
           >
             <span className="truncate">{social.email}</span>
-            <span className="inline-flex h-9 w-[110px] flex-none items-center justify-center gap-1.5 rounded-full bg-obs/8 font-sans text-[13px] font-semibold noscript:hidden">
+            <span className="inline-flex h-9 w-[84px] flex-none items-center justify-center gap-1.5 rounded-full bg-obs/8 font-sans text-[13px] font-semibold sm:w-[110px] noscript:hidden">
               {status !== "failed" && <CopyIcon status={status} />}
               {contact.copy[status]}
             </span>
@@ -66,6 +66,8 @@ export default function ContactPanel() {
         <ContactForm
           copy={contact.form}
           mailto={social.email}
+          // Si se cerró mientras enviaba, se abre otra vez: el resultado no puede quedar oculto.
+          onFinish={() => setOpen(true)}
           onCancel={() => {
             setOpen(false);
             // "Cancelar" desaparece con el panel: el foco vuelve al botón que lo abrió.

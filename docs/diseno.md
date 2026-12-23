@@ -201,14 +201,16 @@ Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos
 ## Contacto (`04 //`)
 
 - Una tarjeta con padding 24 / 40 / 56 px. H2 en `title-contact`, máx. 900 px.
-- **Copiar correo:** CTA primario, píldora `bone` de 56 px con el correo en mono 15 px y, dentro, "Copiar" de 110 px de ancho fijo que pasa a "Copiado" 1.8 s. Si falla, "Reintentar". El resultado se anuncia con `aria-live`.
+- **Copiar correo:** CTA primario, píldora `bone` de 56 px con el correo en mono 15 px y, dentro, "Copiar" de 110 px de ancho fijo que pasa a "Copiado" 1.8 s. Si falla, "Reintentar". El resultado se anuncia con `aria-live`. Debajo de 640 px, para que el correo se lea completo: correo de 13 px (12 px debajo de 375 px), "Copiar" de 84 px, separación de 8 px y padding de 16 / 8 px.
 - **Enviar mensaje:** botón con borde de 56 px que abre y cierra el formulario (`aria-expanded`, `aria-controls`).
 - **Formulario:** panel `obs`, borde blanco 10 %, radio 16, padding 20 / 24 px. Nombre y Correo en dos columnas desde 640 px; Mensaje a todo el ancho. Etiqueta en mono 12 px, campo de 16 px, radio 12, padding 12 × 16 px, borde blanco 38 %. Botones "Enviar →" (primario, 48 px) y "Cancelar" (texto subrayado).
 - **Estados del formulario.** El envío es el de la v1: Formspree, con `NEXT_PUBLIC_FORMSPREE_ID`, la trampa `_gotcha` y sin doble envío. Se conserva la lógica de `ContactForm.tsx`; cambia el aspecto.
   - Campo con error: borde `danger`, mensaje en `danger-text` de 13 px, `aria-invalid` y `aria-describedby`. El foco va al primer campo con error.
   - Enviando: campos de solo lectura al 60 %, botón deshabilitado con anillo y "Enviando", sin cambiar de ancho, `aria-busy="true"`.
   - Enviado: el panel muestra el check y el mensaje de éxito, con "Escribir otro".
-  - Error de envío: el mensaje aparece bajo los botones con el correo como enlace. Se conserva lo escrito y el botón dice "Reintentar".
+  - Error de envío: el mensaje aparece bajo los botones con el correo como enlace. Se conserva lo escrito y el botón dice "Reintentar". A los 20 s sin respuesta se da por fallido.
+  - Si Formspree rechaza el correo, se marca ese campo como en la validación.
+  - Si el formulario se cerró mientras enviaba, se abre otra vez para mostrar el resultado.
 - Pie de la tarjeta, con hairline: GitHub y LinkedIn con ícono en mono 14 px, y "Hora en Guatemala" con reloj de 24 horas (`America/Guatemala`, actualizado cada segundo). La hora se pinta solo en el cliente, para no chocar con el HTML exportado, y no se anuncia en lectores de pantalla.
 
 ## Pie
@@ -279,6 +281,7 @@ Diferencias a propósito. Las primeras corrigen accesibilidad; las demás, datos
 | Animación de Echo sin forma de detenerla | Botón de pausa en el video | WCAG 2.2.2 |
 | Formulario que no envía | Formspree, con los estados de la v1 | Ya existe |
 | El formulario se vacía al cerrarlo | Conserva lo escrito hasta que se envía | Que nadie pierda su mensaje por un clic en "Cancelar" |
+| Correo cortado con puntos suspensivos en móvil | Botón más compacto debajo de 640 px | Que el correo se lea completo desde 350 px de ancho |
 | H2 de Contacto de 40 px como mínimo | Debajo de 364 px baja con el ancho (11vw) | A 320 px, "¿Construimos" se salía de la tarjeta |
 | Línea "Cómo trabajo" sin enlaces | Tres enlaces de prueba | Regla de `contenido.md` |
 | Meridianos del globo desfasados 3 s | 1.5 s | Con media vuelta de diferencia se dibujan uno sobre otro y se ve uno solo |
