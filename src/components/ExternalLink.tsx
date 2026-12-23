@@ -11,7 +11,7 @@ export default function ExternalLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex min-h-11 items-center gap-1 font-sans text-[15px] font-medium leading-[1.6] text-ink underline decoration-white/25 decoration-1 underline-offset-[6px] transition-colors duration-200 hover:decoration-ink"
+      className="group inline-flex min-h-11 items-center gap-1.5 font-sans text-[15px] font-medium leading-[1.6] text-ink underline decoration-white/25 decoration-1 underline-offset-[6px] transition-colors duration-200 hover:decoration-ink"
     >
       {children}
       <svg

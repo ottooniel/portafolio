@@ -1,18 +1,62 @@
 export const meta = {
   title: "banguat-mcp",
-  kind: "public",
-  tag: "Servidor MCP · npm y MCP Registry",
-  media: { type: "image", src: "/banguat-mcp.webp", width: 1600, height: 1000 },
-  architecture: [
-    "Servidor MCP por stdio con seis herramientas",
-    "cliente SOAP del web service del Banguat con caché",
-    "conversión a quetzales de las monedas del catálogo",
-  ],
+  kind: "flagship",
+  tag: "Open Source · npm & MCP Registry",
   stack: ["TypeScript", "Node.js", "MCP SDK", "Zod", "Vitest", "GitHub Actions"],
   links: [
     { label: "Repositorio", href: "https://github.com/ottooniel/banguat-mcp" },
     { label: "npm", href: "https://www.npmjs.com/package/banguat-mcp" },
   ],
+  // Herramientas del paquete 1.0.2 y respuestas de su README, recortadas (docs/contenido.md).
+  panel: {
+    type: "terminal",
+    command: "npx -y banguat-mcp",
+    copy: {
+      idle: "Copiar",
+      ok: "Copiado",
+      failed: "Reintentar",
+      label: "Copiar el comando npx -y banguat-mcp",
+      okStatus: "Comando copiado",
+      failedStatus: "No se pudo copiar",
+    },
+    toolsLabel: "Herramienta del servidor MCP",
+    tools: [
+      {
+        name: "tipo_cambio_hoy",
+        call: "tipo_cambio_hoy()",
+        response: `{
+  "fecha": "2026-11-22",
+  "valor": 7.64781,
+  "moneda": "USD"
+}`,
+      },
+      {
+        name: "tipo_cambio_desde",
+        call: 'tipo_cambio_desde({ fecha_inicial: "2026-11-18" })',
+        response: `{
+  "agrupacion": "diaria",
+  "resumen": {
+    "inicio": "2026-11-18",
+    "fin": "2026-11-23",
+    "valor_inicial": 7.64489,
+    "valor_final": 7.64059,
+    "variacion_pct": -0.0562467
+  }
+}`,
+      },
+      {
+        name: "monedas_disponibles",
+        call: "monedas_disponibles()",
+        response: `{
+  "monedas": [
+    { "codigo": 2, "descripcion": "Dólares de EE.UU." },
+    { "codigo": 24, "descripcion": "Euro" }
+  ]
+}`,
+      },
+    ],
+    note: "Respuestas de noviembre de 2026, recortadas · 6 herramientas por stdio",
+  },
 };
 
-Servidor MCP que conecta agentes de IA como Claude y Cursor con el tipo de cambio del Banco de Guatemala: dólar del día, series históricas y conversión de montos a quetzales. Publicado en npm y en el registro oficial de MCP; se instala con `npx -y banguat-mcp`.
+Servidor MCP por stdio con 6 herramientas sobre el servicio SOAP del Banco de Guatemala, con caché.
