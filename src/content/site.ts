@@ -25,7 +25,7 @@ export const skipLink = { label: "Saltar al contenido", href: "#contenido" };
 
 export const brand = {
   mark: "OM.",
-  ariaLabel: "Ottoniel Menéndez, ir al inicio",
+  ariaLabel: "OM. Ottoniel Menéndez, ir al inicio",
 };
 
 export const navLinks = [
@@ -36,8 +36,8 @@ export const navLinks = [
 ];
 
 export const palette = {
-  openLabel: "Abrir paleta de comandos (Ctrl o Cmd + K)",
-  closeLabel: "Cerrar paleta (Esc)",
+  openLabel: "Menú ⌘K, abrir paleta de comandos (Ctrl o Cmd + K)",
+  closeLabel: "Esc, cerrar paleta",
   close: "Esc",
   menu: "Menú",
   shortcut: "⌘K",

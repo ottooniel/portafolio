@@ -64,7 +64,7 @@ function fold(value: string) {
 
 function SearchIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
       <circle cx="7" cy="7" r="4.5" />
       <path d="M10.5 10.5 14 14" />
     </svg>
@@ -78,7 +78,7 @@ function subscribe() {
 function CommandIcon({ command }: { command: Command }) {
   if (command.action === "copy-email") {
     return (
-      <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
         <rect x="5" y="5" width="8" height="8" rx="1.5" />
         <path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11" />
       </svg>
@@ -86,7 +86,7 @@ function CommandIcon({ command }: { command: Command }) {
   }
   if (command.external) {
     return (
-      <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8A1.5 1.5 0 0 0 13 12.5V10" />
         <path d="M9 2h5v5" />
         <path d="M14 2 7.5 8.5" />
@@ -94,7 +94,7 @@ function CommandIcon({ command }: { command: Command }) {
     );
   }
   return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
       <path d="M3 8h10" />
       <path d="M9 4l4 4-4 4" />
     </svg>
@@ -118,7 +118,7 @@ export default function CommandPalette() {
   const filtered = useMemo(() => {
     const needle = fold(query.trim());
     if (!needle) return commands;
-    return commands.filter((command) => fold(command.label).includes(needle) || fold(command.group).includes(needle));
+    return commands.filter((command) => fold(`${command.label} ${command.hint} ${command.group}`).includes(needle));
   }, [query]);
 
   const openPalette = () => {
@@ -206,7 +206,7 @@ export default function CommandPalette() {
       >
         <SearchIcon />
         <span className="lg:hidden">{palette.menu}</span>
-        <span>{palette.shortcut}</span>
+        <kbd className="rounded border border-current/20 px-1.5 py-0.5 font-mono text-[12px] leading-[1.6]">{palette.shortcut}</kbd>
       </button>
 
       <dialog
@@ -257,7 +257,7 @@ export default function CommandPalette() {
                 if (activeCommand) void run(activeCommand);
               }
             }}
-            className="min-w-0 flex-1 bg-transparent text-[16px] text-ink placeholder:text-soft"
+            className="min-w-0 flex-1 rounded-lg bg-transparent text-[16px] text-ink placeholder:text-soft"
           />
           <button
             type="button"
@@ -269,7 +269,7 @@ export default function CommandPalette() {
           </button>
         </div>
 
-        <div className="max-h-[52vh] overflow-y-auto py-2">
+        <div>
           {filtered.length === 0 ? (
             <div className="px-4 py-6">
               <p className="body text-soft">{palette.empty.replace("{búsqueda}", query)}</p>
@@ -286,7 +286,7 @@ export default function CommandPalette() {
               </button>
             </div>
           ) : (
-            <div id={listId} role="listbox">
+            <div id={listId} role="listbox" className="max-h-[52vh] overflow-y-auto py-2">
               {groups.map(({ group, items }) => (
                 <div key={group} role="group" aria-label={group}>
                   <p className="mono-meta px-4 py-2 text-soft">{group}</p>
@@ -299,7 +299,7 @@ export default function CommandPalette() {
                         id={`${listId}-${command.id}`}
                         role="option"
                         aria-selected={selected}
-                        className={`mx-2 flex h-[46px] cursor-pointer items-center gap-3 rounded-xl px-3 ${selected ? "bg-white/6" : ""}`}
+                        className={`mx-2 flex h-[46px] cursor-pointer items-center gap-3 rounded-xl border px-3 ${selected ? "border-white/15 bg-white/6" : "border-transparent"}`}
                         onPointerMove={(event) => {
                           if (event.movementX === 0 && event.movementY === 0) return;
                           setActive(index);
@@ -318,7 +318,7 @@ export default function CommandPalette() {
           )}
         </div>
 
-        <div className="flex flex-wrap gap-4 border-t border-white/10 px-4 py-3 mono-meta text-soft">
+        <div className="flex flex-wrap gap-4 border-t border-white/10 px-4 py-3 mono-meta text-[11px] text-soft">
           <span>{palette.help.move}</span>
           <span>{palette.help.open}</span>
           <span>{palette.help.close}</span>
