@@ -2,14 +2,14 @@
 
 # Portafolio de Ottoniel Menéndez
 
-Sitio estático de una sola página: hero, sobre mí, proyectos, experiencia, stack y contacto. Es un portafolio simple; la parte full stack se demuestra en los proyectos que enlaza, no en el sitio.
+Sitio estático de una sola página: hero (con el stack), proyectos, experiencia, sobre mí y contacto. Es un portafolio simple; la parte full stack se demuestra en los proyectos que enlaza, no en el sitio.
 
 ## Fuentes de verdad
 
 - `docs/contenido.md`: todos los textos del sitio. No inventes ni reescribas contenido: si falta algo, pregunta.
-- `docs/diseno.md`: tokens y reglas visuales por sección. Si algo no está ahí, pregunta: no improvises diseño.
+- `docs/diseno.md`: tokens y reglas visuales por sección (v7, versión oscura). Enlaza el prototipo aprobado; si difieren, manda el documento. No copies el código del prototipo tal cual. Si algo no está ahí, pregunta: no improvises diseño.
 - `docs/plan.md`: plan de fases aprobado por Ottoniel. Sigue el orden y el alcance de cada fase; si hay que cambiarlo, propónlo antes.
-- `public/`: assets ya optimizados (WebP, `hero_loop.mp4` y `echo_preview.mp4`). No agregues imágenes pesadas; todo nuevo va en WebP.
+- `public/`: assets ya optimizados. No agregues imágenes pesadas; todo nuevo va en WebP. Los videos y capturas de la v6 se borran en la fase 7.9, no antes.
 
 ## Stack y decisiones
 
@@ -54,12 +54,15 @@ Sitio estático de una sola página: hero, sobre mí, proyectos, experiencia, st
 ## Calidad
 
 - Accesibilidad: HTML semántico, un solo `h1`, contraste suficiente, foco visible con teclado, `alt` en imágenes.
-- Hero: el video lleva `muted autoplay loop playsinline` y el póster `hero_poster.webp`. Con `prefers-reduced-motion` se muestra solo el póster. En móvil se prioriza el lado derecho del video (`object-position`).
+- Movimiento: anima solo `transform` y `opacity`; los reveals ocurren una sola vez. Con `prefers-reduced-motion` todo queda quieto y completo, y sin JavaScript el contenido se ve igual.
+- El acento `#2563EB` no se usa para texto sobre fondo oscuro: no llega a 4.5:1.
+- Paleta de comandos y modal: foco atrapado, cierre con Esc y el foco vuelve a donde estaba.
 - Rendimiento: objetivo de Lighthouse ≥ 90 en las cuatro categorías.
 
 ## Contenido y confidencialidad
 
 - Nunca nombres al cliente de NIU Solutions ni muestres código, capturas ni datos internos de sus portales. Solo se dice "sector financiero".
 - Sin etiquetas de estado: nada de "en desarrollo", "próximamente" ni "en progreso".
-- Sin cifras, métricas ni logros inventados.
+- Sin cifras, métricas ni logros inventados. Las cifras de Radar Guatecompras llevan su fuente y la fecha del dato, y se actualizan todas juntas.
+- Las herramientas y respuestas de la terminal de banguat-mcp son las del paquete publicado, no ejemplos inventados.
 - Nombre público: "Ottoniel Menéndez".
