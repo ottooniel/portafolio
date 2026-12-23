@@ -19,7 +19,15 @@ Aprobado por Ottoniel el 2026-11-13. Si hay que cambiar el orden o el alcance de
 - [x] Fase 7.1 — Animaciones al hacer scroll
 - [x] Fase 7.2 — Contenido v6
 - [x] Fase 7.3 — Rediseño editorial v6
+- [ ] Fase 7.4 — Base v7 y encabezado
+- [ ] Fase 7.5 — Hero v7
+- [ ] Fase 7.6 — Proyectos insignia
+- [ ] Fase 7.7 — Bento y modal
+- [ ] Fase 7.8 — Experiencia y Sobre mí
+- [ ] Fase 7.9 — Contacto, 404 y limpieza
 - [ ] Fase 8 — Despliegue y release v1.0.0
+
+Las fases 0 a 7.3 están cerradas y describen el sitio hasta la v6. Se conservan como historial: donde contradigan a las fases 7.4 a 7.9, a `diseno.md` v7 o a `contenido.md`, mandan estos últimos.
 
 ## Reglas comunes a todas las fases
 
@@ -252,10 +260,95 @@ Razón: `CLAUDE.md` exige "vista previa por PR" y revisión visual en cada fase;
   - Sin scroll horizontal a 390, 768, 1024 y 1440 px; Lighthouse ≥ 90 en las cuatro categorías.
 - **Verificación:** comandos comunes; navegador a 390, 768, 1024 y 1440 px; teclado de punta a punta; capturas antes/después en el PR (hero, Sobre mí, una fila de proyecto, Contacto).
 
+## Fases 7.4 a 7.9 — Rediseño oscuro (v7)
+
+Llevan al sitio el prototipo aprobado el 22 de diciembre de 2026, según `docs/diseno.md` v7 y `docs/contenido.md`. Una rama y un PR por fase, en este orden, con las reglas comunes de arriba y revisión de Ottoniel entre una y otra.
+
+Para todas:
+
+- **Durante las fases, el sitio mezcla v6 y v7.** Cada PR deja `main` compilando y desplegable, pero la página no queda coherente hasta la 7.9. Se acepta porque el sitio lleva `noindex` y no se difunde.
+- **Los tokens v7 conviven con los de la v6** hasta la 7.9, que borra los viejos. Así cada fase cambia solo sus secciones.
+- **Sin dependencias nuevas.** El prototipo no usa ninguna librería de animación ni de componentes, y el sitio tampoco la necesita.
+- `"use client"` solo en las piezas interactivas; las secciones siguen siendo Server Components y su texto sale en el HTML exportado.
+- **Verificación común:** los tres comandos; navegador a 320, 390, 768, 1024 y 1440 px, sin desborde horizontal; teclado de punta a punta; `prefers-reduced-motion` emulado; Lighthouse ≥ 90 en el CI. Capturas de escritorio y móvil en el PR, junto al prototipo.
+
+### Fase 7.4 — Base v7 y encabezado
+
+- **Objetivo:** dejar listos los tokens y las piezas que usan las demás fases.
+- **Entra:** tokens, escala tipográfica (con JetBrains Mono 500) y grano en `globals.css`; componentes base (botones, magnético, enlace externo, chip, tarjeta, reveal, encabezado de sección); encabezado de vidrio con navegación numerada y paleta ⌘K, que reemplaza a `Nav`, `NavBrand` y `MobileMenu`; nuevo orden de secciones; textos de navegación y paleta. **Corregir LinkedIn en `src/content/site.ts`: hoy tiene tilde y debe ser `https://www.linkedin.com/in/ottoniel-menendez`.**
+- **No entra:** el diseño nuevo de las secciones.
+- **Rama / PR:** `feat/v7-base` · `feat: agregar base v7 y encabezado con paleta de comandos`
+- **Criterios de aceptación:**
+  - La paleta abre con el botón y con ⌘K / Ctrl + K, se maneja entera con teclado y devuelve el foco al cerrar.
+  - Debajo de 1024 px, la paleta cubre todo lo que hacía el menú móvil.
+  - El encabezado cambia de tema sobre la banda clara (se prueba con una banda temporal o en la 7.8) y marca la sección activa.
+  - Sin JavaScript, el contenido se ve y los enlaces del encabezado funcionan en escritorio.
+  - `grep -rn "%C3%A9" src/` no devuelve nada.
+
+### Fase 7.5 — Hero v7
+
+- **Objetivo:** la primera pantalla del prototipo.
+- **Entra:** retícula con marcas y movimiento, H1 a gran tamaño con su entrada, frase, botones, íconos y marquee de stack. Salen `HeroVideo` y la sección Stack.
+- **Rama / PR:** `feat/v7-hero` · `feat: rediseñar hero con retícula y marquee de stack`
+- **Criterios de aceptación:**
+  - Un solo `h1`, legible como "Ottoniel Menéndez". No se corta ni desborda a 320 px.
+  - En 390 × 844 se ven el nombre, la frase y los dos botones sin desplazarse.
+  - El marquee no muestra huecos a 1440 ni a 2560 px, se detiene con hover y con foco, y un lector de pantalla oye cada tecnología una vez.
+  - Con movimiento reducido, todo queda quieto y el marquee es una lista estática.
+  - Ya no se descarga ningún video en el hero; el LCP no empeora.
+
+### Fase 7.6 — Proyectos insignia
+
+- **Objetivo:** Radar Guatecompras y banguat-mcp.
+- **Entra:** encabezado `01 //`, panel de Radar con pestañas, terminal de banguat-mcp con copiar. El contenido sigue en MDX dentro de `src/content/projects/`, con un `radar-guatecompras.mdx` nuevo y el tipo `ProjectMeta` adaptado. Los demás proyectos siguen debajo en su formato anterior hasta la 7.7.
+- **Rama / PR:** `feat/v7-proyectos-insignia` · `feat: agregar Radar Guatecompras y terminal de banguat-mcp`
+- **Criterios de aceptación:**
+  - Las cuatro cifras y su fecha coinciden con `contenido.md`, y la fecha se ve en el panel.
+  - Las tres herramientas de la terminal existen en el paquete publicado (`npm view banguat-mcp` y su README).
+  - Pestañas y opciones se recorren con flechas; el botón "Copiar" no cambia de ancho y anuncia el resultado.
+  - El JSON se desplaza dentro de su panel, nunca la página.
+
+### Fase 7.7 — Bento y modal
+
+- **Objetivo:** Portal 360, Portal para agentes de campo y Echo.
+- **Entra:** cuadrícula, los tres visuales, canvas de Echo y modal de detalle. Salen `ProjectRow`, `FlowDiagram`, `Fact`, `EchoTrailer` y la fila "Este portafolio".
+- **Rama / PR:** `feat/v7-bento` · `feat: agregar bento de proyectos con modal de detalle`
+- **Criterios de aceptación:**
+  - El modal atrapa el foco, cierra con Esc, con el botón y con el velo, y devuelve el foco a "Ver detalle".
+  - El canvas se detiene fuera de pantalla y con la pestaña oculta; con movimiento reducido es un solo cuadro.
+  - Confidencialidad: ni el nombre del cliente, ni capturas, ni datos internos en el repo.
+
+### Fase 7.8 — Experiencia y Sobre mí
+
+- **Objetivo:** la banda clara.
+- **Requiere de Ottoniel:** revisar la bio de Sobre mí en `contenido.md`. La escribió Claude.
+- **Entra:** línea de tiempo, certificaciones, `public/portrait.webp`, pastilla de ubicación y la línea "Cómo trabajo" con sus tres enlaces.
+- **Rama / PR:** `feat/v7-banda-clara` · `feat: rediseñar Experiencia y Sobre mí en banda clara`
+- **Criterios de aceptación:**
+  - Tres certificaciones con "Ver credencial" que abre la página correcta; Registered Scrum Basics, sin enlace.
+  - Los tres enlaces de "Cómo trabajo" abren su prueba.
+  - El encabezado cambia a su versión clara al entrar en la banda y vuelve a la oscura al salir.
+  - La pastilla no causa desborde a 320 px.
+
+### Fase 7.9 — Contacto, 404 y limpieza
+
+- **Objetivo:** cerrar el rediseño y dejar el repo sin restos de la v6.
+- **Entra:** tarjeta de contacto con copiar correo, formulario y reloj; pie; página 404; `og.jpg` y favicon nuevos; borrar tokens, estilos, componentes y assets de la v6 que ya nadie use (lista en `diseno.md`), y las animaciones `animation-timeline`.
+- **Formulario:** se reutiliza el envío de `src/components/ContactForm.tsx`, que ya usa Formspree con `NEXT_PUBLIC_FORMSPREE_ID`. No se copia el del prototipo, que no envía nada.
+- **Rama / PR:** `feat/v7-contacto` · `feat: rediseñar contacto y 404, y limpiar la v6`
+- **Requiere de Ottoniel:** confirmar que `NEXT_PUBLIC_FORMSPREE_ID` está en Vercel, en Preview y Production.
+- **Criterios de aceptación:**
+  - Un mensaje de prueba llega al correo; con la red cortada aparece el error y no se pierde lo escrito.
+  - Cada error de validación se anuncia y el foco va al primer campo con error.
+  - El reloj muestra la hora de Guatemala desde cualquier zona horaria y no da error de hidratación.
+  - `grep` de los tokens y assets viejos en `src/` sin resultados, y `public/` solo con archivos en uso.
+  - La página completa coincide con el prototipo a 390 y 1440 px, salvo los ajustes listados en `diseno.md`.
+
 ## Fase 8 — Despliegue y release v1.0.0
 
 - **Objetivo:** producción en Vercel y primera versión etiquetada.
-- **Entra:** `README.md` propio (qué es, stack, comandos, flujo), `CHANGELOG.md` (formato Keep a Changelog, escrito a mano), `package.json` a `1.0.0`, `metadataBase` con la URL final, casillas del plan completas. Tras el tag, un PR `feat:` aparte agrega el punto "Historial legible" a "Cómo está hecho" con el enlace al CHANGELOG.
+- **Cuándo:** después de la fase 7.9. La v1.0.0 sale ya con el rediseño oscuro.
+- **Entra:** `CHANGELOG.md` (formato Keep a Changelog, escrito a mano), `package.json` a `1.0.0`, `metadataBase` con la URL final, casillas del plan completas. El `README.md` ya se reescribió junto con los docs de la v7; aquí solo se revisa.
 - **No entra:** quitar el `noindex` (decisión aparte de Ottoniel, irá como PR `feat:` propio y v1.1.0), dominio propio si no está definido, inglés.
 - **Rama / PR:** `chore/release-1.0.0` · `chore: preparar release v1.0.0`
 - **Archivos:** `README.md`, `CHANGELOG.md`, `package.json`, `package-lock.json`, `src/app/layout.tsx`, `docs/plan.md`.
@@ -263,7 +356,6 @@ Razón: `CLAUDE.md` exige "vista previa por PR" y revisión visual en cada fase;
   - Producción en Vercel sirve el build de `main` y responde con `noindex`.
   - Las variables de entorno están en Vercel y el formulario funciona en producción.
   - Tras el merge: tag `v1.0.0` sobre el commit de `main` y GitHub Release con las notas del CHANGELOG.
-  - "Historial legible" es verdad: commits convencionales, tag y CHANGELOG presentes.
 - **Verificación:** comandos comunes; abrir la URL de producción en escritorio y móvil; `curl -s <url> | grep -i robots`; enviar un mensaje de prueba; Lighthouse contra la URL real; `git tag -l` y `gh release view v1.0.0`.
 - **Requiere de Ottoniel:** mergear el PR y crear el tag `v1.0.0` y el GitHub Release después del merge.
 
@@ -288,6 +380,21 @@ Las 21 dudas del plan inicial quedaron resueltas por Ottoniel el 2026-11-13 y es
 - **Año del pie:** calculado en el build.
 
 - **Rediseño v6 (2026-11-29):** el sitio v5 se leía como plantilla de portafolio hecha con IA. Se quitan rótulos `[ 0N ]`, números de trazo, insignias, "Cómo trabajo" y el exceso de mono; se cierra la escala tipográfica a 10 estilos y dos excepciones; banguat-mcp pasa a ser el primer proyecto; se quita "Resultado" de Portal 360. Contenido en fase 7.2; diseño y nuevo orden de proyectos en fase 7.3, ambas antes del release v1.0.0.
+
+- **Rediseño oscuro v7 (2026-12-22):** Ottoniel aprobó el prototipo oscuro, que reemplaza a la v6 completa. Se implementa en las fases 7.4 a 7.9, antes del release v1.0.0. Radar Guatecompras entra como proyecto insignia y "Este portafolio" sale de la lista.
+- **Formulario en v7:** sigue Formspree, ya integrado en la v1.
+
+## Supuestos de la v7 por confirmar
+
+Se escribieron con la opción recomendada. Si Ottoniel cambia alguno, se corrige en `contenido.md` o `diseno.md` antes de la fase indicada.
+
+1. **Sin sección Stack** (7.5): como en el prototipo, el stack es el marquee del hero. MongoDB y MySQL no aparecen en ninguna parte del sitio.
+2. **"Este portafolio" sale de Proyectos** (7.7): el prototipo no lo incluye.
+3. **"Cómo trabajo" lleva tres enlaces de prueba** (7.8).
+4. **La terminal muestra respuestas reales** de noviembre de 2026, tomadas del README de banguat-mcp (7.6).
+5. **Cifras de Radar fijas y con fecha**, sin consulta en vivo (7.6).
+6. **Bio de Sobre mí** (7.8): falta la revisión de Ottoniel.
+7. **404, `og` y favicon** (7.9): el prototipo no los incluye; `diseno.md` adapta los de la v6.
 
 ## Dudas abiertas
 
