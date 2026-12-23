@@ -2,9 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-const EASE = "cubic-bezier(.2,.75,.15,1)";
-
 // Sigue al cursor hasta `distance` px en X y al 60 % en Y. Solo con puntero fino y sin movimiento reducido.
+// La transición también suaviza la entrada: sin ella el botón saltaría de golpe hasta el cursor.
 export default function Magnetic({
   distance,
   children,
@@ -20,47 +19,33 @@ export default function Magnetic({
 
     const fine = matchMedia("(hover: hover) and (pointer: fine)");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const rest = { left: 0, top: 0, width: 0, height: 0 };
-    const offset = { x: 0, y: 0 };
-
-    const measureRest = () => {
-      const rect = node.getBoundingClientRect();
-      rest.left = rect.left - offset.x;
-      rest.top = rect.top - offset.y;
-      rest.width = rect.width;
-      rest.height = rect.height;
-    };
 
     const reset = () => {
-      offset.x = 0;
-      offset.y = 0;
-      node.style.transition = `transform 350ms ${EASE}`;
-      node.style.transform = "translate(0, 0)";
+      node.style.transform = "";
     };
 
     const onMove = (event: PointerEvent) => {
       if (!fine.matches || reduce.matches) return;
-      if (rest.width === 0 || rest.height === 0) measureRest();
-      const nx = Math.max(-1, Math.min(1, (event.clientX - (rest.left + rest.width / 2)) / (rest.width / 2)));
-      const ny = Math.max(-1, Math.min(1, (event.clientY - (rest.top + rest.height / 2)) / (rest.height / 2)));
-      offset.x = nx * distance;
-      offset.y = ny * distance * 0.6;
-      node.style.transition = "none";
-      node.style.transform = `translate(${offset.x}px, ${offset.y}px)`;
+      // Centro en reposo: a la posición actual se le resta lo que ya está desplazado, aun a media transición.
+      const rect = node.getBoundingClientRect();
+      const shift = new DOMMatrix(getComputedStyle(node).transform);
+      const nx = (event.clientX - (rect.left - shift.m41 + rect.width / 2)) / (rect.width / 2);
+      const ny = (event.clientY - (rect.top - shift.m42 + rect.height / 2)) / (rect.height / 2);
+      const x = Math.max(-1, Math.min(1, nx)) * distance;
+      const y = Math.max(-1, Math.min(1, ny)) * distance * 0.6;
+      node.style.transform = `translate(${x}px, ${y}px)`;
     };
 
-    node.addEventListener("pointerenter", measureRest);
     node.addEventListener("pointermove", onMove);
     node.addEventListener("pointerleave", reset);
     return () => {
-      node.removeEventListener("pointerenter", measureRest);
       node.removeEventListener("pointermove", onMove);
       node.removeEventListener("pointerleave", reset);
     };
   }, [distance]);
 
   return (
-    <div ref={ref} className="inline-flex">
+    <div ref={ref} className="inline-flex transition-transform duration-350 ease-[cubic-bezier(.2,.75,.15,1)]">
       {children}
     </div>
   );

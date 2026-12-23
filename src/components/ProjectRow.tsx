@@ -77,7 +77,7 @@ export default function ProjectRow({ meta, children }: { meta: RowMeta; children
       {/* Todos los bloques de la columna de texto van separados 20 px (18 en móvil). */}
       <div className="flex flex-col gap-[18px] md:gap-5">
         <div className="flex flex-col gap-3">
-          <p className="type-label text-accent">
+          <p className="type-label text-text-muted">
             {meta.tag}
             {meta.note && <span className="mt-1.5 block text-text-muted">{meta.note}</span>}
           </p>
