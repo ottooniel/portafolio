@@ -23,8 +23,8 @@ export default function EchoTrailer({ description }: { description: string }) {
         return;
       }
 
-      // autoPlay puede ignorar preload="none". Diferimos la fuente hasta que se vea.
-      if (!video.hasAttribute("src")) video.src = "/echo_preview.mp4";
+      // autoPlay puede ignorar preload. Diferimos la fuente hasta que se vea.
+      if (!video.hasAttribute("src")) video.src = "/echo-trailer.mp4";
       void video.play().catch(() => {});
     };
 
@@ -44,17 +44,17 @@ export default function EchoTrailer({ description }: { description: string }) {
   }, []);
 
   return (
-    <div className="relative min-h-[222px] flex-1 overflow-hidden rounded-xl border border-white/8 bg-obs">
+    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-white/8 bg-black md:aspect-auto md:min-h-[222px] md:flex-1">
       <video
         ref={ref}
         autoPlay
         muted
         loop
         playsInline
-        preload="none"
-        poster="/echo_poster.webp"
+        preload="metadata"
+        poster="/echo-poster.webp"
         aria-label={description}
-        className="absolute inset-0 size-full object-cover"
+        className="absolute inset-0 h-full w-full object-contain"
       />
     </div>
   );

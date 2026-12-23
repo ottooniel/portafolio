@@ -172,7 +172,7 @@ Cuadrícula de 6 columnas desde 768 px, a 20 px de las insignia:
 Padding 20 / 24 px y separación 20 px. Cada tarjeta lleva meta, H3 `title-2`, texto, visual y, al pie, los chips y "Ver detalle →". Echo cambia los chips por los enlaces "Jugar" y "Repositorio".
 
 - **Portales:** flujo de arquitectura de tres nodos según `contenido.md`, en mono 12 px sobre `tinta`, con bordes de 1 px y flechas sutiles. Horizontal cuando hay espacio y vertical compacto en tarjetas estrechas.
-- **Echo:** video de gameplay de al menos 220 px de alto con `object-cover`, borde blanco al 8 %, póster, reproducción automática en línea, sin sonido y en bucle. Solo se carga y reproduce al entrar en pantalla. Se pausa fuera de pantalla y con la pestaña oculta. Con movimiento reducido se muestra el póster.
+- **Echo:** video de gameplay completo con `object-contain` sobre negro puro, borde blanco al 8 % y radio de 12 px. Marco 4:5 en móvil y de al menos 220 px de alto desde 768 px. Usa `preload="metadata"`, póster, reproducción automática en línea, sin sonido y en bucle. Solo se carga y reproduce al entrar en pantalla. Se pausa fuera de pantalla y con la pestaña oculta. Con movimiento reducido se muestra el póster.
 
 Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos del cliente.
 
@@ -248,7 +248,7 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 | `portrait.webp` | **Nuevo.** Retrato de Sobre mí, 864 × 1152, fondo gris oscuro, 82 KB. Es la misma imagen del prototipo aprobado, con su firma de procedencia (C2PA) |
 | `og.jpg` | Se rehace, ver abajo |
 
-Al cerrar el rediseño se borran de `public/`, después de comprobar que nada los usa: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp` y `echo.webp`. Quedan en el historial de git. Se conservan `echo_poster.webp` y `echo_preview.mp4` para el bento.
+Al cerrar el rediseño se borran de `public/`, después de comprobar que nada los usa: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp`, `echo.webp`, `echo_poster.webp` y `echo_preview.mp4`. Quedan en el historial de git. Se conservan `echo-poster.webp` y `echo-trailer.mp4` para el bento.
 
 **Imagen `og` (1200 × 630, JPG estático):** fondo `obs` con la retícula del hero. A 72 px del borde izquierdo e inferior, "Ottoniel Menéndez" en Space Grotesk 700 de 96 px, tracking −0.045em, en `ink`; debajo, a 20 px, "Full Stack Developer" en Space Grotesk 500 de 40 px, en `soft`. Sin la palabra "Portafolio", sin URL y sin adornos.
 
