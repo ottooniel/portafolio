@@ -6,22 +6,24 @@ import type { TerminalData } from "@/content/projects";
 // Terminal de banguat-mcp. Las opciones son radios nativos: las flechas las da el navegador.
 export default function BanguatTerminal({ command, copy, toolsLabel, tools, note }: TerminalData) {
   const [active, setActive] = useState(0);
-  const [status, setStatus] = useState<"idle" | "ok" | "failed">("idle");
+  // Un objeto nuevo por clic: copiar otra vez reinicia el tiempo del aviso.
+  const [copied, setCopied] = useState<{ status: "idle" | "ok" | "failed" }>({ status: "idle" });
+  const { status } = copied;
   const id = useId();
   const tool = tools[active];
 
   useEffect(() => {
-    if (status === "idle") return;
-    const timer = window.setTimeout(() => setStatus("idle"), 1800);
+    if (copied.status === "idle") return;
+    const timer = window.setTimeout(() => setCopied({ status: "idle" }), copied.status === "ok" ? 1800 : 2600);
     return () => window.clearTimeout(timer);
-  }, [status]);
+  }, [copied]);
 
   const onCopy = async () => {
     try {
       await navigator.clipboard.writeText(command);
-      setStatus("ok");
+      setCopied({ status: "ok" });
     } catch {
-      setStatus("failed");
+      setCopied({ status: "failed" });
     }
   };
 
@@ -76,7 +78,7 @@ export default function BanguatTerminal({ command, copy, toolsLabel, tools, note
       </div>
 
       <div aria-live="polite" className="px-4 pt-4 pb-5">
-        <p id={`${id}-call`} className="text-[13px] wrap-anywhere text-ink">
+        <p id={`${id}-call`} className="text-[13px] text-pretty wrap-anywhere text-ink">
           <span aria-hidden="true" className="text-accent">
             ›{" "}
           </span>
@@ -88,7 +90,7 @@ export default function BanguatTerminal({ command, copy, toolsLabel, tools, note
           role="group"
           aria-labelledby={`${id}-call`}
           tabIndex={0}
-          className="mt-3 scheme-dark overflow-x-auto text-[13px] leading-[1.6] text-code"
+          className="mt-3 animate-swap scheme-dark overflow-x-auto [animation-duration:350ms] text-[13px] leading-[1.6] text-code"
         >
           <code>{tool.response}</code>
         </pre>

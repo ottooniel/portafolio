@@ -150,12 +150,12 @@ Dos tarjetas en 12 columnas desde 1024 px: Radar ocupa 7 y banguat-mcp 5. Debajo
 
 **Panel de Radar:**
 - Contenedor `obs`, borde blanco 10 %, radio 12. Barra superior con dos puntos grises, el dominio y la marca `MCP` con punto azul.
-- Cuatro pestañas (`tablist`) de 44 px: Abiertos, Adjudicados, Compradoras y Proveedores. La activa va en `ink` con una línea azul de 2 px. Se recorren con ← → Inicio y Fin. Si no caben, la fila se desplaza en horizontal.
+- Cuatro pestañas (`tablist`) de 44 px: Abiertos, Adjudicados, Compradoras y Proveedores. La activa va en `ink` con una línea azul de 2 px. Se recorren con ← → Inicio y Fin. Si no caben, la fila se desplaza en horizontal y la pestaña elegida queda completa a la vista.
 - La pestaña muestra la cifra (`figure`), su nombre y una nota. Debajo, las cuatro cifras en una cuadrícula de 2 columnas (4 desde 640 px), con la activa en `card`.
 - Al pie, la fuente **y la fecha de los datos** en mono 11 px. Las cifras son fijas en el contenido, no se consultan en vivo.
 
 **Terminal de banguat-mcp:**
-- Contenedor igual, todo en mono. Arriba, `$ npx -y banguat-mcp` y el botón "Copiar" de 116 px de ancho fijo, que pasa a "Copiado" sin moverse.
+- Contenedor igual, todo en mono. Arriba, `$ npx -y banguat-mcp` y el botón "Copiar" de 116 px de ancho fijo, que pasa a "Copiado" 1.8 s sin moverse. Si falla, "Reintentar" durante 2.6 s.
 - Tres opciones (`radiogroup`) con los nombres reales de las herramientas. Debajo, la llamada, con `›` en azul, y la respuesta JSON en 13 px (`code`), con desplazamiento horizontal dentro del panel.
 - Al pie, la nota de origen de las respuestas. Textos y respuestas en `contenido.md`.
 
@@ -228,6 +228,7 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 
 - **Entrada del hero:** cada línea del H1 sube desde su máscara en 1 s (retrasos de 0.12 y 0.26 s); el resto aparece 14 px hacia arriba en 0.9 s (0.05, 0.5 y 0.65 s). El H1 solo anima `transform`, nunca `opacity`, para no retrasar el LCP.
 - **Reveal:** al entrar en pantalla, `opacity` 0 → 1 y 22 px hacia arriba en 0.8 s, **una sola vez**. Con `IntersectionObserver` (margen inferior −6 %). Escalonado de 60 a 120 ms entre tarjetas vecinas. Reemplaza las animaciones `animation-timeline: view()` de la v6, que se repetían al subir.
+- **Tarjetas insignia:** al cambiar de pestaña o de herramienta, la cifra (0.45 s) y el JSON (0.35 s) aparecen 14 px hacia arriba, como en el prototipo.
 - La clase que oculta el contenido antes del reveal se agrega con JavaScript: **sin JavaScript, todo se ve**.
 - Curva común: `cubic-bezier(.2,.75,.15,1)`.
 - **Con `prefers-reduced-motion: reduce`:** sin animaciones ni transiciones, sin botones magnéticos ni movimiento de la retícula, desplazamiento inmediato, Echo en un cuadro y el globo quieto. El marquee se vuelve una lista estática centrada, sin repeticiones.

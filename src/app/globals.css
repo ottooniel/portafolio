@@ -46,6 +46,16 @@
   /* Anillo del botón mientras se envía el formulario. */
   --animate-loader: loader 0.8s linear infinite;
 
+  /* Cambio de cifra o de respuesta en las tarjetas insignia. */
+  --animate-swap: swap 450ms cubic-bezier(0.2, 0.75, 0.15, 1) both;
+
+  @keyframes swap {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
   @keyframes loader {
     to {
       transform: rotate(360deg);

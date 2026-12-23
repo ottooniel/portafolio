@@ -10,6 +10,12 @@ export default function RadarPanel({ domain, badge, tabsLabel, summaryLabel, tab
   const id = useId();
   const current = tabs[active];
 
+  // La fila se desplaza en pantallas angostas: la pestaña elegida siempre queda completa a la vista.
+  const select = (index: number) => {
+    setActive(index);
+    buttons.current[index]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+
   const onKeyDown = (event: KeyboardEvent) => {
     const next = {
       ArrowRight: (active + 1) % tabs.length,
@@ -19,8 +25,8 @@ export default function RadarPanel({ domain, badge, tabsLabel, summaryLabel, tab
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    setActive(next);
-    buttons.current[next]?.focus();
+    select(next);
+    buttons.current[next]?.focus({ preventScroll: true });
   };
 
   return (
@@ -39,7 +45,7 @@ export default function RadarPanel({ domain, badge, tabsLabel, summaryLabel, tab
         role="tablist"
         aria-label={tabsLabel}
         onKeyDown={onKeyDown}
-        className="flex overflow-x-auto border-b border-white/10 px-2 [scrollbar-width:none]"
+        className="flex scroll-px-2 overflow-x-auto border-b border-white/10 px-2 [scrollbar-width:none]"
       >
         {tabs.map((tab, index) => {
           const selected = index === active;
@@ -55,7 +61,7 @@ export default function RadarPanel({ domain, badge, tabsLabel, summaryLabel, tab
               aria-selected={selected}
               aria-controls={`${id}-panel`}
               tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(index)}
+              onClick={() => select(index)}
               // El contorno va hacia adentro: la fila se desplaza y recortaría uno exterior.
               className={`relative min-h-11 flex-none px-3 text-[13px] font-medium transition-colors -outline-offset-3 ${selected ? "text-ink" : "text-meta hover:text-soft"}`}
             >
@@ -73,7 +79,7 @@ export default function RadarPanel({ domain, badge, tabsLabel, summaryLabel, tab
         tabIndex={0}
         className="rounded-xl p-5 sm:p-6"
       >
-        <p className="figure text-ink">{current.value}</p>
+        <p key={active} className="figure animate-swap text-ink">{current.value}</p>
         <p className="mt-2 text-[15px] text-ink">{current.name}</p>
         <p className="mt-1 text-[14px] text-soft">{current.note}</p>
         <ul

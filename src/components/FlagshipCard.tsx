@@ -11,7 +11,7 @@ export default function FlagshipCard({ meta, children }: { meta: FlagshipMeta; c
 
   return (
     <Card className="h-full">
-      <article aria-labelledby={titleId} className="flex h-full flex-col gap-6 p-5 sm:p-7">
+      <article aria-labelledby={titleId} className="flex h-full flex-col gap-6 p-5 leading-[1.6] sm:p-7">
         <div className="flex flex-col gap-2">
           <p className="mono-meta text-meta">{meta.tag}</p>
           {/* "banguat-mcp" va en mono porque es el nombre de un paquete. */}
