@@ -209,6 +209,7 @@ Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos
   - Enviando: campos de solo lectura al 60 %, botón deshabilitado con anillo y "Enviando", sin cambiar de ancho, `aria-busy="true"`.
   - Enviado: el panel muestra el check y el mensaje de éxito, con "Escribir otro".
   - Error de envío: el mensaje aparece bajo los botones con el correo como enlace. Se conserva lo escrito y el botón dice "Reintentar". A los 20 s sin respuesta se da por fallido.
+  - El correo solo admite letras sin tilde ni ñ: Formspree los acepta, pero no puede enviar el aviso.
   - Si Formspree rechaza el correo, se marca ese campo como en la validación.
   - Si el formulario se cerró mientras enviaba, se abre otra vez para mostrar el resultado.
 - Pie de la tarjeta, con hairline: GitHub y LinkedIn con ícono en mono 14 px, y "Hora en Guatemala" con reloj de 24 horas (`America/Guatemala`, actualizado cada segundo). La hora se pinta solo en el cliente, para no chocar con el HTML exportado, y no se anuncia en lectores de pantalla.

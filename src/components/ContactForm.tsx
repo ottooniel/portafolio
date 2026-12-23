@@ -20,10 +20,14 @@ type Copy = {
   error: [string, string];
 };
 
+// La regla de los navegadores para `type="email"`, con un punto obligatorio en el dominio. Solo admite ASCII:
+// Formspree acepta "bolaños@…" y responde que todo salió bien, pero luego no puede enviar el aviso.
+const emailPattern = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
+
 // En el orden del formulario: el foco va al primero que falle.
 const rules: [Field, (value: string) => boolean][] = [
   ["name", (value) => value !== ""],
-  ["email", (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)],
+  ["email", (value) => emailPattern.test(value)],
   ["message", (value) => value.length >= 10],
 ];
 
