@@ -14,7 +14,7 @@ export default function ChipList({
       : "border-white/10 bg-white/2 text-soft";
 
   return (
-    <ul aria-label={label} className="flex flex-wrap gap-2">
+    <ul aria-label={label} className="flex flex-wrap gap-1.5">
       {items.map((item) => (
         <li key={item} className={`mono-meta rounded-[6px] border px-2.5 py-1 ${chip}`}>
           {item}

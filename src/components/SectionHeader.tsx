@@ -42,7 +42,7 @@ export default function SectionHeader({
             {title}
           </h2>
         </div>
-        {note ? <p className={`mono max-w-[384px] ${meta}`}>{note}</p> : null}
+        {note ? <p className={`mono max-w-[384px] text-pretty ${meta}`}>{note}</p> : null}
       </div>
     </header>
   );

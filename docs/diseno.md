@@ -107,7 +107,7 @@ Las cifras usan `tabular-nums`. Títulos con `text-wrap: balance` y párrafos co
 - **Botón secundario:** píldora con borde blanco 15 %, 14 px, alto 44 px, padding 16 px; hover con borde 40 % y fondo blanco 4 %.
 - **Botón magnético:** "Ver proyectos" (12 px), "Contactar" (8 px) y "Copiar correo" (10 px) siguen al cursor hasta esa distancia en X, y al 60 % en Y. Regresa en 350 ms con `cubic-bezier(.2,.75,.15,1)`. Solo con `(hover: hover) and (pointer: fine)` y sin movimiento reducido.
 - **Enlace externo:** Inter 500, `ink`, subrayado blanco 25 % a 6 px que pasa a `ink` en hover, flecha ↗ de 16 px que se mueve 2 px, alto mínimo 44 px. Abre en otra pestaña con `rel="noopener noreferrer"` y el texto oculto "(se abre en otra pestaña)".
-- **Chip:** mono 12 px, padding 4 × 10 px, radio 6. Oscuro: `soft`, borde blanco 10 %, fondo blanco 2 %. Claro: `tinta2`, borde `line`, fondo `white`. Van en una `<ul>` con `aria-label`. No son botones.
+- **Chip:** mono 12 px, padding 4 × 10 px, radio 6. Oscuro: `soft`, borde blanco 10 %, fondo blanco 2 %. Claro: `tinta2`, borde `line`, fondo `white`. Separación de 6 px. Van en una `<ul>` con `aria-label`. No son botones.
 - **Tarjeta:** `card`, borde blanco 10 %, radio 16.
 
 ## Encabezado
@@ -140,7 +140,7 @@ Las cifras usan `tabular-nums`. Títulos con `text-wrap: balance` y párrafos co
   2. H1 en dos líneas, "Ottoniel" y "Menéndez". Las mayúsculas las pone el CSS; el texto se escribe normal.
   3. Frase, a 24 px, ancho máximo 620 px, en `soft`, con "Full Stack Developer" en `ink`.
   4. A 36 px: "Ver proyectos →", "Contactar" y dos íconos de 44 px, GitHub y LinkedIn, con nombre accesible.
-- **Marquee de stack:** franja inferior con hairline arriba, padding vertical 16 px y mono 14 px en `soft`, separadores `/` en `meta`. Lista repetida para que nunca quede un hueco: dos copias iguales con el contenido duplicado, desplazadas −50 % en 96 s, lineal. Bordes desvanecidos al 10 %. Las repeticiones llevan `aria-hidden`: un lector de pantalla oye cada tecnología una vez. Se detiene con hover y con foco de teclado (`:focus-visible`: un clic no la deja detenida); la franja recibe foco con teclado (`tabIndex={0}`) para poder detenerla.
+- **Marquee de stack:** franja inferior con hairline arriba, padding vertical 16 px y mono 14 px en `soft`, separadores `/` en `meta`. Lista repetida para que nunca quede un hueco: dos copias iguales con el contenido duplicado, desplazadas −50 % en 96 s, lineal. Bordes desvanecidos al 10 %. Las repeticiones llevan `aria-hidden`: un lector de pantalla oye cada tecnología una vez. Se detiene con hover y con foco de teclado (`:focus-visible`: un clic no la deja detenida); en táctil, con un toque, y se reanuda al tocar fuera; la franja recibe foco con teclado (`tabIndex={0}`) para poder detenerla.
 
 ## Proyectos (`01 //`)
 
@@ -150,12 +150,12 @@ Dos tarjetas en 12 columnas desde 1024 px: Radar ocupa 7 y banguat-mcp 5. Debajo
 
 **Panel de Radar:**
 - Contenedor `obs`, borde blanco 10 %, radio 12. Barra superior con dos puntos grises, el dominio y la marca `MCP` con punto azul.
-- Cuatro pestañas (`tablist`) de 44 px: Abiertos, Adjudicados, Compradoras y Proveedores. La activa va en `ink` con una línea azul de 2 px. Se recorren con ← → Inicio y Fin. Si no caben, la fila se desplaza en horizontal.
+- Cuatro pestañas (`tablist`) de 44 px: Abiertos, Adjudicados, Compradoras y Proveedores. La activa va en `ink` con una línea azul de 2 px. Se recorren con ← → Inicio y Fin. Si no caben, la fila se desplaza en horizontal y la pestaña elegida queda completa a la vista.
 - La pestaña muestra la cifra (`figure`), su nombre y una nota. Debajo, las cuatro cifras en una cuadrícula de 2 columnas (4 desde 640 px), con la activa en `card`.
 - Al pie, la fuente **y la fecha de los datos** en mono 11 px. Las cifras son fijas en el contenido, no se consultan en vivo.
 
 **Terminal de banguat-mcp:**
-- Contenedor igual, todo en mono. Arriba, `$ npx -y banguat-mcp` y el botón "Copiar" de 116 px de ancho fijo, que pasa a "Copiado" sin moverse.
+- Contenedor igual, todo en mono. Arriba, `$ npx -y banguat-mcp` y el botón "Copiar" de 116 px de ancho fijo, que pasa a "Copiado" 1.8 s sin moverse. Si falla, "Reintentar" durante 2.6 s.
 - Tres opciones (`radiogroup`) con los nombres reales de las herramientas. Debajo, la llamada, con `›` en azul, y la respuesta JSON en 13 px (`code`), con desplazamiento horizontal dentro del panel.
 - Al pie, la nota de origen de las respuestas. Textos y respuestas en `contenido.md`.
 
@@ -188,15 +188,15 @@ Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos
 - La banda clara (`bone`) envuelve Experiencia y Sobre mí, sin corte entre ellas.
 - Línea de tiempo en `<ol>`: desde 768 px, columna de 220 px con la fecha a la derecha, línea vertical de 1 px `line` y nodo circular de 11 px con borde `tinta` de 2 px. En móvil, la línea queda a la izquierda y la fecha encima del contenido. 48 px entre entradas; la última no lleva línea.
 - NIU Solutions: empresa en `title-2`, cargo en 15 px 500, texto en `tinta2` (máx. 640 px) y chips claros.
-- Certificaciones: tarjetas blancas en 2 columnas desde 640 px (máx. 780 px), borde `line`, radio 12, padding 20 px. Emisor en mono 12 px, nombre en Inter 600 de 16 px y "Ver credencial ↗" al pie. La que no tiene enlace se muestra sin esa línea.
+- Certificaciones: tarjetas blancas en 2 columnas desde 640 px (máx. 780 px), borde `line`, radio 12, padding 20 px. Emisor en mono 12 px, nombre en Inter 600 de 16 px (interlineado 1.375, líneas equilibradas) y "Ver credencial ↗" al pie. La que no tiene enlace se muestra sin esa línea.
 
 ## Sobre mí (`03 //`, banda clara)
 
 - Dos columnas desde 768 px: retrato de hasta 360 px y texto; separación 48 / 64 px. En móvil, el retrato va arriba.
 - Retrato 4:5 en marco blanco: borde `line`, radio exterior 18, padding 10, radio interior 12. Pie en mono 12 px con el nombre a la izquierda y "Full Stack" a la derecha. `alt="Retrato de Ottoniel Menéndez"`.
-- Pastilla de ubicación sobre la esquina superior derecha, a 20 px del borde superior y saliendo 12 / 20 px por la derecha: fondo `tinta`, globo de líneas que gira cada 6 s y "Guatemala · UTC-6" en mono 13 px. No puede causar desborde horizontal en 320 px.
+- Pastilla de ubicación sobre la esquina superior derecha, a 20 px del borde superior y saliendo 12 / 20 px por la derecha: fondo `tinta`, globo de líneas que gira cada 6 s, con sus dos meridianos desfasados 1.5 s, y "Guatemala · UTC-6" en mono 13 px. No puede causar desborde horizontal en 320 px.
 - Texto: primer párrafo en `lead` (máx. 680 px), segundo en 17 px `tinta2` (máx. 640 px).
-- Debajo, con hairline, la línea "Cómo trabajo" en mono 13 px. Cada una de sus tres partes es un enlace a su prueba, subrayado, con el subrayado y el texto en `accent` al pasar el cursor.
+- Debajo, con hairline, la línea "Cómo trabajo" en mono 13 px. Cada una de sus tres partes es un enlace a su prueba, subrayado, con el subrayado y el texto en `accent` al pasar el cursor. Hasta 1024 px las partes van en lista, una por línea; desde ahí van en línea, separadas por `·`, y la de CI baja entera a la segunda.
 
 ## Contacto (`04 //`)
 
@@ -228,6 +228,7 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 
 - **Entrada del hero:** cada línea del H1 sube desde su máscara en 1 s (retrasos de 0.12 y 0.26 s); el resto aparece 14 px hacia arriba en 0.9 s (0.05, 0.5 y 0.65 s). El H1 solo anima `transform`, nunca `opacity`, para no retrasar el LCP.
 - **Reveal:** al entrar en pantalla, `opacity` 0 → 1 y 22 px hacia arriba en 0.8 s, **una sola vez**. Con `IntersectionObserver` (margen inferior −6 %). Escalonado de 60 a 120 ms entre tarjetas vecinas. Reemplaza las animaciones `animation-timeline: view()` de la v6, que se repetían al subir.
+- **Tarjetas insignia:** al cambiar de pestaña o de herramienta, la cifra (0.45 s) y el JSON (0.35 s) aparecen 14 px hacia arriba, como en el prototipo.
 - La clase que oculta el contenido antes del reveal se agrega con JavaScript: **sin JavaScript, todo se ve**.
 - Curva común: `cubic-bezier(.2,.75,.15,1)`.
 - **Con `prefers-reduced-motion: reduce`:** sin animaciones ni transiciones, sin botones magnéticos ni movimiento de la retícula, desplazamiento inmediato, Echo en un cuadro y el globo quieto. El marquee se vuelve una lista estática centrada, sin repeticiones.
@@ -245,7 +246,7 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 
 | Archivo | Uso en v7 |
 |---|---|
-| `portrait.webp` | **Nuevo.** Retrato de Sobre mí, 864 × 1152, fondo gris oscuro, 77 KB. Está en el prototipo aprobado; se copia a `public/` |
+| `portrait.webp` | **Nuevo.** Retrato de Sobre mí, 864 × 1152, fondo gris oscuro, 82 KB. Es la misma imagen del prototipo aprobado, con su firma de procedencia (C2PA) |
 | `og.jpg` | Se rehace, ver abajo |
 
 Al cerrar el rediseño se borran de `public/`, después de comprobar que nada los usa: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp`, `echo.webp`, `echo_poster.webp` y `echo_preview.mp4`. Quedan en el historial de git.
@@ -273,5 +274,6 @@ Diferencias a propósito. Las primeras corrigen accesibilidad; las demás, datos
 | Marquee sin MongoDB ni MySQL | Los incluye | Decisión de Ottoniel |
 | Formulario que no envía | Formspree, con los estados de la v1 | Ya existe |
 | Línea "Cómo trabajo" sin enlaces | Tres enlaces de prueba | Regla de `contenido.md` |
+| Meridianos del globo desfasados 3 s | 1.5 s | Con media vuelta de diferencia se dibujan uno sobre otro y se ve uno solo |
 | Año fijo en el pie | Calculado en el build | Ya era así en la v1 |
 | Sin página 404, `og` ni favicon | Definidos aquí | Hacen falta para publicar |

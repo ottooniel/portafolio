@@ -63,7 +63,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${link.label} (se abre en otra pestaña)`}
-                className="inline-flex size-11 items-center justify-center rounded-full text-soft transition-[color,background-color] duration-200 hover:bg-white/6 hover:text-ink"
+                className="inline-flex size-11 items-center justify-center rounded-full text-soft transition-colors duration-200 hover:bg-white/6 hover:text-ink"
               >
                 <svg
                   aria-hidden="true"

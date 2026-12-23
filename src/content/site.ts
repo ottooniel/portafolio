@@ -89,23 +89,32 @@ export const hero = {
   location: "Guatemala · UTC-6",
 };
 
-const niuUrl = "https://niu.solutions/";
-
 export const about = {
   title: "Sobre mí",
   photoAlt: "Retrato de Ottoniel Menéndez",
-  paragraphs: [
-    "Soy desarrollador full stack. En el trabajo construyo portales sobre HubSpot CMS con JavaScript, funciones serverless y datos en HubDB. En mis proyectos propios uso React, Next.js, Node.js y TypeScript.",
-    "Me gusta cuidar el producto completo: desde la pantalla que usa el agente hasta cómo el área de negocio puede cambiarla sin tocar código.",
-  ],
-  // `link` va antes del valor, como enlace externo.
-  facts: [
-    { label: "Ubicación", value: "Guatemala" },
-    { label: "Estudios", value: "UMG (en curso)" },
-    { label: "Trabajo", link: { label: "NIU Solutions", href: niuUrl }, value: "desde dic. 2024" },
-  ],
+  photoCaption: "Full Stack",
+  location: ["Guatemala", "UTC-6"],
+  lead: "Soy desarrollador full stack en Guatemala. En NIU Solutions construyo portales para el sector financiero sobre HubSpot CMS.",
+  text: "En mis proyectos propios conecto agentes de IA con datos públicos del país: el tipo de cambio del Banco de Guatemala con banguat-mcp y las compras del Estado con Radar Guatecompras.",
+  // Cada afirmación enlaza a su prueba.
+  process: {
+    label: "Cómo trabajo",
+    links: [
+      {
+        label: "Diseño antes de código",
+        href: "https://github.com/ottooniel/portafolio/tree/main/docs",
+      },
+      {
+        label: "PRs cortos",
+        href: "https://github.com/ottooniel/portafolio/pulls?q=is%3Apr+is%3Amerged",
+      },
+      {
+        label: "CI en GitHub Actions (lint, typecheck, build, Lighthouse)",
+        href: "https://github.com/ottooniel/portafolio/actions/workflows/ci.yml",
+      },
+    ],
+  },
 };
-
 
 export const experience = {
   title: "Experiencia",
@@ -114,21 +123,20 @@ export const experience = {
     mode: "Híbrido",
     role: "Ingeniero de software",
     company: "NIU Solutions",
-    companyUrl: niuUrl,
-    bullets: [
-      "Portales web para el sector financiero sobre HubSpot CMS (HubL, JavaScript, funciones serverless y HubDB).",
-      "Portal 360: desarrollé la mayor parte, del frontend a la integración con funciones serverless.",
-      "Portal para agentes de campo: desarrollé gran parte; mapas y rutas con APIs de Google, roles y permisos desde HubDB, autenticación contra una API externa e integración con la API de HubSpot.",
-    ],
+    text: "Desarrollo de portales web para el sector financiero sobre HubSpot CMS (HubL, JavaScript, funciones serverless y HubDB).",
+    chipsLabel: "Tecnologías en NIU Solutions",
+    chips: ["HubSpot CMS", "HubL", "JavaScript", "Serverless", "HubDB"],
   },
   education: {
-    label: "Educación",
+    label: "Formación",
+    status: "En curso",
     degree: "Ingeniería en Sistemas de Información y Ciencias de la Computación",
-    school: "Universidad Mariano Gálvez de Guatemala · En curso",
+    school: "Universidad Mariano Gálvez de Guatemala",
   },
   certifications: {
     label: "Certificaciones",
-    // Con `url`, el nombre enlaza a la credencial pública.
+    linkLabel: "Ver credencial",
+    // Sin `url` no hay credencial pública: la tarjeta va sin enlace.
     items: [
       {
         name: "Middle Developer Front End JavaScript - React",

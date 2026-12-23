@@ -1,13 +1,13 @@
 import Magnetic from "./Magnetic";
 
 const primaryClass =
-  "inline-flex min-h-[52px] items-center justify-center rounded-full bg-bone px-6 font-sans text-[15px] font-semibold leading-[1.6] text-obs forced-colors:border transition-[color,background-color,border-color] duration-200 hover:bg-white";
+  "inline-flex min-h-[52px] items-center justify-center rounded-full bg-bone px-6 font-sans text-[15px] font-semibold leading-[1.6] text-obs forced-colors:border transition-colors duration-200 hover:bg-white";
 
 const contactClass =
-  "inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/20 px-6 font-sans text-[15px] font-medium leading-[1.6] text-ink transition-[color,background-color,border-color] duration-200 hover:border-white/45 hover:bg-white/4";
+  "inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/20 px-6 font-sans text-[15px] font-medium leading-[1.6] text-ink transition-colors duration-200 hover:border-white/45 hover:bg-white/4";
 
 const secondaryClass =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 px-4 font-sans text-[14px] font-medium leading-[1.6] text-ink transition-[color,background-color,border-color] duration-200 hover:border-white/40 hover:bg-white/4";
+  "inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 px-4 font-sans text-[14px] font-medium leading-[1.6] text-ink transition-colors duration-200 hover:border-white/40 hover:bg-white/4";
 
 export function PrimaryButton({
   href,

@@ -46,9 +46,28 @@
   /* Anillo del botón mientras se envía el formulario. */
   --animate-loader: loader 0.8s linear infinite;
 
+  /* Cambio de cifra o de respuesta en las tarjetas insignia. */
+  --animate-swap: swap 450ms cubic-bezier(0.2, 0.75, 0.15, 1) both;
+
+  @keyframes swap {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
   @keyframes loader {
     to {
       transform: rotate(360deg);
+    }
+  }
+
+  /* Meridianos del globo de Sobre mí. */
+  --animate-globe: globe 6s linear infinite;
+
+  @keyframes globe {
+    50% {
+      transform: scaleX(-1);
     }
   }
 }
@@ -64,6 +83,11 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* `transition-colors` también anima el contorno: con el color ya puesto, el foco aparece en azul desde el inicio. */
+  * {
+    outline-color: var(--color-accent);
   }
 
   :focus-visible {
@@ -669,6 +693,13 @@
 .marquee:hover .marquee-track,
 .marquee:focus-visible .marquee-track {
   animation-play-state: paused;
+}
+
+/* En táctil no hay hover: un toque la detiene y otro fuera la reanuda. */
+@media (hover: none) {
+  .marquee:focus .marquee-track {
+    animation-play-state: paused;
+  }
 }
 
 .marquee-list {
