@@ -114,10 +114,10 @@ Las cifras usan `tabular-nums`. Títulos con `text-wrap: balance` y párrafos co
 
 - Fijo, a 12 px del borde superior, dentro del contenedor, radio 16, borde de 1 px y `backdrop-blur` de 24 px. Padding 6 px vertical y 12 / 16 px horizontal.
 - Sobre oscuro: `obs` al 75 %, borde blanco 10 %. Sobre la banda clara: `bone` al 85 %, borde `line`, texto `tinta` y sombra `0 6px 24px rgba(17,17,19,.06)`. Cambia cuando la banda clara pasa por los 40 px superiores, en 250 ms.
-- Izquierda: `OM.` en Space Grotesk 700 de 19 px, con el punto en `accent`. Enlaza al inicio; `aria-label` "Ottoniel Menéndez, ir al inicio".
-- Desde 1024 px: cuatro enlaces en mono 13 px, `01 // proyectos`, `02 // experiencia`, `03 // sobre mí` y `04 // contacto`. Alto 44 px. La sección activa lleva un punto azul de 6 px, el color principal y `aria-current="true"`.
+- Izquierda: `OM.` en Space Grotesk 700 de 19 px, con el punto en `accent`. Enlaza al inicio; `aria-label` "OM. Ottoniel Menéndez, ir al inicio".
+- Desde 1024 px: los enlaces van a la derecha, cuatro en mono 13 px, `01 // proyectos`, `02 // experiencia`, `03 // sobre mí` y `04 // contacto`. Alto 44 px. El número va en `meta` (`tinta2` en claro). El punto reserva su espacio; la sección activa lo pinta de azul, 6 px, el color principal y `aria-current="true"`.
 - Hover de 150 ms, solo con `(hover: hover)`: los enlaces pasan a `ink` sobre oscuro y a `tinta` sobre claro. El botón de la paleta, sobre oscuro, toma borde blanco 22 %, fondo blanco 6 % y texto `ink`; sobre claro, borde `tinta` 24 %, fondo `tinta` 5 % y texto `tinta`. El cambio de tema del encabezado sigue en 250 ms.
-- Botón de la paleta: siempre visible, con lupa y `⌘K`. Debajo de 1024 px muestra también "Menú": **la paleta es el menú móvil**. `aria-label` "Abrir paleta de comandos (Ctrl o Cmd + K)" y `aria-haspopup="dialog"`.
+- Botón de la paleta: siempre visible, con lupa y `⌘K`. Debajo de 1024 px muestra también "Menú": **la paleta es el menú móvil**. `aria-label` "Menú ⌘K, abrir paleta de comandos (Ctrl o Cmd + K)" y `aria-haspopup="dialog"`.
 - Todas las secciones llevan `scroll-mt-24` (96 px) para que el encabezado no tape el título. No se suma también `scroll-padding-top`: el prototipo pone los dos y el salto queda doble.
 
 ### Paleta de comandos

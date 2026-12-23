@@ -501,7 +501,15 @@
 }
 
 .site-header .nav-link[aria-current="true"] .nav-dot {
-  display: inline-block;
+  background-color: var(--color-accent);
+}
+
+.site-header .nav-index {
+  color: var(--color-meta);
+}
+
+.site-header[data-light] .nav-index {
+  color: var(--color-tinta2);
 }
 
 .site-header[data-light] .nav-link[aria-current="true"] {

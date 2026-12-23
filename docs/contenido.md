@@ -21,11 +21,11 @@ Fuente única de textos del sitio, según el rediseño v7 (prototipo aprobado el
 
 ## Navegación y paleta
 
-- Marca: `OM.`
+- Marca: `OM.`, con `aria-label` "OM. Ottoniel Menéndez, ir al inicio"
 - Enlaces: `01 // proyectos` · `02 // experiencia` · `03 // sobre mí` · `04 // contacto`
-- Botón: `Menú` (solo debajo de 1024 px) y `⌘K`
+- Botón: `Menú` (solo debajo de 1024 px) y `⌘K`, con `aria-label` "Menú ⌘K, abrir paleta de comandos (Ctrl o Cmd + K)"
 - Paleta, campo: "Buscar sección o acción…"
-- Paleta, cerrar: `Esc`, con `aria-label` "Cerrar paleta (Esc)"
+- Paleta, cerrar: `Esc`, con `aria-label` "Esc, cerrar paleta"
 - Grupos y comandos:
   - Ir a: las cuatro secciones
   - Acciones: `Copiar correo`
