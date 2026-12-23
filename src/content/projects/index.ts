@@ -41,8 +41,8 @@ export type BentoMeta = {
   architecture: [string, string][];
   decision: string;
 } & (
-  | { kind: "form" | "map"; stack: string[] }
-  | { kind: "echo"; links: ProjectLink[]; rate: string; description: string }
+  | { kind: "form" | "map"; stack: string[]; flow: [string, string, string] }
+  | { kind: "echo"; links: ProjectLink[]; description: string }
 );
 
 export type ProjectMeta = FlagshipMeta | BentoMeta;
@@ -53,8 +53,6 @@ export const detail = {
   architecture: "Arquitectura",
   decision: "Decisión clave",
   privateNote: "Proyecto privado de cliente: sin capturas ni demo pública.",
-  table: "hubdb.campos",
-  map: "roles y permisos · HubDB",
 };
 
 export const projectsTitle = "Proyectos";

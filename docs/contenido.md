@@ -139,6 +139,7 @@ Terminal. Los nombres de las herramientas son los del paquete 1.0.2 y las respue
 
 ### Portal 360
 
+- Flujo: HubDB (campos y reglas) → Motor HubL + JS → Formulario validado + Serverless
 - Meta: NIU Solutions · Sector financiero · Proyecto privado
 - Texto: Motores de formularios dinámicos generados desde tablas HubDB sobre HubSpot CMS.
 - Chips: HubL · JavaScript · Serverless · HubDB
@@ -154,6 +155,7 @@ Modal:
 
 ### Portal para agentes de campo
 
+- Flujo: Google Maps / Routes + API externa → Serverless + Roles (HubDB) → HubSpot CRM
 - Meta: NIU Solutions · Proyecto privado
 - Texto: Gestión en campo con APIs de Google (mapas y rutas), roles y permisos en HubDB e integración entre una API externa y HubSpot.
 - Chips: APIs de Google · HubDB · HubSpot
@@ -172,8 +174,7 @@ Modal:
 
 - Meta: Juego arcade · 32 KB · 0 librerías
 - Texto: Supervivencia en Canvas 2D y Web Audio con simulación determinista a 60 Hz.
-- Etiqueta sobre la animación: 60 Hz
-- Descripción accesible de la animación: Animación de Echo: un punto se mueve y su recorrido se convierte en ecos que lo siguen
+- Descripción accesible del video: Animación de Echo: un punto se mueve y su recorrido se convierte en ecos que lo siguen
 - Enlaces: `Jugar ↗` → https://ottooniel.github.io/echo/ · `Repositorio ↗` → https://github.com/ottooniel/echo
 - Botón: `Ver detalle →`
 

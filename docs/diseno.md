@@ -19,7 +19,7 @@ La v7 reemplaza por completo a la v6 (azul marino, video de circuitos y filas ed
 ## Decisiones base
 
 - Referencia: herramienta de ingeniería sobria, mate y plana. **Sin glows, sin degradados de color y sin sombras**, salvo la sombra leve del encabezado sobre la banda clara. El único vidrio (`backdrop-blur`) es el del encabezado.
-- El azul es un acento puntual: puntos de estado, pestaña activa, foco, un nodo del mapa y de Echo, el punto de "OM." y el hover de "Ver credencial". Nunca como relleno de botones ni fondos.
+- El azul es un acento puntual: puntos de estado, pestaña activa, foco, el punto de "OM." y el hover de "Ver credencial". Nunca como relleno de botones ni fondos.
 - Un solo CTA primario por sección, en blanco hueso.
 - Animar solo `transform` y `opacity`; los cambios de hover pueden animar color.
 
@@ -171,9 +171,8 @@ Cuadrícula de 6 columnas desde 768 px, a 20 px de las insignia:
 
 Padding 20 / 24 px y separación 20 px. Cada tarjeta lleva meta, H3 `title-2`, texto, visual y, al pie, los chips y "Ver detalle →". Echo cambia los chips por los enlaces "Jugar" y "Repositorio".
 
-- **Visual de Portal 360:** tabla `hubdb.campos` con tres filas, flecha y tres campos de formulario esquemáticos. Genérico, `aria-hidden`.
-- **Visual de agentes de campo:** mapa esquemático de 132 px de alto, con ruta punteada `#D4D4D8`, tres paradas (la última en azul) y la etiqueta "roles y permisos · HubDB". `aria-hidden`.
-- **Visual de Echo:** `<canvas>` de al menos 220 px de alto. Un punto recorre una curva y deja una estela con tres ecos; el más cercano lleva el centro azul. Paso fijo a 60 Hz, `devicePixelRatio` hasta 2. Se detiene fuera de pantalla y con la pestaña oculta. Con movimiento reducido se dibuja un solo cuadro. `role="img"` con descripción.
+- **Portales:** flujo de arquitectura de tres nodos según `contenido.md`, en mono 12 px sobre `tinta`, con bordes de 1 px y flechas sutiles. Horizontal cuando hay espacio y vertical compacto en tarjetas estrechas.
+- **Echo:** video de gameplay de al menos 220 px de alto con `object-cover`, borde blanco al 8 %, póster, reproducción automática en línea, sin sonido y en bucle. Solo se carga y reproduce al entrar en pantalla. Se pausa fuera de pantalla y con la pestaña oculta. Con movimiento reducido se muestra el póster.
 
 Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos del cliente.
 
@@ -231,7 +230,7 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 - **Tarjetas insignia:** al cambiar de pestaña o de herramienta, la cifra (0.45 s) y el JSON (0.35 s) aparecen 14 px hacia arriba, como en el prototipo.
 - La clase que oculta el contenido antes del reveal se agrega con JavaScript: **sin JavaScript, todo se ve**.
 - Curva común: `cubic-bezier(.2,.75,.15,1)`.
-- **Con `prefers-reduced-motion: reduce`:** sin animaciones ni transiciones, sin botones magnéticos ni movimiento de la retícula, desplazamiento inmediato, Echo en un cuadro y el globo quieto. El marquee se vuelve una lista estática centrada, sin repeticiones.
+- **Con `prefers-reduced-motion: reduce`:** sin animaciones ni transiciones, sin botones magnéticos ni movimiento de la retícula, desplazamiento inmediato, Echo en el póster y el globo quieto. El marquee se vuelve una lista estática centrada, sin repeticiones.
 
 ## Accesibilidad
 
@@ -249,7 +248,7 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 | `portrait.webp` | **Nuevo.** Retrato de Sobre mí, 864 × 1152, fondo gris oscuro, 82 KB. Es la misma imagen del prototipo aprobado, con su firma de procedencia (C2PA) |
 | `og.jpg` | Se rehace, ver abajo |
 
-Al cerrar el rediseño se borran de `public/`, después de comprobar que nada los usa: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp`, `echo.webp`, `echo_poster.webp` y `echo_preview.mp4`. Quedan en el historial de git.
+Al cerrar el rediseño se borran de `public/`, después de comprobar que nada los usa: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp` y `echo.webp`. Quedan en el historial de git. Se conservan `echo_poster.webp` y `echo_preview.mp4` para el bento.
 
 **Imagen `og` (1200 × 630, JPG estático):** fondo `obs` con la retícula del hero. A 72 px del borde izquierdo e inferior, "Ottoniel Menéndez" en Space Grotesk 700 de 96 px, tracking −0.045em, en `ink`; debajo, a 20 px, "Full Stack Developer" en Space Grotesk 500 de 40 px, en `soft`. Sin la palabra "Portafolio", sin URL y sin adornos.
 

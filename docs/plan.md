@@ -311,11 +311,11 @@ Para todas:
 ### Fase 7.7 — Bento y modal
 
 - **Objetivo:** Portal 360, Portal para agentes de campo y Echo.
-- **Entra:** cuadrícula, los tres visuales, canvas de Echo y modal de detalle. Salen `ProjectRow`, `FlowDiagram`, `Fact`, `EchoTrailer` y la fila "Este portafolio".
+- **Entra:** cuadrícula, los dos flujos de arquitectura, el tráiler de Echo y modal de detalle. Salen `ProjectRow`, `FlowDiagram`, `Fact` y la fila "Este portafolio".
 - **Rama / PR:** `feat/v7-bento` · `feat: agregar bento de proyectos con modal de detalle`
 - **Criterios de aceptación:**
   - El modal atrapa el foco, cierra con Esc, con el botón y con el velo, y devuelve el foco a "Ver detalle".
-  - El canvas se detiene fuera de pantalla y con la pestaña oculta; con movimiento reducido es un solo cuadro.
+  - El video de Echo se pausa fuera de pantalla y con la pestaña oculta. Con movimiento reducido queda en el póster.
   - Confidencialidad: ni el nombre del cliente, ni capturas, ni datos internos en el repo.
 
 ### Fase 7.8 — Experiencia y Sobre mí

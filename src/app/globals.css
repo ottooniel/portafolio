@@ -25,7 +25,6 @@
   /* Tokens v7. Conviven con los de la v6 hasta la fase 7.9.
      `line` de la v7 (#E4E4E7, hairlines sobre claro) choca con `line` de la v6
      (blanco 10 % sobre oscuro): queda como `line-light` hasta el remapeo. */
-  --color-route: #d4d4d8;
   --color-obs: #0b0b0d;
   --color-card: #131316;
   --color-lift: #1a1a1e;
