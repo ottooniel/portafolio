@@ -321,7 +321,6 @@ Para todas:
 ### Fase 7.8 — Experiencia y Sobre mí
 
 - **Objetivo:** la banda clara.
-- **Requiere de Ottoniel:** revisar la bio de Sobre mí en `contenido.md`. La escribió Claude.
 - **Entra:** línea de tiempo, certificaciones, `public/portrait.webp`, pastilla de ubicación y la línea "Cómo trabajo" con sus tres enlaces.
 - **Rama / PR:** `feat/v7-banda-clara` · `feat: rediseñar Experiencia y Sobre mí en banda clara`
 - **Criterios de aceptación:**
@@ -382,19 +381,18 @@ Las 21 dudas del plan inicial quedaron resueltas por Ottoniel el 2026-11-13 y es
 - **Rediseño v6 (2026-11-29):** el sitio v5 se leía como plantilla de portafolio hecha con IA. Se quitan rótulos `[ 0N ]`, números de trazo, insignias, "Cómo trabajo" y el exceso de mono; se cierra la escala tipográfica a 10 estilos y dos excepciones; banguat-mcp pasa a ser el primer proyecto; se quita "Resultado" de Portal 360. Contenido en fase 7.2; diseño y nuevo orden de proyectos en fase 7.3, ambas antes del release v1.0.0.
 
 - **Rediseño oscuro v7 (2026-12-22):** Ottoniel aprobó el prototipo oscuro, que reemplaza a la v6 completa. Se implementa en las fases 7.4 a 7.9, antes del release v1.0.0. Radar Guatecompras entra como proyecto insignia y "Este portafolio" sale de la lista.
+- **Bio y stack de la v7 (2026-12-22):** Ottoniel aprobó la bio de Sobre mí tal como está en `contenido.md`. El stack va solo en el marquee del hero, sin sección propia, y se le suman MongoDB y MySQL, que el prototipo no tenía.
 - **Formulario en v7:** sigue Formspree, ya integrado en la v1.
 
 ## Supuestos de la v7 por confirmar
 
 Se escribieron con la opción recomendada. Si Ottoniel cambia alguno, se corrige en `contenido.md` o `diseno.md` antes de la fase indicada.
 
-1. **Sin sección Stack** (7.5): como en el prototipo, el stack es el marquee del hero. MongoDB y MySQL no aparecen en ninguna parte del sitio.
-2. **"Este portafolio" sale de Proyectos** (7.7): el prototipo no lo incluye.
-3. **"Cómo trabajo" lleva tres enlaces de prueba** (7.8).
-4. **La terminal muestra respuestas reales** de noviembre de 2026, tomadas del README de banguat-mcp (7.6).
-5. **Cifras de Radar fijas y con fecha**, sin consulta en vivo (7.6).
-6. **Bio de Sobre mí** (7.8): falta la revisión de Ottoniel.
-7. **404, `og` y favicon** (7.9): el prototipo no los incluye; `diseno.md` adapta los de la v6.
+1. **"Este portafolio" sale de Proyectos** (7.7): el prototipo no lo incluye.
+2. **"Cómo trabajo" lleva tres enlaces de prueba** (7.8).
+3. **La terminal muestra respuestas reales** de noviembre de 2026, tomadas del README de banguat-mcp (7.6).
+4. **Cifras de Radar fijas y con fecha**, sin consulta en vivo (7.6).
+5. **404, `og` y favicon** (7.9): el prototipo no los incluye; `diseno.md` adapta los de la v6.
 
 ## Dudas abiertas
 

@@ -44,7 +44,7 @@ Fuente única de textos del sitio, según el rediseño v7 (prototipo aprobado el
 
 ### Stack (marquee del hero)
 
-TypeScript / React / Next.js / Node.js / MCP / HubSpot CMS / GitHub Actions / Canvas 2D
+TypeScript / React / Next.js / Node.js / MongoDB / MySQL / MCP / HubSpot CMS / GitHub Actions / Canvas 2D
 
 En v7 este marquee reemplaza la sección Stack. Cada tarjeta de proyecto lleva además sus propias tecnologías.
 
@@ -198,8 +198,6 @@ En los tres modales, los rótulos son "Arquitectura" y "Decisión clave". El res
 Criterio: solo lo que respalda el perfil (React/JavaScript, trabajo en equipo con Scrum y desarrollo con herramientas de IA). Fuera: cursos introductorios de Cisco, "ISC2 Candidate" (no es una certificación) y Angular 17 (no es parte del stack). Más adelante se puede agregar cualquier otra que apunte al mismo perfil.
 
 ## Sobre mí
-
-> Esta bio la escribió Claude para el prototipo. **Ottoniel tiene que revisarla antes de implementar la sección.**
 
 - H2: Sobre mí
 - Primer párrafo: Soy desarrollador full stack en Guatemala. En NIU Solutions construyo portales para el sector financiero sobre HubSpot CMS.

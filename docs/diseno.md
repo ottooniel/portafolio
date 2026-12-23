@@ -266,6 +266,7 @@ Diferencias a propósito. Las primeras corrigen accesibilidad; las demás, datos
 | Marquee que solo se detiene con el cursor | También con foco de teclado | WCAG 2.2.2 |
 | "ARQUITECTURA" y "DECISIÓN CLAVE" escritas en mayúsculas | "Arquitectura" y "Decisión clave" | Regla de `contenido.md` |
 | Tres herramientas de la terminal que no existen en el paquete, con JSON de ejemplo | Nombres y respuestas reales | Se comprueba contra `banguat-mcp` 1.0.2 |
+| Marquee sin MongoDB ni MySQL | Los incluye | Decisión de Ottoniel |
 | Formulario que no envía | Formspree, con los estados de la v1 | Ya existe |
 | Línea "Cómo trabajo" sin enlaces | Tres enlaces de prueba | Regla de `contenido.md` |
 | Año fijo en el pie | Calculado en el build | Ya era así en la v1 |
