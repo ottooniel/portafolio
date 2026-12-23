@@ -9,7 +9,7 @@ Sitio estático de una sola página: hero (con el stack), proyectos, experiencia
 - `docs/contenido.md`: todos los textos del sitio. No inventes ni reescribas contenido: si falta algo, pregunta.
 - `docs/diseno.md`: tokens y reglas visuales por sección (v7, versión oscura). Enlaza el prototipo aprobado; si difieren, manda el documento. No copies el código del prototipo tal cual. Si algo no está ahí, pregunta: no improvises diseño.
 - `docs/plan.md`: plan de fases aprobado por Ottoniel. Sigue el orden y el alcance de cada fase; si hay que cambiarlo, propónlo antes.
-- `public/`: assets ya optimizados. No agregues imágenes pesadas; todo nuevo va en WebP. Los videos y capturas de la v6 se borran en la fase 7.9, no antes.
+- `public/`: assets ya optimizados. No agregues imágenes pesadas; todo nuevo va en WebP. `echo-trailer.mp4`, `echo-poster.webp` y `portrait.webp` están en uso: no los borres.
 
 ## Stack y decisiones
 

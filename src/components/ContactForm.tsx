@@ -1,37 +1,99 @@
 "use client";
 
-import { useState } from "react";
-import { buttonClass } from "./Button";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { secondaryClass } from "./Actions";
+import { CopyIcon } from "./copy";
 
 type Status = "idle" | "sending" | "sent" | "error";
+type Field = "name" | "email" | "message";
 
 type Copy = {
-  name: string;
-  email: string;
-  message: string;
+  fields: Record<Field, { label: string; error: string }>;
   submit: string;
   sending: string;
   retry: string;
-  sent: { label: string; text: string };
+  cancel: string;
+  sent: string;
+  again: string;
   // El correo va entre las dos partes del texto, como enlace.
-  error: { label: string; text: [string, string] };
+  error: [string, string];
 };
 
-// Con foco, borde y sombra en `accent` (2 px visibles): es el indicador de foco del campo.
-// 16 px también en móvil: con menos, iOS hace zoom. `outline-hidden` conserva el contorno en colores forzados.
-const fieldClass =
-  "type-body w-full rounded-[6px] border border-field-border bg-white/2 px-4 text-[16px] text-text outline-hidden transition-[border-color,box-shadow] duration-200 focus:border-accent focus:shadow-[0_0_0_1px_var(--accent)] motion-reduce:transition-none";
+// La regla de los navegadores para `type="email"`, con un punto obligatorio en el dominio. Solo admite ASCII:
+// Formspree acepta "bolaños@…" y responde que todo salió bien, pero luego no puede enviar el aviso.
+const emailPattern = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
 
-export default function ContactForm({ copy, mailto }: { copy: Copy; mailto: string }) {
+// En el orden del formulario: el foco va al primero que falle.
+const rules: [Field, (value: string) => boolean][] = [
+  ["name", (value) => value !== ""],
+  ["email", (value) => emailPattern.test(value)],
+  ["message", (value) => value.length >= 10],
+];
+
+// Con mala señal, `fetch` puede quedarse esperando varios minutos con el formulario bloqueado.
+const timeoutMs = 20_000;
+
+// Formspree valida el correo con más rigor que `rules`. Si lo rechaza, reintentar no sirve: hay que corregirlo.
+async function rejectedEmail(response: Response) {
+  const body: { errors?: { field?: string }[] } | null = await response.json().catch(() => null);
+  return Boolean(body?.errors?.some((error) => error.field === "email"));
+}
+
+export default function ContactForm({
+  copy,
+  mailto,
+  onCancel,
+  onFinish,
+}: {
+  copy: Copy;
+  mailto: string;
+  onCancel: () => void;
+  onFinish: () => void;
+}) {
   const [status, setStatus] = useState<Status>("idle");
+  const [invalid, setInvalid] = useState<Field[]>([]);
+  const formRef = useRef<HTMLFormElement>(null);
+  const submit = useRef<HTMLButtonElement>(null);
+  const again = useRef<HTMLButtonElement>(null);
   const sending = status === "sending";
-  // Mientras se envía, el campo entero (etiqueta y caja incluidas) se atenúa.
-  const groupClass = `flex flex-col gap-2 transition-opacity duration-200 motion-reduce:transition-none ${sending ? "opacity-60" : ""}`;
+
+  // Al terminar el envío, el control que tenía el foco se deshabilitó o ya no está: el foco quedó en el
+  // formulario o en algo que lo contiene (`body` o `main`). Si la persona siguió en otra parte, no se le mueve.
+  function finish(next: "sent" | "error") {
+    const active = document.activeElement;
+    const form = formRef.current;
+    const lost = !active || active.contains(form) || form?.contains(active);
+    flushSync(() => {
+      setStatus(next);
+      onFinish();
+    });
+    if (lost) (next === "sent" ? again : submit).current?.focus();
+  }
+
+  function showInvalid(form: HTMLFormElement, failed: Field[]) {
+    // Con los mensajes ya pintados, el lector de pantalla lee el del campo que recibe el foco.
+    flushSync(() => {
+      setInvalid(failed);
+      setStatus("idle");
+    });
+    const first = form.querySelector<HTMLElement>(`[name="${failed[0]}"]`);
+    first?.focus();
+    // `focus` no mueve la página si el campo ya se ve, aunque el encabezado tape su etiqueta.
+    first?.scrollIntoView({ block: "nearest" });
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending) return;
     const form = event.currentTarget;
+    const data = new FormData(form);
+    const failed = rules.filter(([name, valid]) => !valid(String(data.get(name)).trim())).map(([name]) => name);
+    if (failed.length) {
+      showInvalid(form, failed);
+      return;
+    }
+    setInvalid([]);
     setStatus("sending");
     try {
       const id = process.env.NEXT_PUBLIC_FORMSPREE_ID;
@@ -39,59 +101,64 @@ export default function ContactForm({ copy, mailto }: { copy: Copy; mailto: stri
       const response = await fetch(`https://formspree.io/f/${id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify(Object.fromEntries(data)),
+        signal: AbortSignal.timeout(timeoutMs),
       });
+      if (!response.ok && (await rejectedEmail(response))) {
+        flushSync(onFinish);
+        showInvalid(form, ["email"]);
+        return;
+      }
       if (!response.ok) throw new Error(`Formspree respondió ${response.status}`);
       form.reset();
-      setStatus("sent");
+      finish("sent");
     } catch {
-      setStatus("error");
+      finish("error");
     }
   }
 
+  const fieldProps = (name: Field) => {
+    const failed = invalid.includes(name);
+    return {
+      id: `contact-${name}`,
+      name,
+      required: true,
+      readOnly: sending,
+      "aria-invalid": failed,
+      "aria-describedby": failed ? `contact-${name}-error` : undefined,
+      onChange: () => failed && setInvalid(invalid.filter((other) => other !== name)),
+      // `scroll-mt-32`: deja sitio para el encabezado fijo y la etiqueta.
+      // 16 px también en móvil: con menos, iOS hace zoom.
+      className: `block w-full scroll-mt-32 rounded-xl border bg-obs px-4 py-3 text-[16px] leading-[1.6] text-ink ${failed ? "border-danger" : "border-white/38"}`,
+    };
+  };
+
+  const field = (name: Field, control: React.ReactNode, className = "") => (
+    <div className={`transition-opacity duration-200 ${sending ? "opacity-60" : ""} ${className}`}>
+      <label htmlFor={`contact-${name}`} className="mono-meta mb-1.5 block text-soft">
+        {copy.fields[name].label}
+      </label>
+      {control}
+      {/* La región existe desde el inicio: así se anuncia cada error, no solo el del campo con el foco. */}
+      <p id={`contact-${name}-error`} aria-live="polite" className="text-[13px] leading-[1.6] text-danger-text">
+        {invalid.includes(name) && <span className="block pt-1.5">{copy.fields[name].error}</span>}
+      </p>
+    </div>
+  );
+
   return (
-    <form onSubmit={handleSubmit} aria-busy={sending} className="relative">
-      <div className="flex flex-col gap-7 md:gap-8">
-        <div className={groupClass}>
-          <label htmlFor="contact-name" className="type-label text-text-body">
-            {copy.name}
-          </label>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            required
-            readOnly={sending}
-            className={`${fieldClass} h-12`}
-          />
-        </div>
-        <div className={groupClass}>
-          <label htmlFor="contact-email" className="type-label text-text-body">
-            {copy.email}
-          </label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            readOnly={sending}
-            className={`${fieldClass} h-12`}
-          />
-        </div>
-        <div className={groupClass}>
-          <label htmlFor="contact-message" className="type-label text-text-body">
-            {copy.message}
-          </label>
-          <textarea
-            id="contact-message"
-            name="message"
-            required
-            readOnly={sending}
-            className={`${fieldClass} block min-h-[120px] resize-y py-3.5 md:min-h-32`}
-          />
-        </div>
+    <>
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        noValidate
+        hidden={status === "sent"}
+        aria-busy={sending}
+        className="relative grid scheme-dark grid-cols-1 gap-4 sm:grid-cols-2"
+      >
+        {field("name", <input type="text" autoComplete="name" {...fieldProps("name")} />)}
+        {field("email", <input type="email" autoComplete="email" {...fieldProps("email")} />)}
+        {field("message", <textarea rows={4} {...fieldProps("message")} />, "sm:col-span-2")}
         {/* Trampa para bots: fuera de pantalla, sin foco y oculta a lectores de pantalla. */}
         <input
           name="_gotcha"
@@ -101,51 +168,71 @@ export default function ContactForm({ copy, mailto }: { copy: Copy; mailto: stri
           aria-hidden="true"
           className="absolute -left-[9999px] size-px"
         />
-        <button
-          type="submit"
-          disabled={sending}
-          className={`${buttonClass} w-full justify-center disabled:cursor-progress disabled:gap-3 max-md:min-h-[52px] md:w-auto md:min-w-[196px] md:self-start`}
-        >
-          {sending && (
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              className="size-4 animate-loader fill-none stroke-[1.75] motion-reduce:animate-none"
-            >
-              <circle cx="8" cy="8" r="6.5" className="stroke-bg/20" />
-              <path d="M8 1.5a6.5 6.5 0 0 1 6.5 6.5" strokeLinecap="round" className="stroke-bg" />
-            </svg>
-          )}
-          {sending ? copy.sending : status === "error" ? copy.retry : copy.submit}
-          {!sending && <span aria-hidden="true">→</span>}
-        </button>
-      </div>
+        <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+          {/* Ancho fijo: cabe el texto más largo y no cambia entre estados. */}
+          <button
+            ref={submit}
+            type="submit"
+            disabled={sending}
+            className="inline-flex min-h-12 w-[156px] items-center justify-center gap-2 rounded-full bg-bone ui font-semibold text-obs transition-colors duration-200 hover:bg-white disabled:cursor-progress forced-colors:border"
+          >
+            {sending && (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                className="size-4 animate-loader fill-none stroke-[1.75]"
+              >
+                <circle cx="8" cy="8" r="6.5" className="stroke-obs/20" />
+                <path d="M8 1.5a6.5 6.5 0 0 1 6.5 6.5" strokeLinecap="round" className="stroke-obs" />
+              </svg>
+            )}
+            {sending ? copy.sending : status === "error" ? copy.retry : copy.submit}
+            {!sending && <span aria-hidden="true">→</span>}
+          </button>
+          <button
+            type="button"
+            disabled={sending}
+            onClick={onCancel}
+            className="min-h-11 px-3 text-[14px] text-soft underline underline-offset-4 transition-colors duration-200 hover:text-ink"
+          >
+            {copy.cancel}
+          </button>
+        </div>
+      </form>
+
       {/* La región existe desde el inicio: así el lector de pantalla anuncia el mensaje cuando aparece. */}
-      <div role="status" aria-live="polite">
-        {(status === "sent" || status === "error") && (
-          <div className={`mt-7 border-t pt-5 md:mt-8 ${status === "sent" ? "border-line" : "border-danger/35"}`}>
-            <p className={`type-label ${status === "sent" ? "text-accent" : "text-danger"}`}>
-              {copy[status].label}
-            </p>
-            <p className="type-body mt-2 text-text">
-              {status === "sent" ? (
-                copy.sent.text
-              ) : (
-                <>
-                  {copy.error.text[0]}
-                  <a
-                    href={`mailto:${mailto}`}
-                    className="underline decoration-text/35 decoration-1 underline-offset-4 transition-colors duration-200 hover:decoration-accent motion-reduce:transition-none"
-                  >
-                    {mailto}
-                  </a>
-                  {copy.error.text[1]}
-                </>
-              )}
-            </p>
-          </div>
+      <div role="status">
+        {status === "sent" && (
+          <p className="flex animate-swap items-start gap-2 font-medium text-pretty text-ink">
+            <span className="flex h-[1.6em] items-center">
+              <CopyIcon status="ok" />
+            </span>
+            {copy.sent}
+          </p>
+        )}
+        {status === "error" && (
+          <p className="mt-4 text-[14px] leading-[1.6] text-pretty text-danger-text">
+            {copy.error[0]}
+            <a href={`mailto:${mailto}`} className="wrap-anywhere underline underline-offset-4 transition-colors duration-200 hover:text-ink">
+              {mailto}
+            </a>
+            {copy.error[1]}
+          </p>
         )}
       </div>
-    </form>
+      {status === "sent" && (
+        <button
+          ref={again}
+          type="button"
+          onClick={() => {
+            flushSync(() => setStatus("idle"));
+            formRef.current?.querySelector("input")?.focus();
+          }}
+          className={`${secondaryClass} mt-4`}
+        >
+          {copy.again}
+        </button>
+      )}
+    </>
   );
 }

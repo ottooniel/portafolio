@@ -1,42 +1,56 @@
-import { contact, social, socialLinks } from "@/content/site";
-import ContactForm from "./ContactForm";
-import Section from "./Section";
-import SectionHeader from "./SectionHeader";
-import TextLink from "./TextLink";
+import { contact, socialLinks } from "@/content/site";
+import Card from "./Card";
+import ContactPanel from "./ContactPanel";
+import Footer from "./Footer";
+import GuatemalaClock from "./GuatemalaClock";
+import Reveal from "./Reveal";
+import SocialIcon from "./SocialIcon";
 
 export default function Contact() {
   return (
-    <Section id="contacto" className="md:pb-24">
-      <div className="flex flex-col gap-12 md:gap-16 lg:flex-row lg:gap-24">
-        <div className="min-w-0 lg:flex-[1_1_440px]">
-          <SectionHeader
-            id="contacto-title"
-            className="mb-[18px] md:mb-6"
-            title={contact.title}
-          />
-          <p className="type-body-lg leading-[1.6] md:leading-[1.65]">{contact.text}</p>
-          <p className="mt-7 md:mt-10">
-            <a
-              href={`mailto:${social.email}`}
-              className="tap-target type-title-3 inline-block border-b border-text/35 pb-[5px] text-text transition-colors duration-200 hover:border-accent motion-reduce:transition-none md:pb-1.5"
-            >
-              {social.email}
-            </a>
-          </p>
-          <ul className="mt-6 flex gap-6 md:mt-8 md:gap-7">
-            {socialLinks.map((link) => (
-              <li key={link.href}>
-                <TextLink href={link.href} external standalone>
-                  {link.label}
-                </TextLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="min-w-0 lg:flex-[1_1_480px] lg:pt-2">
-          <ContactForm copy={contact.form} mailto={social.email} />
-        </div>
+    <section id="contacto" aria-labelledby="contacto-title" className="scroll-mt-24 bg-obs">
+      <div className="wrap pt-24 pb-10 md:pt-32">
+        <Reveal>
+          <Card className="p-6 sm:p-10 md:p-14">
+            <p className="mono mb-3 flex items-center gap-2 text-meta" aria-hidden="true">
+              <span className="size-1.5 rounded-full bg-accent" />
+              04 //
+            </p>
+            <h2 id="contacto-title" className="title-contact max-w-[900px] text-ink">
+              {contact.title}
+            </h2>
+
+            <ContactPanel />
+
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-white/10 pt-6">
+              <ul className="flex flex-wrap gap-x-7">
+                {socialLinks.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mono inline-flex min-h-11 items-center gap-2.5 text-[14px] text-soft transition-colors duration-200 hover:text-ink"
+                    >
+                      <SocialIcon
+                        label={link.label}
+                        className={`shrink-0 ${link.label === "LinkedIn" ? "size-[17px]" : "size-[18px]"}`}
+                      />
+                      {/* Un solo hijo flex, para que el texto oculto no parta la línea. */}
+                      <span className="wrap-anywhere">
+                        {link.text}
+                        <span className="sr-only"> (se abre en otra pestaña)</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <GuatemalaClock />
+            </div>
+          </Card>
+        </Reveal>
+        <Footer />
       </div>
-    </Section>
+    </section>
   );
 }

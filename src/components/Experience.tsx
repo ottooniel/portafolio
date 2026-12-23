@@ -14,7 +14,7 @@ function Marker({ last = false }: { last?: boolean }) {
       {!last && (
         <span
           aria-hidden="true"
-          className="absolute top-3 -bottom-3 left-[5px] w-px bg-line-light md:left-[229px]"
+          className="absolute top-3 -bottom-3 left-[5px] w-px bg-line md:left-[229px]"
         />
       )}
       <span
@@ -36,7 +36,7 @@ function When({ children, note }: { children: React.ReactNode; note: string }) {
 
 function Certification({ name, issuer, url }: { name: string; issuer: string; url?: string }) {
   return (
-    <div className="flex h-full flex-col rounded-[12px] border border-line-light bg-white p-5">
+    <div className="flex h-full flex-col rounded-[12px] border border-line bg-white p-5">
       <p className="mono-meta text-tinta2">{issuer}</p>
       <p className="body mt-2 mb-2 leading-snug font-semibold text-balance text-tinta">{name}</p>
       {url && (

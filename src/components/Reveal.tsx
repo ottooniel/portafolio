@@ -26,7 +26,7 @@ export default function Reveal({
       return;
     }
 
-    node.classList.add("reveal-v7");
+    node.classList.add("reveal");
     if (delay) node.style.transitionDelay = `${delay}ms`;
 
     const observer = new IntersectionObserver(

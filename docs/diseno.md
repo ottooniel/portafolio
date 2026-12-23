@@ -45,8 +45,6 @@ Se definen en `@theme` de Tailwind (`globals.css`). Ningún componente lleva un 
 | `danger-text` | `#FCA5A5` | Texto de error |
 | `white` | `#FFFFFF` | Hover del CTA, tarjetas de la banda clara, y base de los bordes sobre oscuro |
 
-Hasta la fase 7.9, `line` de la v6 sigue siendo blanco al 10 % sobre oscuro. El `line` de esta tabla (`#E4E4E7`, hairlines sobre claro) se usa como `line-light`. El `danger` de la v6 (`#FF7A7A`) se conserva; el de esta tabla (`#F87171`) se usa como `danger-v7`. La 7.8 no debe usar `border-line` sobre marfil: hoy no se ve.
-
 Bordes sobre oscuro, siempre blanco con opacidad: 10 % en tarjetas, paneles y hairlines; 15 % en botones secundarios; 20 % en el botón "Contactar"; 38 % en los campos del formulario.
 
 Contraste calculado (WCAG 2.1):
@@ -73,7 +71,7 @@ Tres familias con `next/font/google`:
 | Estilo | Familia y peso | Tamaño | Interlineado y tracking | Uso |
 |---|---|---|---|---|
 | `display` | Space Grotesk 700, mayúsculas | `clamp(44px, 15.5vw, 176px)` | 0.9 · −0.05em | H1 del hero |
-| `title-contact` | Space Grotesk 600 | `clamp(40px, 7.5vw, 96px)` | 0.95 · −0.04em | H2 de Contacto |
+| `title-contact` | Space Grotesk 600 | `clamp(min(40px, 11vw), 7.5vw, 96px)` | 0.95 · −0.04em | H2 de Contacto |
 | `title-1` | Space Grotesk 600 | `clamp(36px, 6vw, 72px)` | 0.95 · −0.035em | H2 de sección y H1 de la 404 |
 | `figure` | Space Grotesk 600 | `clamp(44px, 6vw, 72px)` | 1 · −0.03em | Cifra activa de Radar |
 | `title-flag` | Space Grotesk 600 | `clamp(30px, 3.4vw, 42px)` | 1.02 · −0.03em | H3 de Radar |
@@ -203,14 +201,17 @@ Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos
 ## Contacto (`04 //`)
 
 - Una tarjeta con padding 24 / 40 / 56 px. H2 en `title-contact`, máx. 900 px.
-- **Copiar correo:** CTA primario, píldora `bone` de 56 px con el correo en mono 15 px y, dentro, "Copiar" de 110 px de ancho fijo que pasa a "Copiado" 1.8 s. Si falla, "Reintentar". El resultado se anuncia con `aria-live`.
+- **Copiar correo:** CTA primario, píldora `bone` de 56 px con el correo en mono 15 px y, dentro, "Copiar" de 110 px de ancho fijo que pasa a "Copiado" 1.8 s. Si falla, "Reintentar". El resultado se anuncia con `aria-live`. Debajo de 640 px, para que el correo se lea completo: correo de 13 px (12 px debajo de 375 px), "Copiar" de 84 px, separación de 8 px y padding de 16 / 8 px.
 - **Enviar mensaje:** botón con borde de 56 px que abre y cierra el formulario (`aria-expanded`, `aria-controls`).
 - **Formulario:** panel `obs`, borde blanco 10 %, radio 16, padding 20 / 24 px. Nombre y Correo en dos columnas desde 640 px; Mensaje a todo el ancho. Etiqueta en mono 12 px, campo de 16 px, radio 12, padding 12 × 16 px, borde blanco 38 %. Botones "Enviar →" (primario, 48 px) y "Cancelar" (texto subrayado).
 - **Estados del formulario.** El envío es el de la v1: Formspree, con `NEXT_PUBLIC_FORMSPREE_ID`, la trampa `_gotcha` y sin doble envío. Se conserva la lógica de `ContactForm.tsx`; cambia el aspecto.
   - Campo con error: borde `danger`, mensaje en `danger-text` de 13 px, `aria-invalid` y `aria-describedby`. El foco va al primer campo con error.
   - Enviando: campos de solo lectura al 60 %, botón deshabilitado con anillo y "Enviando", sin cambiar de ancho, `aria-busy="true"`.
   - Enviado: el panel muestra el check y el mensaje de éxito, con "Escribir otro".
-  - Error de envío: el mensaje aparece bajo los botones con el correo como enlace. Se conserva lo escrito y el botón dice "Reintentar".
+  - Error de envío: el mensaje aparece bajo los botones con el correo como enlace. Se conserva lo escrito y el botón dice "Reintentar". A los 20 s sin respuesta se da por fallido.
+  - El correo solo admite letras sin tilde ni ñ: Formspree los acepta, pero no puede enviar el aviso.
+  - Si Formspree rechaza el correo, se marca ese campo como en la validación.
+  - Si el formulario se cerró mientras enviaba, se abre otra vez para mostrar el resultado.
 - Pie de la tarjeta, con hairline: GitHub y LinkedIn con ícono en mono 14 px, y "Hora en Guatemala" con reloj de 24 horas (`America/Guatemala`, actualizado cada segundo). La hora se pinta solo en el cliente, para no chocar con el HTML exportado, y no se anuncia en lectores de pantalla.
 
 ## Pie
@@ -251,9 +252,9 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 | `portrait.webp` | **Nuevo.** Retrato de Sobre mí, 864 × 1152, fondo gris oscuro, 82 KB. Es la misma imagen del prototipo aprobado, con su firma de procedencia (C2PA) |
 | `echo-trailer.mp4` | **Nuevo.** Tráiler de Echo para el bento, 720 × 900, 32.5 s, sin sonido, 1.5 MB |
 | `echo-poster.webp` | **Nuevo.** Póster del tráiler, 17 KB |
-| `og.jpg` | Se rehace, ver abajo |
+| `og.jpg` | **Rehecha.** Imagen para redes, ver abajo |
 
-Al cerrar el rediseño se borran de `public/`, después de comprobar que nada los usa: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp`, `echo.webp`, `echo_poster.webp` y `echo_preview.mp4`. Quedan en el historial de git. Se conservan `echo-poster.webp` y `echo-trailer.mp4` para el bento.
+En la fase 7.9 se borraron de `public/`, después de comprobar que nada los usaba: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp`, `echo.webp`, `echo_poster.webp` y `echo_preview.mp4`. Quedan en el historial de git. Se conservan `echo-poster.webp` y `echo-trailer.mp4` para el bento.
 
 **Imagen `og` (1200 × 630, JPG estático):** fondo `obs` con la retícula del hero. A 72 px del borde izquierdo e inferior, "Ottoniel Menéndez" en Space Grotesk 700 de 96 px, tracking −0.045em, en `ink`; debajo, a 20 px, "Full Stack Developer" en Space Grotesk 500 de 40 px, en `soft`. Sin la palabra "Portafolio", sin URL y sin adornos.
 
@@ -280,6 +281,9 @@ Diferencias a propósito. Las primeras corrigen accesibilidad; las demás, datos
 | Echo dibujado en `<canvas>`, con la etiqueta "60 Hz" | Tráiler del juego en video, completo y sin etiqueta | Decisión de Ottoniel |
 | Animación de Echo sin forma de detenerla | Botón de pausa en el video | WCAG 2.2.2 |
 | Formulario que no envía | Formspree, con los estados de la v1 | Ya existe |
+| El formulario se vacía al cerrarlo | Conserva lo escrito hasta que se envía | Que nadie pierda su mensaje por un clic en "Cancelar" |
+| Correo cortado con puntos suspensivos en móvil | Botón más compacto debajo de 640 px | Que el correo se lea completo desde 350 px de ancho |
+| H2 de Contacto de 40 px como mínimo | Debajo de 364 px baja con el ancho (11vw) | A 320 px, "¿Construimos" se salía de la tarjeta |
 | Línea "Cómo trabajo" sin enlaces | Tres enlaces de prueba | Regla de `contenido.md` |
 | Meridianos del globo desfasados 3 s | 1.5 s | Con media vuelta de diferencia se dibujan uno sobre otro y se ve uno solo |
 | Año fijo en el pie | Calculado en el build | Ya era así en la v1 |

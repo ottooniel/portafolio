@@ -37,18 +37,4 @@ export function ContactButton({ href, children }: { href: string; children: Reac
   );
 }
 
-export function SecondaryButton({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a href={href} className={secondaryClass}>
-      {children}
-    </a>
-  );
-}
-
-export { primaryClass, contactClass, secondaryClass };
+export { primaryClass, secondaryClass };
