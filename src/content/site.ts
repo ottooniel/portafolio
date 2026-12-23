@@ -41,7 +41,7 @@ export const palette = {
   close: "Esc",
   menu: "Menú",
   shortcut: "⌘K",
-  placeholder: "Escribe un comando o una sección…",
+  placeholder: "Buscar sección o acción…",
   groups: {
     go: "Ir a",
     actions: "Acciones",

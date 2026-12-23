@@ -518,6 +518,43 @@
   border-color: var(--color-line-light);
 }
 
+.palette-close {
+  color: var(--color-soft);
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+@media (hover: hover) {
+  .site-header .nav-link,
+  .site-header .palette-btn,
+  .palette-close {
+    transition:
+      color 150ms,
+      border-color 150ms,
+      background-color 150ms;
+  }
+
+  .site-header .nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .site-header[data-light] .nav-link:hover {
+    color: var(--color-tinta);
+  }
+
+  .site-header .palette-btn:hover,
+  .palette-close:hover {
+    color: var(--color-ink);
+    border-color: rgb(255 255 255 / 0.22);
+    background-color: rgb(255 255 255 / 0.06);
+  }
+
+  .site-header[data-light] .palette-btn:hover {
+    color: var(--color-tinta);
+    border-color: color-mix(in srgb, var(--color-tinta) 24%, transparent);
+    background-color: color-mix(in srgb, var(--color-tinta) 5%, transparent);
+  }
+}
+
 /*
  * Reveal v7: la clase que oculta se agrega con JavaScript. Sin JS, todo se ve.
  * opacity 0 → 1 y 22 px hacia arriba en 0.8 s, una sola vez.

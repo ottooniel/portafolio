@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { navLinks, palette, social } from "@/content/site";
 
 type Command = {
@@ -70,6 +71,10 @@ function SearchIcon() {
   );
 }
 
+function subscribe() {
+  return () => {};
+}
+
 function CommandIcon({ command }: { command: Command }) {
   if (command.action === "copy-email") {
     return (
@@ -108,6 +113,7 @@ export default function CommandPalette() {
   const listId = useId();
   const labelId = useId();
   const inputId = useId();
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
   const filtered = useMemo(() => {
     const needle = fold(query.trim());
@@ -215,7 +221,7 @@ export default function CommandPalette() {
         }}
         className="mx-auto mt-[12vh] mb-auto w-[min(560px,calc(100%-32px))] max-w-[560px] rounded-2xl border border-white/10 bg-lift p-0 text-ink backdrop:bg-black/60"
       >
-        <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-white/10 px-3 py-3 sm:px-4">
           <label id={labelId} htmlFor={inputId} className="sr-only">
             {palette.placeholder}
           </label>
@@ -257,7 +263,7 @@ export default function CommandPalette() {
             type="button"
             aria-label={palette.closeLabel}
             onClick={closePalette}
-            className="mono-meta inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/15 text-soft"
+            className="palette-close mono-meta inline-flex size-11 shrink-0 items-center justify-center rounded-full border"
           >
             {palette.close}
           </button>
@@ -319,13 +325,18 @@ export default function CommandPalette() {
         </div>
       </dialog>
 
-      <div
-        role="status"
-        aria-live="polite"
-        className={`fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-lift px-4 py-2 ui text-ink ${toast ? "" : "sr-only"}`}
-      >
-        {toast}
-      </div>
+      {mounted
+        ? createPortal(
+            <div
+              role="status"
+              aria-live="polite"
+              className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/14 bg-lift px-4 py-2 ui text-ink ${toast ? "" : "sr-only"}`}
+            >
+              {toast}
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

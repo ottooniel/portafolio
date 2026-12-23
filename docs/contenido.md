@@ -24,7 +24,7 @@ Fuente única de textos del sitio, según el rediseño v7 (prototipo aprobado el
 - Marca: `OM.`
 - Enlaces: `01 // proyectos` · `02 // experiencia` · `03 // sobre mí` · `04 // contacto`
 - Botón: `Menú` (solo debajo de 1024 px) y `⌘K`
-- Paleta, campo: "Escribe un comando o una sección…"
+- Paleta, campo: "Buscar sección o acción…"
 - Paleta, cerrar: `Esc`, con `aria-label` "Cerrar paleta (Esc)"
 - Grupos y comandos:
   - Ir a: las cuatro secciones

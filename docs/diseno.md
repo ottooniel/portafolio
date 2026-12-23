@@ -116,6 +116,7 @@ Las cifras usan `tabular-nums`. Títulos con `text-wrap: balance` y párrafos co
 - Sobre oscuro: `obs` al 75 %, borde blanco 10 %. Sobre la banda clara: `bone` al 85 %, borde `line`, texto `tinta` y sombra `0 6px 24px rgba(17,17,19,.06)`. Cambia cuando la banda clara pasa por los 40 px superiores, en 250 ms.
 - Izquierda: `OM.` en Space Grotesk 700 de 19 px, con el punto en `accent`. Enlaza al inicio; `aria-label` "Ottoniel Menéndez, ir al inicio".
 - Desde 1024 px: cuatro enlaces en mono 13 px, `01 // proyectos`, `02 // experiencia`, `03 // sobre mí` y `04 // contacto`. Alto 44 px. La sección activa lleva un punto azul de 6 px, el color principal y `aria-current="true"`.
+- Hover de 150 ms, solo con `(hover: hover)`: los enlaces pasan a `ink` sobre oscuro y a `tinta` sobre claro. El botón de la paleta, sobre oscuro, toma borde blanco 22 %, fondo blanco 6 % y texto `ink`; sobre claro, borde `tinta` 24 %, fondo `tinta` 5 % y texto `tinta`. El cambio de tema del encabezado sigue en 250 ms.
 - Botón de la paleta: siempre visible, con lupa y `⌘K`. Debajo de 1024 px muestra también "Menú": **la paleta es el menú móvil**. `aria-label` "Abrir paleta de comandos (Ctrl o Cmd + K)" y `aria-haspopup="dialog"`.
 - Todas las secciones llevan `scroll-mt-24` (96 px) para que el encabezado no tape el título. No se suma también `scroll-padding-top`: el prototipo pone los dos y el salto queda doble.
 
@@ -123,12 +124,12 @@ Las cifras usan `tabular-nums`. Títulos con `text-wrap: balance` y párrafos co
 
 - Se abre con el botón y con ⌘K / Ctrl + K; el mismo atajo la cierra.
 - Panel `lift`, máx. 560 px, radio 16, a 12vh del borde superior, sobre un velo negro al 60 %. Se desplaza la lista, con alto máximo de 52vh; la página no.
-- Campo de búsqueda de 16 px con el foco puesto al abrir. Filtra sin distinguir tildes ni mayúsculas.
+- Campo de búsqueda de 16 px con el foco puesto al abrir. Filtra sin distinguir tildes ni mayúsculas. A la derecha, el botón `Esc` con `gap-3`; debajo de 640 px la fila usa padding horizontal de 12 px. Hover de `Esc` en 150 ms, solo con `(hover: hover)`: borde blanco 22 %, fondo blanco 6 % y texto `ink`.
 - Grupos: "Ir a" (las cuatro secciones), "Acciones" (Copiar correo) y "Enlaces" (GitHub, LinkedIn y Radar Guatecompras). Filas de 46 px con ícono, nombre y pista en mono.
 - Teclado: ↑ ↓, Inicio, Fin, Enter y Esc. Patrón `combobox` + `listbox` con `aria-activedescendant`. Al cerrar, el foco vuelve a donde estaba.
 - Sin resultados: mensaje y botón "Ver todos los comandos".
 - Pie con las teclas en mono 11 px.
-- Copiar el correo muestra un aviso flotante abajo al centro durante 2.2 s, en una región `aria-live="polite"`.
+- Copiar el correo muestra un aviso flotante abajo al centro durante 2.2 s, en una región `aria-live="polite"` montada en `document.body`: fondo `lift`, borde blanco 14 %, texto `ink`, sin sombra.
 
 ## Hero
 
