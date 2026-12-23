@@ -1,31 +1,15 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import type { TerminalData } from "@/content/projects";
+import { CopyIcon, useCopy } from "./copy";
 
 // Terminal de banguat-mcp. Las opciones son radios nativos: las flechas las da el navegador.
 export default function BanguatTerminal({ command, copy, toolsLabel, tools, note }: TerminalData) {
   const [active, setActive] = useState(0);
-  // Un objeto nuevo por clic: copiar otra vez reinicia el tiempo del aviso.
-  const [copied, setCopied] = useState<{ status: "idle" | "ok" | "failed" }>({ status: "idle" });
-  const { status } = copied;
+  const [status, onCopy] = useCopy(command);
   const id = useId();
   const tool = tools[active];
-
-  useEffect(() => {
-    if (copied.status === "idle") return;
-    const timer = window.setTimeout(() => setCopied({ status: "idle" }), copied.status === "ok" ? 1800 : 2600);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const onCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(command);
-      setCopied({ status: "ok" });
-    } catch {
-      setCopied({ status: "failed" });
-    }
-  };
 
   return (
     <div className="rounded-xl border border-white/10 bg-obs font-mono">
@@ -42,16 +26,7 @@ export default function BanguatTerminal({ command, copy, toolsLabel, tools, note
           onClick={onCopy}
           className={`inline-flex min-h-11 w-[116px] items-center justify-center gap-1.5 rounded-full border text-[13px] transition-colors duration-200 ${status === "ok" ? "border-bone bg-bone text-obs" : "border-white/15 text-ink hover:border-white/40 hover:bg-white/4"}`}
         >
-          <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
-            {status === "ok" ? (
-              <path d="m3 8.5 3.5 3.5L13 4.5" />
-            ) : (
-              <>
-                <rect x="5" y="5" width="8" height="8" rx="1.5" />
-                <path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11" />
-              </>
-            )}
-          </svg>
+          <CopyIcon status={status} />
           {copy[status]}
         </button>
         <span role="status" className="sr-only">

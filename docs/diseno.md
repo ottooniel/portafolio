@@ -45,8 +45,6 @@ Se definen en `@theme` de Tailwind (`globals.css`). Ningún componente lleva un 
 | `danger-text` | `#FCA5A5` | Texto de error |
 | `white` | `#FFFFFF` | Hover del CTA, tarjetas de la banda clara, y base de los bordes sobre oscuro |
 
-Hasta la fase 7.9, `line` de la v6 sigue siendo blanco al 10 % sobre oscuro. El `line` de esta tabla (`#E4E4E7`, hairlines sobre claro) se usa como `line-light`. El `danger` de la v6 (`#FF7A7A`) se conserva; el de esta tabla (`#F87171`) se usa como `danger-v7`. La 7.8 no debe usar `border-line` sobre marfil: hoy no se ve.
-
 Bordes sobre oscuro, siempre blanco con opacidad: 10 % en tarjetas, paneles y hairlines; 15 % en botones secundarios; 20 % en el botón "Contactar"; 38 % en los campos del formulario.
 
 Contraste calculado (WCAG 2.1):
@@ -73,7 +71,7 @@ Tres familias con `next/font/google`:
 | Estilo | Familia y peso | Tamaño | Interlineado y tracking | Uso |
 |---|---|---|---|---|
 | `display` | Space Grotesk 700, mayúsculas | `clamp(44px, 15.5vw, 176px)` | 0.9 · −0.05em | H1 del hero |
-| `title-contact` | Space Grotesk 600 | `clamp(40px, 7.5vw, 96px)` | 0.95 · −0.04em | H2 de Contacto |
+| `title-contact` | Space Grotesk 600 | `clamp(min(40px, 11vw), 7.5vw, 96px)` | 0.95 · −0.04em | H2 de Contacto |
 | `title-1` | Space Grotesk 600 | `clamp(36px, 6vw, 72px)` | 0.95 · −0.035em | H2 de sección y H1 de la 404 |
 | `figure` | Space Grotesk 600 | `clamp(44px, 6vw, 72px)` | 1 · −0.03em | Cifra activa de Radar |
 | `title-flag` | Space Grotesk 600 | `clamp(30px, 3.4vw, 42px)` | 1.02 · −0.03em | H3 de Radar |
@@ -251,9 +249,9 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 | `portrait.webp` | **Nuevo.** Retrato de Sobre mí, 864 × 1152, fondo gris oscuro, 82 KB. Es la misma imagen del prototipo aprobado, con su firma de procedencia (C2PA) |
 | `echo-trailer.mp4` | **Nuevo.** Tráiler de Echo para el bento, 720 × 900, 32.5 s, sin sonido, 1.5 MB |
 | `echo-poster.webp` | **Nuevo.** Póster del tráiler, 17 KB |
-| `og.jpg` | Se rehace, ver abajo |
+| `og.jpg` | **Rehecha.** Imagen para redes, ver abajo |
 
-Al cerrar el rediseño se borran de `public/`, después de comprobar que nada los usa: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp`, `echo.webp`, `echo_poster.webp` y `echo_preview.mp4`. Quedan en el historial de git. Se conservan `echo-poster.webp` y `echo-trailer.mp4` para el bento.
+En la fase 7.9 se borraron de `public/`, después de comprobar que nada los usaba: `hero_loop.mp4`, `hero_poster.webp`, `hs_glasses.webp`, `bg.webp`, `cover.webp`, `portafolio.webp`, `banguat-mcp.webp`, `echo.webp`, `echo_poster.webp` y `echo_preview.mp4`. Quedan en el historial de git. Se conservan `echo-poster.webp` y `echo-trailer.mp4` para el bento.
 
 **Imagen `og` (1200 × 630, JPG estático):** fondo `obs` con la retícula del hero. A 72 px del borde izquierdo e inferior, "Ottoniel Menéndez" en Space Grotesk 700 de 96 px, tracking −0.045em, en `ink`; debajo, a 20 px, "Full Stack Developer" en Space Grotesk 500 de 40 px, en `soft`. Sin la palabra "Portafolio", sin URL y sin adornos.
 
@@ -280,6 +278,8 @@ Diferencias a propósito. Las primeras corrigen accesibilidad; las demás, datos
 | Echo dibujado en `<canvas>`, con la etiqueta "60 Hz" | Tráiler del juego en video, completo y sin etiqueta | Decisión de Ottoniel |
 | Animación de Echo sin forma de detenerla | Botón de pausa en el video | WCAG 2.2.2 |
 | Formulario que no envía | Formspree, con los estados de la v1 | Ya existe |
+| El formulario se vacía al cerrarlo | Conserva lo escrito hasta que se envía | Que nadie pierda su mensaje por un clic en "Cancelar" |
+| H2 de Contacto de 40 px como mínimo | Debajo de 364 px baja con el ancho (11vw) | A 320 px, "¿Construimos" se salía de la tarjeta |
 | Línea "Cómo trabajo" sin enlaces | Tres enlaces de prueba | Regla de `contenido.md` |
 | Meridianos del globo desfasados 3 s | 1.5 s | Con media vuelta de diferencia se dibujan uno sobre otro y se ve uno solo |
 | Año fijo en el pie | Calculado en el build | Ya era así en la v1 |

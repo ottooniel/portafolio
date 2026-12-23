@@ -16,8 +16,8 @@ export const social = {
 };
 
 export const socialLinks = [
-  { label: "GitHub", href: social.github },
-  { label: "LinkedIn", href: social.linkedin },
+  { label: "GitHub", text: "github.com/ottooniel", href: social.github },
+  { label: "LinkedIn", text: "linkedin.com/in/ottoniel-menendez", href: social.linkedin },
 ];
 
 // El destino es el <main> de cada página.
@@ -176,25 +176,32 @@ export const stack = {
 };
 
 export const contact = {
-  title: "Contacto",
-  text: "Para una oportunidad de trabajo o un proyecto, escríbeme con el formulario o al correo.",
+  title: "¿Construimos algo juntos?",
+  // Los avisos al copiar son los de la paleta.
+  copy: { idle: "Copiar", ok: "Copiado", failed: "Reintentar" },
+  toggle: { open: "Enviar mensaje", close: "Cerrar formulario" },
   form: {
-    name: "Nombre",
-    email: "Correo",
-    message: "Mensaje",
-    submit: "Enviar mensaje",
+    fields: {
+      name: { label: "Nombre", error: "Escribe tu nombre." },
+      email: { label: "Correo", error: "Escribe un correo válido." },
+      message: { label: "Mensaje", error: "Cuéntame un poco más (mínimo 10 caracteres)." },
+    },
+    submit: "Enviar",
     sending: "Enviando",
     retry: "Reintentar",
-    sent: { label: "Mensaje enviado", text: "¡Gracias! Recibí tu mensaje y te responderé pronto." },
+    cancel: "Cancelar",
+    sent: "¡Gracias! Recibí tu mensaje y te responderé pronto.",
+    again: "Escribir otro",
     // El correo va entre las dos partes, como enlace.
-    error: {
-      label: "No se envió",
-      text: ["No se pudo enviar. Inténtalo de nuevo o escríbeme a ", "."] satisfies [string, string],
-    },
+    error: ["No se pudo enviar. Inténtalo de nuevo o escríbeme a ", "."] satisfies [string, string],
   },
+  clock: { label: "Hora en Guatemala", zone: "UTC-6" },
 };
 
-export const footer = { backToTop: "Volver arriba" };
+export const footer = {
+  place: "Guatemala",
+  process: "Diseño antes de código · Ramas cortas con PR · CI con GitHub Actions",
+};
 
 export const notFound = {
   tabTitle: "Página no encontrada | Ottoniel Menéndez",

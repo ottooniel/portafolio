@@ -59,7 +59,7 @@ export default function About() {
 
         <div className="grid items-start gap-12 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)] md:gap-16">
           <Reveal className="relative w-full max-w-[360px]">
-            <figure className="rounded-[18px] border border-line-light bg-white p-2.5">
+            <figure className="rounded-[18px] border border-line bg-white p-2.5">
               <Image
                 src="/portrait.webp"
                 alt={photoAlt}
@@ -85,7 +85,7 @@ export default function About() {
 
             {/* Cada enlace mide 44 px de alto. Hasta 1024 px van en lista; desde ahí, el último no cabe
                 en la primera línea y baja entero, así que no lleva separador antes. */}
-            <Reveal className="mono max-w-[680px] border-t border-line-light pt-4 text-tinta2 lg:flex lg:flex-wrap lg:items-center lg:gap-x-2 lg:pt-2">
+            <Reveal className="mono max-w-[680px] border-t border-line pt-4 text-tinta2 lg:flex lg:flex-wrap lg:items-center lg:gap-x-2 lg:pt-2">
               <p className="text-tinta">
                 {process.label}
                 <span aria-hidden="true" className="hidden lg:inline">

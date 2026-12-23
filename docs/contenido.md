@@ -265,7 +265,7 @@ Línea "Cómo trabajo", con un enlace de prueba en cada parte:
 - Retrato: `portrait.webp`, nuevo (ver `diseno.md`).
 - Imagen para redes (`og.jpg`): 1200×630, "Ottoniel Menéndez" y "Full Stack Developer", sin la palabra "Portafolio".
 - Favicon: "OM" (`src/app/icon.svg`).
-- Los videos, pósters y capturas de la v6 salen del sitio al cerrar el rediseño. La lista está en `diseno.md`.
+- Los videos, pósters y capturas de la v6 salieron del sitio en la fase 7.9. La lista está en `diseno.md`.
 - URL del sitio: por ahora `*.vercel.app`, leída de `NEXT_PUBLIC_SITE_URL` para cambiarla cuando haya dominio (sin ella, se usa el dominio de producción de Vercel).
 
 Colores y tipografía: ver `docs/diseno.md`.

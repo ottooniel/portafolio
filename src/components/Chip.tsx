@@ -10,7 +10,7 @@ export default function ChipList({
 }) {
   const chip =
     tone === "light"
-      ? "border-line-light bg-white text-tinta2"
+      ? "border-line bg-white text-tinta2"
       : "border-white/10 bg-white/2 text-soft";
 
   return (
