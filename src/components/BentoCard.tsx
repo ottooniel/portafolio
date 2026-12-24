@@ -5,7 +5,7 @@ import EchoTrailer from "./EchoTrailer";
 import ExternalLink from "./ExternalLink";
 import ProjectDialog from "./ProjectDialog";
 
-function ArchitectureFlow({ steps }: { steps: string[] }) {
+function ProjectFlow({ steps }: { steps: string[] }) {
   return (
     <div className="@container rounded-xl border border-white/10 bg-obs p-3">
       <ol className="mono-meta grid items-stretch gap-6 text-center text-ink @lg:min-h-[106px] @lg:grid-cols-3 @lg:items-center @lg:gap-8">
@@ -34,6 +34,22 @@ function ArchitectureFlow({ steps }: { steps: string[] }) {
   );
 }
 
+function DetailList({ title, items }: { title: string; items: [string, string][] }) {
+  return (
+    <>
+      <h3 className="mono-meta mt-6 mb-2 text-soft">{title}</h3>
+      <dl className="divide-y divide-white/10 border-y border-white/10">
+        {items.map(([label, value]) => (
+          <div key={label} className="grid gap-1 py-3 sm:grid-cols-[112px_1fr] sm:gap-6">
+            <dt className="mono-meta text-soft">{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
 export default function BentoCard({ meta, children }: { meta: BentoMeta; children: React.ReactNode }) {
   const titleId = `detail-${meta.kind}`;
   const links = meta.kind === "echo" && (
@@ -52,7 +68,7 @@ export default function BentoCard({ meta, children }: { meta: BentoMeta; childre
       {meta.kind === "echo" ? (
         <EchoTrailer description={meta.description} playLabel={meta.playLabel} pauseLabel={meta.pauseLabel} />
       ) : (
-        <ArchitectureFlow steps={meta.flow} />
+        <ProjectFlow steps={meta.flow} />
       )}
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
         {meta.kind === "echo" ? links : <ChipList label={`Tecnologías de ${meta.title}`} items={meta.stack} />}
@@ -68,15 +84,8 @@ export default function BentoCard({ meta, children }: { meta: BentoMeta; childre
           }
         >
           <div className="text-soft">{meta.summary ?? children}</div>
-          <h3 className="mono-meta mt-6 mb-2 text-soft">{detail.architecture}</h3>
-          <dl className="divide-y divide-white/10 border-y border-white/10">
-            {meta.architecture.map(([label, value]) => (
-              <div key={label} className="grid gap-1 py-3 sm:grid-cols-[112px_1fr] sm:gap-6">
-                <dt className="mono-meta text-soft">{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          {meta.features && <DetailList title={detail.features} items={meta.features} />}
+          <DetailList title={detail.architecture} items={meta.architecture} />
           <div className="mt-6 mb-5 rounded-xl border border-white/10 bg-obs p-4">
             <h3 className="mono-meta mb-1 flex items-center gap-2 text-soft">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />

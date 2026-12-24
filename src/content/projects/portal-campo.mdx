@@ -2,20 +2,24 @@ export const meta = {
   title: "Portal para agentes de campo",
   kind: "map",
   tag: "NIU Solutions · Proyecto privado",
-  flow: ["Google Maps / Routes + API externa", "Serverless + Roles (HubDB)", "HubSpot CRM"],
-  stack: [
-    "APIs de Google",
-    "HubDB",
-    "HubSpot"
+  flow: ["Plan de visitas", "Mapa + ruta", "Visita + formulario"],
+  stack: ["HubL", "JavaScript", "Serverless", "HubDB", "APIs de Google"],
+  summary: "Portal web con el que los equipos en campo planifican sus visitas, ubican a sus clientes en el mapa y registran cada visita, con vistas de supervisión y administración.",
+  features: [
+    ["Planificación", "Agenda de visitas y citas, con listados y vista general del plan."],
+    ["Visitas", "Ejecución en campo con mapa, ruta y formularios de visita y de cobranza."],
+    ["Clientes", "Prospección y seguimiento de personas y empresas."],
+    ["Cotizador", "Cotización de productos, con detalle e historial."],
+    ["Supervisión", "Reportes de aprobación y seguimiento de la ejecución."],
+    ["Administración", "Usuarios, roles, grupos y sucursales."],
   ],
-  summary: "Gestión en campo con mapas y rutas de visita, roles y permisos en HubDB e integración entre una API externa y HubSpot.",
   architecture: [
+    ["Frontend", "Portal responsive con HubL, JavaScript y jQuery sobre HubSpot CMS."],
     ["Mapas", "APIs de Google para mapas y rutas."],
-    ["Permisos", "Roles y permisos administrados en HubDB."],
+    ["Lógica", "Funciones serverless entre el portal y los datos de HubSpot."],
     ["Integración", "API externa conectada con la API de HubSpot."],
-    ["Frontend", "Portal responsive sobre HubSpot CMS."]
   ],
-  decision: "Roles y permisos en HubDB para administrar accesos sin desplegar código."
+  decision: "Roles y permisos en HubDB para administrar accesos sin desplegar código.",
 };
 
-Gestión en campo con APIs de Google (mapas y rutas), roles y permisos en HubDB e integración entre una API externa y HubSpot.
+Portal para equipos en campo: agenda de visitas, mapa de clientes y sucursales, formularios de visita y cotizador, con permisos por rol.
