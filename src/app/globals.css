@@ -61,6 +61,12 @@
 @layer base {
   html {
     background-color: var(--color-obs);
+    /* El color se hereda en el modal, la paleta y la terminal; el ancho no. */
+    scrollbar-color: var(--color-meta) transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
   }
 
   body {

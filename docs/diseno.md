@@ -169,7 +169,7 @@ Cuadrícula de 6 columnas desde 768 px, a 20 px de las insignia:
 
 Padding 20 / 24 px y separación 20 px. Cada tarjeta lleva meta, H3 `title-2`, texto, visual y, al pie, los chips y "Ver detalle →". Echo cambia los chips por los enlaces "Jugar" y "Repositorio".
 
-- **Portales:** flujo de arquitectura de tres nodos según `contenido.md`, en mono 12 px sobre `tinta`, con bordes de 1 px y flechas sutiles. Horizontal cuando hay espacio y vertical compacto en tarjetas estrechas.
+- **Portales:** flujo de tres nodos según `contenido.md`, con el recorrido de uso del portal y no su arquitectura, en mono 12 px sobre `tinta`, con bordes de 1 px y flechas sutiles. Horizontal cuando hay espacio y vertical compacto en tarjetas estrechas.
 - **Echo:** video de gameplay completo con `object-contain` sobre negro puro, borde blanco al 8 % y radio de 12 px. Marco 4:5 en móvil y de al menos 220 px de alto desde 768 px. Usa `preload="metadata"`, póster, reproducción automática en línea, sin sonido y en bucle. Solo se carga y reproduce al entrar en pantalla. Se pausa fuera de pantalla y con la pestaña oculta. Con movimiento reducido se muestra el póster.
 - **Botón del video de Echo:** círculo de 32 px a 12 px de la esquina inferior derecha, con área táctil de 44 px e ícono de pausa o play sin texto. Fondo `obs` al 75 %, borde blanco 14 % (40 % en hover) y `backdrop-blur-sm`. Lo que elige la persona manda: si pausa, el video no se reanuda solo al volver a la pantalla; con movimiento reducido, puede reproducirlo.
 
@@ -178,7 +178,9 @@ Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos
 ### Modal de detalle
 
 - Panel `lift`, máx. 640 px, radio 16, alto máximo 88dvh con desplazamiento interno, padding 24 / 32 px, sobre un velo negro al 65 %. En móvil sale desde abajo a todo el ancho, con radio solo arriba.
-- Meta, título (`h2`), botón de cerrar de 44 px, resumen, "Arquitectura" (`dl` con hairlines y etiqueta de 112 px), un recuadro `obs` con "Decisión clave" y, según el proyecto, enlaces o la nota de proyecto privado.
+- Meta, título (`h2`), botón de cerrar de 44 px, resumen, "Qué incluye" (opcional), "Arquitectura", un recuadro `obs` con "Decisión clave" y, según el proyecto, enlaces o la nota de proyecto privado.
+- "Qué incluye" y "Arquitectura" usan la misma lista: `dl` con hairlines y etiqueta de 112 px. "Qué incluye" solo aparece si el proyecto lo define: lo llevan los dos portales, Echo no.
+- La barra de desplazamiento va dentro del borde y de las esquinas redondeadas del panel.
 - Se prefiere `<dialog>` nativo con `showModal()`, como ya hacía el menú móvil: da foco atrapado y Esc sin código propio. Se cierra también con el velo. Un arrastre que empieza dentro del panel no lo cierra. El foco entra en "Cerrar" y vuelve al botón que lo abrió.
 - Entra como en el prototipo: `opacity` 0 → 1 y 14 px hacia arriba en 0.4 s.
 - ⌘K / Ctrl + K cierra el modal y abre la paleta; nunca quedan los dos abiertos. Al abrir cualquiera de los dos, la página no se desplaza ni cambia de ancho.
@@ -241,6 +243,7 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 - Un solo `h1`. `header`, `nav`, `main`, `section` con `aria-labelledby`, `article` por proyecto y `footer`.
 - Foco visible: contorno `accent` de 3 px a 3 px de distancia, en todo elemento interactivo, incluidos los campos.
 - Áreas táctiles de al menos 44 × 44 px.
+- Barra de desplazamiento delgada en toda la página, el modal, la paleta y la terminal: `meta` sobre pista transparente (`scrollbar-width` y `scrollbar-color`). Un navegador que no las admita muestra la suya.
 - "Saltar al contenido" es el primer elemento enfocable, apunta a `#contenido` (el `main`, con `tabIndex={-1}`) y aparece arriba a la izquierda sobre `lift`. También en la 404.
 - Sin desborde horizontal en 320, 390, 768, 1024 y 1440 px.
 - Íconos decorativos con `aria-hidden="true"`.
@@ -277,7 +280,7 @@ Diferencias a propósito. Las primeras corrigen accesibilidad; las demás, datos
 | Tres herramientas de la terminal que no existen en el paquete, con JSON de ejemplo | Nombres y respuestas reales | Se comprueba contra `banguat-mcp` 1.0.2 |
 | H1 con tracking −0.045em | −0.05em | Con −0.045em queda una línea oscura entre las dos T de "OTTONIEL" |
 | Marquee sin MongoDB ni MySQL | Los incluye | Decisión de Ottoniel |
-| Visuales esquemáticos de los portales (formulario y mapa) | Flujos de arquitectura de tres nodos | Decisión de Ottoniel |
+| Visuales esquemáticos de los portales (formulario y mapa) | Flujos de tres nodos con el recorrido de uso | Decisión de Ottoniel |
 | Echo dibujado en `<canvas>`, con la etiqueta "60 Hz" | Tráiler del juego en video, completo y sin etiqueta | Decisión de Ottoniel |
 | Animación de Echo sin forma de detenerla | Botón de pausa en el video | WCAG 2.2.2 |
 | Formulario que no envía | Formspree, con los estados de la v1 | Ya existe |

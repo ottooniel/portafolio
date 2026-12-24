@@ -38,6 +38,7 @@ export type BentoMeta = {
   title: string;
   tag: string;
   summary?: string;
+  features?: [string, string][];
   architecture: [string, string][];
   decision: string;
 } & (
@@ -50,6 +51,7 @@ export type ProjectMeta = FlagshipMeta | BentoMeta;
 export const detail = {
   open: "Ver detalle",
   close: "Cerrar",
+  features: "Qué incluye",
   architecture: "Arquitectura",
   decision: "Decisión clave",
   privateNote: "Proyecto privado de cliente: sin capturas ni demo pública.",

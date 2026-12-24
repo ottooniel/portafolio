@@ -2,20 +2,22 @@ export const meta = {
   title: "Portal 360",
   kind: "form",
   tag: "NIU Solutions · Sector financiero · Proyecto privado",
-  flow: ["HubDB (campos y reglas)", "Motor HubL + JS", "Formulario validado + Serverless"],
-  stack: [
-    "HubL",
-    "JavaScript",
-    "Serverless",
-    "HubDB"
+  flow: ["Búsqueda de clientes", "Vista 360 + historial", "Ticket + seguimiento"],
+  stack: ["HubL", "JavaScript", "Serverless", "HubDB"],
+  summary: "Portal interno con el que los agentes de atención identifican a un cliente, consultan su información en una sola vista y registran cada gestión como un ticket con seguimiento.",
+  features: [
+    ["Vista 360", "Datos, notas e historial de tickets de una persona o empresa en una sola pantalla."],
+    ["Tickets", "Registro en tres pasos: clasificación, campos según el asunto y confirmación."],
+    ["Seguimiento", "Lista de gestiones de cada agente y detalle con actividades, notas y documentos."],
+    ["Administración", "Usuarios, grupos de trabajo, auditoría y un editor visual de flujos."],
   ],
   architecture: [
-    ["Frontend", "Pantallas y módulos en HubL con JavaScript."],
+    ["Frontend", "HubL, CSS y JavaScript sin frameworks, sobre HubSpot CMS."],
     ["Lógica", "Funciones serverless de HubSpot entre el portal y los datos."],
-    ["Datos", "Tablas HubDB que definen los formularios y sus campos."],
-    ["Plataforma", "HubSpot CMS."]
+    ["Datos", "Clientes y tickets en HubSpot; configuración de formularios en HubDB."],
+    ["Permisos", "Lo que cada persona ve y puede hacer depende de su rol."],
   ],
-  decision: "Los formularios se generan desde HubDB, así negocio cambia campos sin tocar código."
+  decision: "La clasificación, los campos y sus opciones se configuran en HubDB, así negocio cambia el formulario sin tocar código.",
 };
 
-Motores de formularios dinámicos generados desde tablas HubDB sobre HubSpot CMS.
+Portal interno de atención al cliente: búsqueda, vista 360 de personas y empresas, y tickets con formularios dinámicos que se arman desde HubDB.

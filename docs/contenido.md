@@ -11,7 +11,7 @@ Fuente única de textos del sitio, según el rediseño v7 (prototipo aprobado el
 - No incluir hackathons ni eventos. Los proyectos nuevos se agregan cuando existan, como PR y versión nueva.
 - Sin cifras ni métricas inventadas. Toda cifra lleva su fuente y la fecha del dato, también en el sitio.
 - Sin frases de relleno ni afirmaciones que no se puedan comprobar: si se afirma algo sobre el proceso, un resultado o la calidad, va con un enlace que lo pruebe o no va. El enlace basta una vez en la página: la línea del pie repite las tres afirmaciones de Sobre mí sin enlazarlas de nuevo.
-- Etiquetas con mayúscula inicial ("Arquitectura", "Decisión clave"), no en mayúsculas sostenidas. Excepciones: el H1 del hero, que el CSS muestra en mayúsculas, y la navegación, que va en minúsculas (`01 // proyectos`).
+- Etiquetas con mayúscula inicial ("Qué incluye", "Arquitectura", "Decisión clave"), no en mayúsculas sostenidas. Excepciones: el H1 del hero, que el CSS muestra en mayúsculas, y la navegación, que va en minúsculas (`01 // proyectos`).
 - El sitio se despliega pero no se difunde: debe llevar `noindex` hasta que Ottoniel decida hacerlo público.
 
 ## Meta (SEO)
@@ -139,34 +139,49 @@ Terminal. Los nombres de las herramientas son los del paquete 1.0.2 y las respue
 
 ### Portal 360
 
-- Flujo: HubDB (campos y reglas) → Motor HubL + JS → Formulario validado + Serverless
+- Flujo: Búsqueda de clientes → Vista 360 + historial → Ticket + seguimiento
 - Meta: NIU Solutions · Sector financiero · Proyecto privado
-- Texto: Motores de formularios dinámicos generados desde tablas HubDB sobre HubSpot CMS.
+- Texto: Portal interno de atención al cliente: búsqueda, vista 360 de personas y empresas, y tickets con formularios dinámicos que se arman desde HubDB.
 - Chips: HubL · JavaScript · Serverless · HubDB
 - Botón: `Ver detalle →`
 
 Modal:
-- Frontend → Pantallas y módulos en HubL con JavaScript.
-- Lógica → Funciones serverless de HubSpot entre el portal y los datos.
-- Datos → Tablas HubDB que definen los formularios y sus campos.
-- Plataforma → HubSpot CMS.
-- Decisión clave: Los formularios se generan desde HubDB, así negocio cambia campos sin tocar código.
+- Resumen: Portal interno con el que los agentes de atención identifican a un cliente, consultan su información en una sola vista y registran cada gestión como un ticket con seguimiento.
+- Qué incluye:
+  - Vista 360 → Datos, notas e historial de tickets de una persona o empresa en una sola pantalla.
+  - Tickets → Registro en tres pasos: clasificación, campos según el asunto y confirmación.
+  - Seguimiento → Lista de gestiones de cada agente y detalle con actividades, notas y documentos.
+  - Administración → Usuarios, grupos de trabajo, auditoría y un editor visual de flujos.
+- Arquitectura:
+  - Frontend → HubL, CSS y JavaScript sin frameworks, sobre HubSpot CMS.
+  - Lógica → Funciones serverless de HubSpot entre el portal y los datos.
+  - Datos → Clientes y tickets en HubSpot; configuración de formularios en HubDB.
+  - Permisos → Lo que cada persona ve y puede hacer depende de su rol.
+- Decisión clave: La clasificación, los campos y sus opciones se configuran en HubDB, así negocio cambia el formulario sin tocar código.
 - Nota: Proyecto privado de cliente: sin capturas ni demo pública.
 
 ### Portal para agentes de campo
 
-- Flujo: Google Maps / Routes + API externa → Serverless + Roles (HubDB) → HubSpot CRM
+- Flujo: Plan de visitas → Mapa + ruta → Visita + formulario
 - Meta: NIU Solutions · Proyecto privado
-- Texto: Gestión en campo con APIs de Google (mapas y rutas), roles y permisos en HubDB e integración entre una API externa y HubSpot.
-- Chips: APIs de Google · HubDB · HubSpot
+- Texto: Portal para equipos en campo: agenda de visitas, mapa de clientes y sucursales, formularios de visita y cotizador, con permisos por rol.
+- Chips: HubL · JavaScript · Serverless · HubDB · APIs de Google
 - Botón: `Ver detalle →`
 
 Modal:
-- Resumen: Gestión en campo con mapas y rutas de visita, roles y permisos en HubDB e integración entre una API externa y HubSpot.
-- Mapas → APIs de Google para mapas y rutas.
-- Permisos → Roles y permisos administrados en HubDB.
-- Integración → API externa conectada con la API de HubSpot.
-- Frontend → Portal responsive sobre HubSpot CMS.
+- Resumen: Portal web con el que los equipos en campo planifican sus visitas, ubican a sus clientes en el mapa y registran cada visita, con vistas de supervisión y administración.
+- Qué incluye:
+  - Planificación → Agenda de visitas y citas, con listados y vista general del plan.
+  - Visitas → Ejecución en campo con mapa, ruta y formularios de visita y de cobranza.
+  - Clientes → Prospección y seguimiento de personas y empresas.
+  - Cotizador → Cotización de productos, con detalle e historial.
+  - Supervisión → Reportes de aprobación y seguimiento de la ejecución.
+  - Administración → Usuarios, roles, grupos y sucursales.
+- Arquitectura:
+  - Frontend → Portal responsive con HubL, JavaScript y jQuery sobre HubSpot CMS.
+  - Mapas → APIs de Google para mapas y rutas.
+  - Lógica → Funciones serverless entre el portal y los datos de HubSpot.
+  - Integración → API externa conectada con la API de HubSpot.
 - Decisión clave: Roles y permisos en HubDB para administrar accesos sin desplegar código.
 - Nota: Proyecto privado de cliente: sin capturas ni demo pública.
 
@@ -187,7 +202,7 @@ Modal:
 - Peso → 32 KB en total.
 - Decisión clave: Simulación con paso fijo para que cada partida se reproduzca igual.
 
-En los tres modales, los rótulos son "Arquitectura" y "Decisión clave". El resumen de Portal 360 es el mismo texto de su tarjeta.
+Los tres modales llevan los rótulos "Arquitectura" y "Decisión clave". Los de los dos portales llevan además "Qué incluye", antes de "Arquitectura"; el de Echo no. Cada modal tiene su propio resumen, distinto del texto de la tarjeta.
 
 ## Experiencia
 

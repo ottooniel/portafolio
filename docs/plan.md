@@ -25,9 +25,10 @@ Aprobado por Ottoniel el 2026-11-13. Si hay que cambiar el orden o el alcance de
 - [x] Fase 7.7 — Bento y modal
 - [x] Fase 7.8 — Experiencia y Sobre mí
 - [x] Fase 7.9 — Contacto, 404 y limpieza
+- [x] Fase 7.10 — Fichas de los portales
 - [ ] Fase 8 — Despliegue y release v1.0.0
 
-Las fases 0 a 7.3 están cerradas y describen el sitio hasta la v6. Se conservan como historial: donde contradigan a las fases 7.4 a 7.9, a `diseno.md` v7 o a `contenido.md`, mandan estos últimos.
+Las fases 0 a 7.3 están cerradas y describen el sitio hasta la v6. Se conservan como historial: donde contradigan a las fases 7.4 a 7.10, a `diseno.md` v7 o a `contenido.md`, mandan estos últimos.
 
 ## Reglas comunes a todas las fases
 
@@ -343,10 +344,23 @@ Para todas:
   - `grep` de los tokens y assets viejos en `src/` sin resultados, y `public/` solo con archivos en uso.
   - La página completa coincide con el prototipo a 390 y 1440 px, salvo los ajustes listados en `diseno.md`.
 
+### Fase 7.10 — Fichas de los portales
+
+- **Objetivo:** que las tarjetas y los modales de Portal 360 y de Portal para agentes de campo muestren cada producto completo.
+- **Entra:** textos nuevos de los dos portales, flujos con el recorrido de uso y el bloque opcional "Qué incluye" en el modal, con la misma lista de "Arquitectura". Barra de desplazamiento delgada y oscura, porque los modales ahora son más largos.
+- **No entra:** capturas, dependencias ni tokens nuevos. El contenido de Echo no cambia.
+- **Rama / PR:** `feat/detalle-portales` · `feat: ampliar las fichas de los portales`
+- **Criterios de aceptación:**
+  - "Qué incluye" va entre el resumen y "Arquitectura" en los dos portales, y no aparece en Echo.
+  - Sin desborde horizontal a 320, 390, 768, 1024 y 1440 px. El modal se desplaza por dentro y su final se alcanza en móvil.
+  - El modal atrapa el foco, cierra con Esc, con el botón y con el velo, y devuelve el foco a "Ver detalle". axe sin errores con el modal abierto.
+  - La tarjeta y el modal de Echo se ven igual que antes.
+  - Confidencialidad: solo los datos de los portales aprobados por Ottoniel.
+
 ## Fase 8 — Despliegue y release v1.0.0
 
 - **Objetivo:** producción en Vercel y primera versión etiquetada.
-- **Cuándo:** después de la fase 7.9. La v1.0.0 sale ya con el rediseño oscuro.
+- **Cuándo:** después de la fase 7.10. La v1.0.0 sale ya con el rediseño oscuro.
 - **Entra:** `CHANGELOG.md` (formato Keep a Changelog, escrito a mano), `package.json` a `1.0.0`, `metadataBase` con la URL final, casillas del plan completas. El `README.md` ya se reescribió junto con los docs de la v7; aquí solo se revisa.
 - **No entra:** quitar el `noindex` (decisión aparte de Ottoniel, irá como PR `feat:` propio y v1.1.0), dominio propio si no está definido, inglés.
 - **Rama / PR:** `chore/release-1.0.0` · `chore: preparar release v1.0.0`
