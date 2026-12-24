@@ -37,9 +37,10 @@ export default function ProjectDialog({
         onClick={(event) => {
           if (pressedBackdrop.current && event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="mx-auto mt-auto mb-0 max-h-[88dvh] w-full max-w-[640px] overflow-y-auto overscroll-contain rounded-t-2xl bg-lift p-0 text-ink backdrop:bg-black/65 open:animate-swap open:[animation-duration:400ms] sm:my-auto sm:rounded-2xl"
+        className="mx-auto mt-auto mb-0 w-full max-w-[640px] overflow-hidden rounded-t-2xl bg-lift p-0 text-ink backdrop:bg-black/65 open:animate-swap open:[animation-duration:400ms] sm:my-auto sm:rounded-2xl"
       >
-        <div className="body rounded-[inherit] border border-white/10 p-6 sm:p-8">
+        {/* Se desplaza el panel interior: así la barra queda dentro del borde y de las esquinas redondeadas. */}
+        <div className="body max-h-[88dvh] overflow-y-auto overscroll-contain rounded-[inherit] border border-white/10 p-6 sm:p-8">
           <div className="mb-4 flex items-start justify-between gap-4">
             {heading}
             <button

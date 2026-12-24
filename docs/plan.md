@@ -347,8 +347,8 @@ Para todas:
 ### Fase 7.10 — Fichas de los portales
 
 - **Objetivo:** que las tarjetas y los modales de Portal 360 y de Portal para agentes de campo muestren cada producto completo.
-- **Entra:** textos nuevos de los dos portales, flujos con el recorrido de uso y el bloque opcional "Qué incluye" en el modal, con la misma lista de "Arquitectura".
-- **No entra:** capturas, dependencias, tokens ni estilos nuevos. Echo no cambia.
+- **Entra:** textos nuevos de los dos portales, flujos con el recorrido de uso y el bloque opcional "Qué incluye" en el modal, con la misma lista de "Arquitectura". Barra de desplazamiento delgada y oscura, porque los modales ahora son más largos.
+- **No entra:** capturas, dependencias ni tokens nuevos. El contenido de Echo no cambia.
 - **Rama / PR:** `feat/detalle-portales` · `feat: ampliar las fichas de los portales`
 - **Criterios de aceptación:**
   - "Qué incluye" va entre el resumen y "Arquitectura" en los dos portales, y no aparece en Echo.

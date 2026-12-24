@@ -180,6 +180,7 @@ Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos
 - Panel `lift`, máx. 640 px, radio 16, alto máximo 88dvh con desplazamiento interno, padding 24 / 32 px, sobre un velo negro al 65 %. En móvil sale desde abajo a todo el ancho, con radio solo arriba.
 - Meta, título (`h2`), botón de cerrar de 44 px, resumen, "Qué incluye" (opcional), "Arquitectura", un recuadro `obs` con "Decisión clave" y, según el proyecto, enlaces o la nota de proyecto privado.
 - "Qué incluye" y "Arquitectura" usan la misma lista: `dl` con hairlines y etiqueta de 112 px. "Qué incluye" solo aparece si el proyecto lo define: lo llevan los dos portales, Echo no.
+- La barra de desplazamiento va dentro del borde y de las esquinas redondeadas del panel.
 - Se prefiere `<dialog>` nativo con `showModal()`, como ya hacía el menú móvil: da foco atrapado y Esc sin código propio. Se cierra también con el velo. Un arrastre que empieza dentro del panel no lo cierra. El foco entra en "Cerrar" y vuelve al botón que lo abrió.
 - Entra como en el prototipo: `opacity` 0 → 1 y 14 px hacia arriba en 0.4 s.
 - ⌘K / Ctrl + K cierra el modal y abre la paleta; nunca quedan los dos abiertos. Al abrir cualquiera de los dos, la página no se desplaza ni cambia de ancho.
@@ -242,6 +243,7 @@ El prototipo no la incluye. Esta versión adapta la composición de la v6 a los 
 - Un solo `h1`. `header`, `nav`, `main`, `section` con `aria-labelledby`, `article` por proyecto y `footer`.
 - Foco visible: contorno `accent` de 3 px a 3 px de distancia, en todo elemento interactivo, incluidos los campos.
 - Áreas táctiles de al menos 44 × 44 px.
+- Barra de desplazamiento delgada en toda la página, el modal, la paleta y la terminal: `meta` sobre pista transparente (`scrollbar-width` y `scrollbar-color`). Un navegador que no las admita muestra la suya.
 - "Saltar al contenido" es el primer elemento enfocable, apunta a `#contenido` (el `main`, con `tabIndex={-1}`) y aparece arriba a la izquierda sobre `lift`. También en la 404.
 - Sin desborde horizontal en 320, 390, 768, 1024 y 1440 px.
 - Íconos decorativos con `aria-hidden="true"`.
