@@ -142,7 +142,7 @@ export const experience = {
     noLinkLabel: "Credencial registrada",
     items: [
       {
-        name: "Middle Developer Front\u00a0End\u00a0— JavaScript & React",
+        name: "Middle Developer Front\u00a0End JavaScript\u00a0-\u00a0React",
         issuer: "ADA School",
         url: "https://innova.learn.ada-school.org/certifications/682beee15399469ed776b1b1",
       },
