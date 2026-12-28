@@ -411,6 +411,10 @@
   color: var(--color-tinta3);
 }
 
+.cert-action {
+  margin-top: 6px;
+}
+
 .cert-name {
   font-weight: 600;
   font-size: 16px;
@@ -423,8 +427,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  /* En móvil sale 14 px a la izquierda: en reposo, el texto queda alineado con el título. */
-  margin: 6px 0 0 -14px;
+  /* En móvil, en reposo, sale 14 px a la izquierda para que el texto quede alineado con el título. */
+  margin-left: -14px;
   padding: 8px 14px;
   border-radius: 4px;
   color: var(--color-obs);
@@ -463,6 +467,7 @@ a.cert-row:focus-visible {
   }
 
   .cert-button {
+    margin-left: 0;
     background-color: var(--color-bone);
     font-weight: 600;
   }
@@ -482,6 +487,7 @@ a.cert-row:focus-visible {
     }
 
     .cert-button {
+      margin-left: 0;
       background-color: var(--color-bone);
       font-weight: 600;
     }
@@ -537,10 +543,11 @@ a.cert-row:focus-visible {
   .cert-head > :last-child {
     grid-area: action;
     justify-self: end;
+    margin-top: 0;
   }
 
   .cert-button {
-    margin: 0;
+    margin-left: 0;
   }
 }
 
@@ -548,6 +555,13 @@ a.cert-row:focus-visible {
 @media (width >= 768px) {
   .cert-table {
     margin-inline: -22px;
+  }
+}
+
+/* Aquí la fila termina a 2 px del borde de la ventana: el contorno de foco va por dentro para verse completo. */
+@media (768px <= width < 1264px) {
+  a.cert-row:focus-visible {
+    outline-offset: -3px;
   }
 }
 

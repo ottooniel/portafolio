@@ -194,10 +194,10 @@ Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos
 - Certificaciones: tabla editorial a todo el ancho de la columna, sobre `bone`, con divisores de 1 px (`obs` al 12 %). Es una `<ul>`; el encabezado de columnas es decorativo (`aria-hidden`).
   - Desde 1200 px: columnas de 150 px, flexible y 180 px, con separación de 24 px. Filas de 76 px como mínimo, padding de 22 px y radio 4. Encabezado `EMISOR | CERTIFICACIÓN | CREDENCIAL` en mono 11 px, mayúsculas, tracking 0.08em, `tinta3`, con borde inferior `obs` al 18 %.
   - De 640 a 1199 px: el emisor va sobre el título y la credencial a la derecha (160 px). El encabezado muestra solo las dos últimas columnas.
-  - Debajo de 640 px: sin encabezado; emisor, título y enlace apilados, con padding de 20 × 16 px.
+  - Debajo de 640 px: sin encabezado; emisor, título y enlace apilados, con padding de 20 × 16 px y 12 px entre el título y la credencial. En reposo, "Ver credencial" queda alineado con el título; al invertirse la fila, lo que se alinea es su fondo.
   - Desde 768 px la tabla sale 22 px a cada lado, para que el emisor quede alineado con "NIU Solutions".
   - Emisor en mono 13 px `tinta3`; título en Inter 600 de 16 px `obs`, sin partir "Front End"; "Ver credencial ↗" en Inter 500 de 13.5 px, padding 8 × 14 px.
-  - Con enlace, toda la fila es un `<a>`. En hover (solo con `(hover: hover)`) y con foco visible se invierte en 180 ms: fondo `obs`, título `ink`, emisor `soft`, y "Ver credencial" con fondo `bone` y peso 600, sin cambiar de ancho.
+  - Con enlace, toda la fila es un `<a>`. En hover (solo con `(hover: hover)`) y con foco visible se invierte en 180 ms: fondo `obs`, título `ink`, emisor `soft`, y "Ver credencial" con fondo `bone` y peso 600, sin cambiar de ancho. De 768 a 1263 px el contorno de foco va por dentro de la fila, porque por fuera no cabe.
   - Sin enlace, la fila es texto, sin hover, y muestra "Credencial registrada" en mono 12 px `tinta3`.
 
 ## Sobre mí (`03 //`, banda clara)
