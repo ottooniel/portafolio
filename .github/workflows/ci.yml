@@ -32,7 +32,7 @@ jobs:
 
       # Audita el export estático (out/) con lighthouserc.json; el reporte queda como artefacto.
       - name: Lighthouse
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@v13
         with:
           configPath: ./lighthouserc.json
           uploadArtifacts: true
