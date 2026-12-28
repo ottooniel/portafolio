@@ -18,6 +18,7 @@
   --color-bone: #f5f4f0;
   --color-tinta: #111113;
   --color-tinta2: #52525b;
+  --color-tinta3: #6b6a66;
   --color-line: #e4e4e7;
   --color-danger: #f87171;
   --color-danger-text: #fca5a5;
@@ -377,6 +378,204 @@
   transition:
     opacity 0.8s cubic-bezier(0.2, 0.75, 0.15, 1),
     translate 0.8s cubic-bezier(0.2, 0.75, 0.15, 1);
+}
+
+/*
+ * Tabla de certificaciones (diseno.md → Experiencia).
+ * Móvil: apilada. Desde 640 px: emisor sobre el título y credencial a la derecha. Desde 1200 px: tres columnas.
+ */
+.cert-table {
+  border-top: 1px solid color-mix(in srgb, var(--color-obs) 12%, transparent);
+}
+
+.cert-head {
+  display: none;
+}
+
+.cert-item {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-obs) 12%, transparent);
+}
+
+.cert-row {
+  display: grid;
+  gap: 6px;
+  align-items: center;
+  min-height: 76px;
+  padding: 20px 16px;
+  border-radius: 4px;
+  color: var(--color-obs);
+}
+
+.cert-issuer,
+.cert-action {
+  color: var(--color-tinta3);
+}
+
+.cert-action {
+  margin-top: 6px;
+}
+
+.cert-name {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.cert-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* En móvil, en reposo, sale 14 px a la izquierda para que el texto quede alineado con el título. */
+  margin-left: -14px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  color: var(--color-obs);
+  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* La copia oculta en peso 600 reserva el ancho: el botón no cambia de tamaño en hover. */
+.cert-label {
+  display: inline-grid;
+}
+
+.cert-label::after {
+  content: attr(data-label) / "";
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+}
+
+a.cert-row,
+a.cert-row :is(.cert-issuer, .cert-button) {
+  transition:
+    background-color 180ms,
+    color 180ms;
+}
+
+a.cert-row:focus-visible {
+  background-color: var(--color-obs);
+  color: var(--color-ink);
+
+  .cert-issuer {
+    color: var(--color-soft);
+  }
+
+  .cert-button {
+    margin-left: 0;
+    background-color: var(--color-bone);
+    font-weight: 600;
+  }
+}
+
+.cert-item:has(a:focus-visible) {
+  border-bottom-color: transparent;
+}
+
+@media (hover: hover) {
+  a.cert-row:hover {
+    background-color: var(--color-obs);
+    color: var(--color-ink);
+
+    .cert-issuer {
+      color: var(--color-soft);
+    }
+
+    .cert-button {
+      margin-left: 0;
+      background-color: var(--color-bone);
+      font-weight: 600;
+    }
+  }
+
+  .cert-item:has(a:hover) {
+    border-bottom-color: transparent;
+  }
+}
+
+@media (width >= 640px) {
+  .cert-table {
+    border-top: 0;
+  }
+
+  .cert-head,
+  .cert-row {
+    display: grid;
+    grid-template: "issuer action" "name action" / minmax(0, 1fr) 160px;
+    gap: 4px 20px;
+  }
+
+  .cert-row {
+    padding: 22px;
+  }
+
+  .cert-head {
+    grid-template: "name action" / minmax(0, 1fr) 160px;
+    padding: 0 22px 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-obs) 18%, transparent);
+    color: var(--color-tinta3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cert-head > :first-child {
+    display: none;
+  }
+
+  .cert-issuer {
+    grid-area: issuer;
+  }
+
+  .cert-name,
+  .cert-head > :nth-child(2) {
+    grid-area: name;
+  }
+
+  .cert-action,
+  .cert-head > :last-child {
+    grid-area: action;
+    justify-self: end;
+    margin-top: 0;
+  }
+
+  .cert-button {
+    margin-left: 0;
+  }
+}
+
+/* La fila sale 22 px a cada lado: el emisor queda alineado con "NIU Solutions". */
+@media (width >= 768px) {
+  .cert-table {
+    margin-inline: -22px;
+  }
+}
+
+/* Aquí la fila termina a 2 px del borde de la ventana: el contorno de foco va por dentro para verse completo. */
+@media (768px <= width < 1264px) {
+  a.cert-row:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+@media (width >= 1200px) {
+  .cert-head,
+  .cert-row {
+    grid-template: "issuer name action" / 150px minmax(0, 1fr) 180px;
+    gap: 24px;
+  }
+
+  .cert-head > :first-child {
+    display: block;
+    grid-area: issuer;
+  }
 }
 
 /*

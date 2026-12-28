@@ -34,23 +34,39 @@ function When({ children, note }: { children: React.ReactNode; note: string }) {
   );
 }
 
-function Certification({ name, issuer, url }: { name: string; issuer: string; url?: string }) {
+type CertificationItem = { name: string; issuer: string; url?: string };
+
+// Con `url`, toda la fila es el enlace y se invierte. Sin `url` no hay credencial pública: es texto.
+function Certification({ name, issuer, url }: CertificationItem) {
+  const { linkLabel, noLinkLabel, newTabNote } = experience.certifications;
+  const text = (
+    <>
+      <span className="cert-issuer mono">{issuer}</span>
+      <span className="cert-name">{name}</span>
+    </>
+  );
+
+  if (!url) {
+    return (
+      <div className="cert-row">
+        {text}
+        <span className="cert-action mono-meta">{noLinkLabel}</span>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex h-full flex-col rounded-[12px] border border-line bg-white p-5">
-      <p className="mono-meta text-tinta2">{issuer}</p>
-      <p className="body mt-2 mb-2 leading-snug font-semibold text-balance text-tinta">{name}</p>
-      {url && (
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ui group mt-auto -mb-2 inline-flex min-h-11 items-center gap-1.5 self-start text-[14px] text-tinta transition-colors duration-200 hover:text-accent"
-        >
-          {experience.certifications.linkLabel}
+    <a href={url} target="_blank" rel="noopener noreferrer" className="cert-row">
+      {text}
+      <span className="cert-action">
+        <span className="cert-button">
+          <span className="cert-label" data-label={linkLabel}>
+            {linkLabel}
+          </span>
           <svg
             aria-hidden="true"
             viewBox="0 0 16 16"
-            className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="size-[15px] shrink-0"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
@@ -58,10 +74,10 @@ function Certification({ name, issuer, url }: { name: string; issuer: string; ur
             <path d="M4 12 12 4" />
             <path d="M6.5 4H12v5.5" />
           </svg>
-          <span className="sr-only"> de {name} (se abre en otra pestaña)</span>
-        </a>
-      )}
-    </div>
+          <span className="sr-only"> {newTabNote}</span>
+        </span>
+      </span>
+    </a>
   );
 }
 
@@ -95,18 +111,26 @@ export default function Experience() {
             </div>
           </Reveal>
 
-          {/* Aquí el reveal va en cada tarjeta, escalonado, y no en la entrada. */}
-          <li className={item}>
+          <Reveal as="li" className={item}>
             <Marker last />
             <h3 className={`${date} md:pr-10 md:text-right`}>{certifications.label}</h3>
-            <ul className="grid max-w-[812px] gap-5 sm:grid-cols-2 md:pl-8">
-              {certifications.items.map((certification, i) => (
-                <Reveal key={certification.name} as="li" delay={(i % 2) * 80}>
-                  <Certification {...certification} />
-                </Reveal>
-              ))}
-            </ul>
-          </li>
+            <div className="md:pl-8">
+              <div className="cert-table">
+                <div className="cert-head" aria-hidden="true">
+                  <span>{certifications.columns.issuer}</span>
+                  <span>{certifications.columns.name}</span>
+                  <span>{certifications.columns.credential}</span>
+                </div>
+                <ul>
+                  {certifications.items.map((certification) => (
+                    <li key={certification.name} className="cert-item">
+                      <Certification {...certification} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Reveal>
         </ol>
       </div>
     </section>

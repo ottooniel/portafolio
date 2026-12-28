@@ -218,12 +218,12 @@ Los tres modales llevan los rótulos "Arquitectura" y "Decisión clave". Los de 
 - Ingeniería en Sistemas de Información y Ciencias de la Computación
 - Universidad Mariano Gálvez de Guatemala
 
-**Certificaciones** (nombre · emisor; con credencial pública, la tarjeta lleva `Ver credencial ↗`):
+**Certificaciones** (nombre · emisor; con credencial pública, la fila lleva `Ver credencial ↗`; sin ella, `Credencial registrada`). Columnas: Emisor · Certificación · Credencial.
 
-- Middle Developer Front End JavaScript - React · ADA School — https://innova.learn.ada-school.org/certifications/682beee15399469ed776b1b1
+- Middle Developer Front End — JavaScript & React · ADA School — https://innova.learn.ada-school.org/certifications/682beee15399469ed776b1b1
 - Registered Scrum Basics · Scrum Inc. (sin enlace: no hay credencial pública)
 - Desarrollo de software con Claude Code · DataCamp — https://www.datacamp.com/completed/statement-of-accomplishment/course/1fffbd277d68e277f0eb9a760f487241b6fa2984
-- Software Development with Cursor · DataCamp — https://www.datacamp.com/completed/statement-of-accomplishment/course/14f5c07fa48141b6cc8fdf45686c1dd4b2bf226a
+- Desarrollo de software con Cursor · DataCamp — https://www.datacamp.com/completed/statement-of-accomplishment/course/14f5c07fa48141b6cc8fdf45686c1dd4b2bf226a
 
 Criterio: solo lo que respalda el perfil (React/JavaScript, trabajo en equipo con Scrum y desarrollo con herramientas de IA). Fuera: cursos introductorios de Cisco, "ISC2 Candidate" (no es una certificación) y Angular 17 (no es parte del stack). Más adelante se puede agregar cualquier otra que apunte al mismo perfil.
 
