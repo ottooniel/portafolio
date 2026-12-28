@@ -26,9 +26,10 @@ Aprobado por Ottoniel el 2026-11-13. Si hay que cambiar el orden o el alcance de
 - [x] Fase 7.8 — Experiencia y Sobre mí
 - [x] Fase 7.9 — Contacto, 404 y limpieza
 - [x] Fase 7.10 — Fichas de los portales
+- [x] Fase 7.11 — Tabla de certificaciones
 - [ ] Fase 8 — Despliegue y release v1.0.0
 
-Las fases 0 a 7.3 están cerradas y describen el sitio hasta la v6. Se conservan como historial: donde contradigan a las fases 7.4 a 7.10, a `diseno.md` v7 o a `contenido.md`, mandan estos últimos.
+Las fases 0 a 7.3 están cerradas y describen el sitio hasta la v6. Se conservan como historial: donde contradigan a las fases 7.4 a 7.11, a `diseno.md` v7 o a `contenido.md`, mandan estos últimos.
 
 ## Reglas comunes a todas las fases
 
@@ -357,10 +358,22 @@ Para todas:
   - La tarjeta y el modal de Echo se ven igual que antes.
   - Confidencialidad: solo los datos de los portales aprobados por Ottoniel.
 
+### Fase 7.11 — Tabla de certificaciones
+
+- **Objetivo:** cambiar las tarjetas de certificaciones por una tabla editorial.
+- **Entra:** la tabla de `diseno.md` → Experiencia, el token `tinta3` y los títulos nuevos de `contenido.md`.
+- **No entra:** certificaciones nuevas, dependencias ni cambios en el resto de Experiencia.
+- **Rama / PR:** `feat/tabla-certificaciones` · `feat: cambiar certificaciones a tabla editorial`
+- **Criterios de aceptación:**
+  - Tres filas abren su credencial en otra pestaña; Registered Scrum Basics no es clicable.
+  - En hover y con foco la fila se invierte y "Ver credencial" no cambia de ancho.
+  - Desde 768 px, el emisor queda alineado con "NIU Solutions".
+  - Sin desborde horizontal a 320, 390, 640, 768, 1024, 1200 y 1440 px. axe sin errores en reposo, en hover y con foco.
+
 ## Fase 8 — Despliegue y release v1.0.0
 
 - **Objetivo:** producción en Vercel y primera versión etiquetada.
-- **Cuándo:** después de la fase 7.10. La v1.0.0 sale ya con el rediseño oscuro.
+- **Cuándo:** después de la fase 7.11. La v1.0.0 sale ya con el rediseño oscuro.
 - **Entra:** `CHANGELOG.md` (formato Keep a Changelog, escrito a mano), `package.json` a `1.0.0`, `metadataBase` con la URL final, casillas del plan completas. El `README.md` ya se reescribió junto con los docs de la v7; aquí solo se revisa.
 - **No entra:** quitar el `noindex` (decisión aparte de Ottoniel, irá como PR `feat:` propio y v1.1.0), dominio propio si no está definido, inglés.
 - **Rama / PR:** `chore/release-1.0.0` · `chore: preparar release v1.0.0`

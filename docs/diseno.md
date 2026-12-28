@@ -19,7 +19,7 @@ La v7 reemplaza por completo a la v6 (azul marino, video de circuitos y filas ed
 ## Decisiones base
 
 - Referencia: herramienta de ingeniería sobria, mate y plana. **Sin glows, sin degradados de color y sin sombras**, salvo la sombra leve del encabezado sobre la banda clara. El vidrio (`backdrop-blur`) es solo el del encabezado y, mínimo, el del botón del video de Echo.
-- El azul es un acento puntual: puntos de estado, pestaña activa, foco, el punto de "OM." y el hover de "Ver credencial". Nunca como relleno de botones ni fondos.
+- El azul es un acento puntual: puntos de estado, pestaña activa, foco, y el punto de "OM.". Nunca como relleno de botones ni fondos.
 - Un solo CTA primario por sección, en blanco hueso.
 - Animar solo `transform` y `opacity`; los cambios de hover pueden animar color.
 
@@ -39,6 +39,7 @@ Se definen en `@theme` de Tailwind (`globals.css`). Ningún componente lleva un 
 | `bone` | `#F5F4F0` | Fondo de la banda clara y relleno del CTA |
 | `tinta` | `#111113` | Texto principal sobre claro |
 | `tinta2` | `#52525B` | Texto secundario sobre claro |
+| `tinta3` | `#6B6A66` | Encabezado, emisor y "Credencial registrada" de la tabla de certificaciones |
 | `line` | `#E4E4E7` | Bordes y hairlines sobre claro |
 | `accent` | `#2563EB` | Acento puntual y contorno de foco |
 | `danger` | `#F87171` | Borde de un campo con error |
@@ -55,7 +56,7 @@ Contraste calculado (WCAG 2.1):
 | `soft` sobre `obs` / `card` / `lift` | 7.7 / 7.2 / 6.8 |
 | `meta` sobre `obs` / `card` | 5.0 / 4.7 |
 | `meta` sobre `lift` | 4.4: no llega a 4.5. En la paleta y el modal, los metadatos van en `soft` |
-| `tinta` / `tinta2` sobre `bone` | 17.1 / 7.0 |
+| `tinta` / `tinta2` / `tinta3` sobre `bone` | 17.1 / 7.0 / 4.9 |
 | `accent` sobre `bone` / blanco | 4.7 / 5.2: sirve para texto |
 | `accent` sobre `obs` / `card` / `lift` | 3.8 / 3.6 / 3.4: solo para gráficos y foco, **nunca para texto** |
 | Borde de campo (blanco 38 %) sobre `obs` | 3.5 |
@@ -91,7 +92,7 @@ Las cifras usan `tabular-nums`. Títulos con `text-wrap: balance` y párrafos co
 
 - Contenedor: máx. 1240 px, centrado, padding lateral 16 px (24 px desde 640 px).
 - Padding superior de sección: 96 px (128 px desde 768 px). Inferior de Proyectos y Sobre mí: 112 px (160 px desde 768 px). Sobre mí arranca a 56 / 80 px de Experiencia, porque comparten banda. Contacto cierra con 40 px.
-- Radios: tarjetas, encabezado, paleta y modal 16 px; paneles internos y campos 12 px; chips 6 px; botones en píldora.
+- Radios: tarjetas, encabezado, paleta y modal 16 px; paneles internos y campos 12 px; chips 6 px; filas de certificaciones 4 px; botones en píldora.
 - Separación entre tarjetas: 20 px.
 - Puntos de quiebre de Tailwind: 640, 768 y 1024 px.
 - Grano mate: capa fija a pantalla completa, `pointer-events: none`, ruido SVG de 160 px, opacidad 0.045 y `mix-blend-mode: overlay`. Si baja el Lighthouse de rendimiento de 90, es lo primero que se quita.
@@ -190,7 +191,14 @@ Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos
 - La banda clara (`bone`) envuelve Experiencia y Sobre mí, sin corte entre ellas.
 - Línea de tiempo en `<ol>`: desde 768 px, columna de 220 px con la fecha a la derecha, línea vertical de 1 px `line` y nodo circular de 11 px con borde `tinta` de 2 px. En móvil, la línea queda a la izquierda y la fecha encima del contenido. 48 px entre entradas; la última no lleva línea.
 - NIU Solutions: empresa en `title-2`, cargo en 15 px 500, texto en `tinta2` (máx. 640 px) y chips claros.
-- Certificaciones: tarjetas blancas en 2 columnas desde 640 px (máx. 780 px), borde `line`, radio 12, padding 20 px. Emisor en mono 12 px, nombre en Inter 600 de 16 px (interlineado 1.375, líneas equilibradas) y "Ver credencial ↗" al pie. La que no tiene enlace se muestra sin esa línea.
+- Certificaciones: tabla editorial a todo el ancho de la columna, sobre `bone`, con divisores de 1 px (`obs` al 12 %). Es una `<ul>`; el encabezado de columnas es decorativo (`aria-hidden`).
+  - Desde 1200 px: columnas de 150 px, flexible y 180 px, con separación de 24 px. Filas de 76 px como mínimo, padding de 22 px y radio 4. Encabezado `EMISOR | CERTIFICACIÓN | CREDENCIAL` en mono 11 px, mayúsculas, tracking 0.08em, `tinta3`, con borde inferior `obs` al 18 %.
+  - De 640 a 1199 px: el emisor va sobre el título y la credencial a la derecha (160 px). El encabezado muestra solo las dos últimas columnas.
+  - Debajo de 640 px: sin encabezado; emisor, título y enlace apilados, con padding de 20 × 16 px.
+  - Desde 768 px la tabla sale 22 px a cada lado, para que el emisor quede alineado con "NIU Solutions".
+  - Emisor en mono 13 px `tinta3`; título en Inter 600 de 16 px `obs`, sin partir "Front End"; "Ver credencial ↗" en Inter 500 de 13.5 px, padding 8 × 14 px.
+  - Con enlace, toda la fila es un `<a>`. En hover (solo con `(hover: hover)`) y con foco visible se invierte en 180 ms: fondo `obs`, título `ink`, emisor `soft`, y "Ver credencial" con fondo `bone` y peso 600, sin cambiar de ancho.
+  - Sin enlace, la fila es texto, sin hover, y muestra "Credencial registrada" en mono 12 px `tinta3`.
 
 ## Sobre mí (`03 //`, banda clara)
 

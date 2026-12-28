@@ -135,11 +135,14 @@ export const experience = {
   },
   certifications: {
     label: "Certificaciones",
+    columns: { issuer: "Emisor", name: "Certificación", credential: "Credencial" },
     linkLabel: "Ver credencial",
-    // Sin `url` no hay credencial pública: la tarjeta va sin enlace.
+    newTabNote: "(se abre en otra pestaña)",
+    // Sin `url` no hay credencial pública: la fila va sin enlace y muestra este texto.
+    noLinkLabel: "Credencial registrada",
     items: [
       {
-        name: "Middle Developer Front End JavaScript - React",
+        name: "Middle Developer Front\u00a0End\u00a0— JavaScript & React",
         issuer: "ADA School",
         url: "https://innova.learn.ada-school.org/certifications/682beee15399469ed776b1b1",
       },
@@ -150,7 +153,7 @@ export const experience = {
         url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/1fffbd277d68e277f0eb9a760f487241b6fa2984",
       },
       {
-        name: "Software Development with Cursor",
+        name: "Desarrollo de software con Cursor",
         issuer: "DataCamp",
         url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/14f5c07fa48141b6cc8fdf45686c1dd4b2bf226a",
       },
