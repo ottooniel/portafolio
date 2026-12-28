@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { navLinks, palette, social } from "@/content/site";
+import { useScrollFade } from "./useScrollFade";
 
 type Command = {
   id: string;
@@ -12,6 +13,8 @@ type Command = {
   href?: string;
   external?: boolean;
   action?: "copy-email";
+  // Solo aparece al buscar: no ocupa lugar en la lista inicial.
+  searchOnly?: boolean;
 };
 
 const commands: Command[] = [
@@ -22,6 +25,14 @@ const commands: Command[] = [
     hint: palette.hints[link.id as keyof typeof palette.hints],
     href: link.href,
   })),
+  {
+    id: "certificaciones",
+    group: palette.groups.go,
+    label: palette.certifications,
+    hint: palette.hints.experiencia,
+    href: "/#certificaciones",
+    searchOnly: true,
+  },
   {
     id: "copy-email",
     group: palette.groups.actions,
@@ -113,11 +124,12 @@ export default function CommandPalette() {
   const listId = useId();
   const labelId = useId();
   const inputId = useId();
+  const listFade = useScrollFade("y");
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
   const filtered = useMemo(() => {
     const needle = fold(query.trim());
-    if (!needle) return commands;
+    if (!needle) return commands.filter((command) => !command.searchOnly);
     return commands.filter((command) => fold(`${command.label} ${command.hint} ${command.group}`).includes(needle));
   }, [query]);
 
@@ -185,6 +197,11 @@ export default function CommandPalette() {
     if (!command) return;
     document.getElementById(`${listId}-${command.id}`)?.scrollIntoView({ block: "nearest" });
   }, [active, filtered, listId]);
+
+  // La lista vuelve arriba al abrir y al buscar: la opción elegida es la primera.
+  useEffect(() => {
+    document.getElementById(listId)?.scrollTo(0, 0);
+  }, [open, query, listId]);
 
   const groups = useMemo(() => {
     const order = [palette.groups.go, palette.groups.actions, palette.groups.links];
@@ -288,7 +305,7 @@ export default function CommandPalette() {
               </button>
             </div>
           ) : (
-            <div id={listId} role="listbox" className="max-h-[52vh] overflow-y-auto py-2">
+            <div ref={listFade} id={listId} role="listbox" className="scroll-fade-y max-h-[52vh] scroll-py-8 overflow-y-auto py-2 pointer-coarse:max-h-[58vh]">
               {groups.map(({ group, items }) => (
                 <div key={group} role="group" aria-label={group}>
                   <p className="mono-meta px-4 py-2 text-soft">{group}</p>
@@ -320,7 +337,7 @@ export default function CommandPalette() {
           )}
         </div>
 
-        <div className="flex flex-wrap gap-4 border-t border-white/10 px-4 py-3 mono-meta text-[11px] text-soft">
+        <div className="flex flex-wrap gap-4 border-t pointer-coarse:hidden border-white/10 px-4 py-3 mono-meta text-[11px] text-soft">
           <span>{palette.help.move}</span>
           <span>{palette.help.open}</span>
           <span>{palette.help.close}</span>
