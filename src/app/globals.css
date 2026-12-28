@@ -372,6 +372,11 @@
   translate: 0 22px;
 }
 
+/* Un ancla dentro de un bloque aún oculto: el salto descuenta los 22 px que el bloque va a subir. */
+.reveal:not(.is-visible) .scroll-mt-24 {
+  scroll-margin-top: calc(96px + 22px);
+}
+
 .reveal.is-visible {
   opacity: 1;
   translate: 0 0;
@@ -387,11 +392,12 @@
   --fade-end: 0px;
 }
 
-.scroll-fade-x {
+/* La máscara va solo cuando hay algo que desvanecer: en Windows cambia el suavizado del texto. */
+.scroll-fade-x:is([data-fade-start], [data-fade-end]) {
   mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
 }
 
-.scroll-fade-y {
+.scroll-fade-y:is([data-fade-start], [data-fade-end]) {
   mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
 }
 

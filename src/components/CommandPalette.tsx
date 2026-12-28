@@ -198,6 +198,11 @@ export default function CommandPalette() {
     document.getElementById(`${listId}-${command.id}`)?.scrollIntoView({ block: "nearest" });
   }, [active, filtered, listId]);
 
+  // La lista vuelve arriba al abrir y al buscar: la opción elegida es la primera.
+  useEffect(() => {
+    document.getElementById(listId)?.scrollTo(0, 0);
+  }, [open, query, listId]);
+
   const groups = useMemo(() => {
     const order = [palette.groups.go, palette.groups.actions, palette.groups.links];
     return order
