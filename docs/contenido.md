@@ -27,12 +27,13 @@ Fuente única de textos del sitio, según el rediseño v7 (prototipo aprobado el
 - Paleta, campo: "Buscar sección o acción…"
 - Paleta, cerrar: `Esc`, con `aria-label` "Esc, cerrar paleta"
 - Grupos y comandos:
-  - Ir a: las cuatro secciones
+  - Ir a: las cuatro secciones. Solo al buscar: `Certificaciones`
   - Acciones: `Copiar correo`
   - Enlaces: `Abrir GitHub` · `Abrir LinkedIn` · `Abrir Radar Guatecompras`
 - Pistas de la paleta, a la derecha de cada fila:
   - Proyectos: `01 //`
   - Experiencia: `02 //`
+  - Certificaciones: `02 //`
   - Sobre mí: `03 //`
   - Contacto: `04 //`
   - Copiar correo: `ottonielm64@gmail.com`

@@ -122,12 +122,12 @@ Las cifras usan `tabular-nums`. Títulos con `text-wrap: balance` y párrafos co
 ### Paleta de comandos
 
 - Se abre con el botón y con ⌘K / Ctrl + K; el mismo atajo la cierra.
-- Panel `lift`, máx. 560 px, radio 16, a 12vh del borde superior, sobre un velo negro al 60 %. Se desplaza la lista, con alto máximo de 52vh; la página no.
+- Panel `lift`, máx. 560 px, radio 16, a 12vh del borde superior, sobre un velo negro al 60 %. Se desplaza la lista, con alto máximo de 52vh (58vh en pantallas táctiles, sin el pie); la página no. Si queda contenido por desplazar, ese borde de la lista se desvanece en 32 px.
 - Campo de búsqueda de 16 px con el foco puesto al abrir. Filtra sin distinguir tildes ni mayúsculas. A la derecha, el botón `Esc` con `gap-3`; debajo de 640 px la fila usa padding horizontal de 12 px. Hover de `Esc` en 150 ms, solo con `(hover: hover)`: borde blanco 22 %, fondo blanco 6 % y texto `ink`.
-- Grupos: "Ir a" (las cuatro secciones), "Acciones" (Copiar correo) y "Enlaces" (GitHub, LinkedIn y Radar Guatecompras). Filas de 46 px con ícono, nombre y pista en mono.
+- Grupos: "Ir a" (las cuatro secciones), "Acciones" (Copiar correo) y "Enlaces" (GitHub, LinkedIn y Radar Guatecompras). Al buscar aparece también "Certificaciones", dentro de "Ir a"; no está en la lista inicial. Filas de 46 px con ícono, nombre y pista en mono.
 - Teclado: ↑ ↓, Inicio, Fin, Enter y Esc. Patrón `combobox` + `listbox` con `aria-activedescendant`. Al cerrar, el foco vuelve a donde estaba.
 - Sin resultados: mensaje y botón "Ver todos los comandos".
-- Pie con las teclas en mono 11 px.
+- Pie con las teclas en mono 11 px. No aparece en pantallas táctiles (`pointer: coarse`).
 - Copiar el correo muestra un aviso flotante abajo al centro durante 2.2 s, en una región `aria-live="polite"` montada en `document.body`: fondo `lift`, borde blanco 14 %, texto `ink`, sin sombra.
 
 ## Hero
@@ -149,7 +149,7 @@ Dos tarjetas en 12 columnas desde 1024 px: Radar ocupa 7 y banguat-mcp 5. Debajo
 
 **Panel de Radar:**
 - Contenedor `obs`, borde blanco 10 %, radio 12. Barra superior con dos puntos grises, el dominio y la marca `MCP` con punto azul.
-- Cuatro pestañas (`tablist`) de 44 px: Abiertos, Adjudicados, Compradoras y Proveedores. La activa va en `ink` con una línea azul de 2 px. Se recorren con ← → Inicio y Fin. Si no caben, la fila se desplaza en horizontal y la pestaña elegida queda completa a la vista.
+- Cuatro pestañas (`tablist`) de 44 px: Abiertos, Adjudicados, Compradoras y Proveedores. La activa va en `ink` con una línea azul de 2 px. Se recorren con ← → Inicio y Fin. Si no caben, la fila se desplaza en horizontal, la pestaña elegida queda completa a la vista y el lado con más pestañas se desvanece en 32 px. Debajo de 640 px, cada pestaña usa padding de 8 px (12 px desde ahí).
 - La pestaña muestra la cifra (`figure`), su nombre y una nota. Debajo, las cuatro cifras en una cuadrícula de 2 columnas (4 desde 640 px), con la activa en `card`.
 - Al pie, la fuente **y la fecha de los datos** en mono 11 px. Las cifras son fijas en el contenido, no se consultan en vivo.
 

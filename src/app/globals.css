@@ -380,6 +380,29 @@
     translate 0.8s cubic-bezier(0.2, 0.75, 0.15, 1);
 }
 
+/* Lista de la paleta y pestañas de Radar: el lado con contenido oculto se desvanece en 32 px (useScrollFade.ts). */
+.scroll-fade-x,
+.scroll-fade-y {
+  --fade-start: 0px;
+  --fade-end: 0px;
+}
+
+.scroll-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+
+.scroll-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+
+[data-fade-start] {
+  --fade-start: 32px;
+}
+
+[data-fade-end] {
+  --fade-end: 32px;
+}
+
 /*
  * Tabla de certificaciones (diseno.md → Experiencia).
  * Móvil: apilada. Desde 640 px: emisor sobre el título y credencial a la derecha. Desde 1200 px: tres columnas.

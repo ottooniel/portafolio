@@ -63,6 +63,7 @@ export const palette = {
     linkedin: "linkedin.com/in/ottoniel-menendez",
     radar: "radarguatecompras.com",
   },
+  certifications: "Certificaciones",
   copyEmail: "Copiar correo",
   github: "Abrir GitHub",
   linkedin: "Abrir LinkedIn",

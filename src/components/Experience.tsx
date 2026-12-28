@@ -113,7 +113,7 @@ export default function Experience() {
 
           <Reveal as="li" className={item}>
             <Marker last />
-            <h3 className={`${date} md:pr-10 md:text-right`}>{certifications.label}</h3>
+            <h3 id="certificaciones" className={`${date} scroll-mt-24 md:pr-10 md:text-right`}>{certifications.label}</h3>
             <div className="md:pl-8">
               <div className="cert-table">
                 <div className="cert-head" aria-hidden="true">
