@@ -115,7 +115,6 @@ function CommandIcon({ command }: { command: Command }) {
 export default function CommandPalette() {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const lastFocus = useRef<HTMLElement | null>(null);
   const fromKeyboard = useRef(false);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -136,7 +135,6 @@ export default function CommandPalette() {
   const openPalette = () => {
     // Con un detalle de proyecto abierto, ⌘K lo cierra: si no, "Ir a" movería la página detrás del modal.
     document.querySelectorAll<HTMLDialogElement>("dialog[open]").forEach((other) => other.close());
-    lastFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setQuery("");
     setActive(0);
     dialog.current?.showModal();
@@ -220,7 +218,11 @@ export default function CommandPalette() {
         aria-label={palette.openLabel}
         aria-haspopup="dialog"
         aria-expanded={open}
-        onClick={openPalette}
+        onClick={(event) => {
+          // WebKit no enfoca los botones al hacer clic, y el foco vuelve a donde estaba al abrir.
+          event.currentTarget.focus({ preventScroll: true });
+          openPalette();
+        }}
         className="palette-btn inline-flex min-h-11 items-center gap-2 rounded-full border px-3 mono"
       >
         <SearchIcon />
@@ -231,10 +233,8 @@ export default function CommandPalette() {
       <dialog
         ref={dialog}
         aria-labelledby={labelId}
-        onClose={() => {
-          setOpen(false);
-          lastFocus.current?.focus();
-        }}
+        // El foco lo devuelve el navegador al cerrar. Enfocar aquí llega tarde: deshace el salto de "Ir a".
+        onClose={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === dialog.current) closePalette();
         }}
