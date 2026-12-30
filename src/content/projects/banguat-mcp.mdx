@@ -7,6 +7,26 @@ export const meta = {
     { label: "Repositorio", href: "https://github.com/ottooniel/banguat-mcp" },
     { label: "npm", href: "https://www.npmjs.com/package/banguat-mcp" },
   ],
+  role: "Lo hice solo, del cliente SOAP a la publicación en npm, con agentes de IA como herramienta de desarrollo.",
+  problem: "El euro llega como 1.0988 (USD por euro) y el peso mexicano como 19.02 (pesos por USD), datos del 20 nov. 2026. Un agente que lea la cifra tal cual diría que el euro está a Q1.10, cuando estaba a unos Q8.40.",
+  features: [
+    ["Dólar", "Referencia del día y serie histórica, con resumen y puntos diarios, semanales o mensuales."],
+    ["Otras monedas", "Quetzales por unidad y serie entre dos fechas."],
+    ["Conversión", "Un monto a quetzales o desde quetzales."],
+    ["Catálogo", "Las monedas que publica el servicio, con su código."],
+  ],
+  architecture: [
+    ["Protocolo", "MCP por stdio: corre con npx en la máquina de quien lo usa."],
+    ["Fuente", "Servicio SOAP del Banco de Guatemala, con 10 segundos de espera como máximo."],
+    ["Caché", "En memoria: 1 hora para el dato del día y 24 horas para las series."],
+    ["Pruebas", "Vitest sobre respuestas reales del servicio guardadas en el repositorio."],
+  ],
+  decision: "Convertir a quetzales según la convención de cada moneda: euro, libra y DEG vienen en USD por unidad; el resto, en unidades por USD. La conversión usa la referencia del dólar de la misma fecha o, si falta, la anterior más cercana.",
+  discarded: "Exponer la cotización del SOAP tal cual, como hacía la primera versión. Al probarla contra el servicio real apareció el error del euro.",
+  result: "Publicado en npm y en el registro oficial de MCP (versión 1.0.2), open source con licencia MIT. Directorios como mcprush y M8ven lo indexaron solos a los pocos días. M8ven reportó una dependencia vulnerable y anotaciones faltantes; lo corregí en la 1.0.2: npm audit quedó en 0 vulnerabilidades y las 6 herramientas declaran sus anotaciones completas.",
+  proof: [
+    { label: "Cambios de la 1.0.2", href: "https://github.com/ottooniel/banguat-mcp/compare/1ddce8e5...816d9aa0" },
+  ],
   // Herramientas del paquete 1.0.2 y respuestas de su README, recortadas (docs/contenido.md).
   panel: {
     type: "terminal",
@@ -59,4 +79,4 @@ export const meta = {
   },
 };
 
-Servidor MCP por stdio con 6 herramientas sobre el servicio SOAP del Banco de Guatemala, con caché.
+El Banco de Guatemala cotiza contra el dólar y con dos convenciones. Hice solo un servidor MCP que responde en quetzales; está publicado en npm.

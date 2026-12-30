@@ -7,6 +7,26 @@ export const meta = {
     { label: "radarguatecompras.com", href: "https://radarguatecompras.com" },
     { label: "Repositorio", href: "https://github.com/ottooniel/radar-guatecompras" },
   ],
+  role: "Lo hice solo, de la carga de datos a la interfaz, con agentes de IA como herramienta de desarrollo.",
+  problem: "Quien vende al Estado necesita encontrar concursos abiertos, y quien analiza las compras, verlas en conjunto. La consulta en vivo de OCDS devuelve un proceso a la vez, y solo si ya conoces su código.",
+  features: [
+    ["Oportunidades", "Compras abiertas para ofertar, con buscador, filtros y el detalle de cada una."],
+    ["Análisis", "Compras adjudicadas con cifras, proveedores y compras cercanas, con descarga en CSV."],
+    ["Alertas", "Un correo por la mañana con las compras abiertas nuevas de tu alerta, solo si hay."],
+    ["Servidor MCP", "Seis herramientas para consultar las compras desde un asistente de IA."],
+  ],
+  architecture: [
+    ["Carga", "Un ETL diario en GitHub Actions aplana los datos OCDS con DuckDB y los carga a la base."],
+    ["Datos", "Postgres en Supabase."],
+    ["Web", "Next.js en Vercel: las páginas y la API JSON."],
+    ["MCP", "Lee los datos por la API pública, sin base de datos ni secretos."],
+  ],
+  decision: "Cargar cada día los datos abiertos OCDS en mi propia base Postgres. La web, las alertas y el MCP usan esos mismos datos.",
+  discarded: "Depender de la consulta en vivo de OCDS: sirve para actualizar un detalle, no para buscar ni descubrir concursos nuevos.",
+  result: "En producción en radarguatecompras.com, con carga diaria de datos abiertos, alertas por correo y un servidor MCP publicado en npm y en el MCP Registry.",
+  proof: [
+    { label: "MCP en npm", href: "https://www.npmjs.com/package/radar-guatecompras-mcp" },
+  ],
   // Las cuatro cifras y la fecha de `source` se actualizan juntas, nunca una sola (docs/contenido.md).
   panel: {
     type: "radar",
@@ -24,4 +44,4 @@ export const meta = {
   },
 };
 
-Plataforma de datos públicos OCDS de compras del Estado de Guatemala, con servidor MCP para asistentes de IA.
+La consulta en vivo de los datos abiertos de compras no permite buscar: pide el código de cada proceso. Hice solo una plataforma para encontrarlos y analizarlos, en producción y con carga diaria.

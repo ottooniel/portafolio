@@ -4,7 +4,8 @@ export const meta = {
   tag: "NIU Solutions · Sector financiero · Proyecto privado",
   flow: ["Búsqueda de clientes", "Vista 360 + historial", "Ticket + seguimiento"],
   stack: ["HubL", "JavaScript", "Serverless", "HubDB"],
-  summary: "Portal interno con el que los agentes de atención identifican a un cliente, consultan su información en una sola vista y registran cada gestión como un ticket con seguimiento.",
+  role: "Desarrollé casi todo el portal: frontend, funciones serverless, formularios en HubDB, administración y permisos. Otro desarrollador me apoyó en algunas fases. Trabajé con liderazgo de proyecto y directamente con el equipo de negocio del cliente.",
+  problem: "Los agentes de atención necesitaban identificar a un cliente, consultar su información en una sola vista y registrar cada gestión como un ticket con seguimiento.",
   features: [
     ["Vista 360", "Datos, notas e historial de tickets de una persona o empresa en una sola pantalla."],
     ["Tickets", "Registro en tres pasos: clasificación, campos según el asunto y confirmación."],
@@ -18,6 +19,8 @@ export const meta = {
     ["Permisos", "Lo que cada persona ve y puede hacer depende de su rol."],
   ],
   decision: "La clasificación, los campos y sus opciones se configuran en HubDB, así negocio cambia el formulario sin tocar código.",
+  discarded: "Definir los formularios en código: cada cambio de negocio habría requerido un desarrollador y un despliegue.",
+  result: "Está en uso por los agentes de atención. Negocio ya cambia los formularios desde HubDB sin pedir un desarrollador.",
 };
 
-Portal interno de atención al cliente: búsqueda, vista 360 de personas y empresas, y tickets con formularios dinámicos que se arman desde HubDB.
+Los agentes de atención necesitaban ver a cada cliente y registrar sus gestiones en un solo lugar. Desarrollé casi todo el portal; está en uso y negocio cambia los formularios sin pedir un desarrollador.

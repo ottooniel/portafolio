@@ -63,14 +63,17 @@ En v7 este marquee reemplaza la sección Stack. Cada tarjeta de proyecto lleva a
 
 - H2: Proyectos
 - Nota: Productos propios en producción y trabajo de cliente.
-- Orden: Radar Guatecompras y banguat-mcp (insignia); Portal 360, Echo y Portal para agentes de campo (bento).
+- Orden: Radar Guatecompras y banguat-mcp (insignia); Portal 360, Portal para agentes de campo y Echo (bento). Echo va al final, como extra.
+- Cada caso abre, en la tarjeta y en el modal, con el mismo resumen de 2 o 3 líneas (en escritorio): el problema, el rol de Ottoniel y el resultado.
+- El modal de cada caso sigue este orden: Mi rol · Problema · Qué incluye · Arquitectura · Decisión clave · Qué descarté · Resultado. Echo no es un caso: conserva su detalle corto.
+- Roles, alternativas descartadas y resultados son los que dio Ottoniel el 30 de diciembre de 2026. Lo que no se sabe se deja fuera; nunca se rellena.
 - Nombre accesible de los chips: "Tecnologías de {proyecto}".
 - "Este portafolio" sale de la lista en v7. Su prueba de proceso queda en la línea "Cómo trabajo" de Sobre mí.
 
 ### Radar Guatecompras
 
 - Meta: Producto propio · En producción · radarguatecompras.com
-- Descripción: Plataforma de datos públicos OCDS de compras del Estado de Guatemala, con servidor MCP para asistentes de IA.
+- Descripción: La consulta en vivo de los datos abiertos de compras no permite buscar: pide el código de cada proceso. Hice solo una plataforma para encontrarlos y analizarlos, en producción y con carga diaria.
 - Chips: Next.js · OCDS · MCP
 - Enlaces: `radarguatecompras.com ↗` → https://radarguatecompras.com · `Repositorio ↗` → https://github.com/ottooniel/radar-guatecompras
 
@@ -88,10 +91,29 @@ Panel, con datos al 22 de diciembre de 2026:
 - Las cuatro cifras y la fecha se actualizan juntas, nunca una sola.
 - Nombres accesibles: pestañas, "Indicadores de Radar Guatecompras"; cuadrícula de cifras, "Todos los indicadores".
 
+Modal:
+- Resumen: el mismo texto de la tarjeta.
+- Mi rol: Lo hice solo, de la carga de datos a la interfaz, con agentes de IA como herramienta de desarrollo.
+- Problema: Quien vende al Estado necesita encontrar concursos abiertos, y quien analiza las compras, verlas en conjunto. La consulta en vivo de OCDS devuelve un proceso a la vez, y solo si ya conoces su código.
+- Qué incluye:
+  - Oportunidades → Compras abiertas para ofertar, con buscador, filtros y el detalle de cada una.
+  - Análisis → Compras adjudicadas con cifras, proveedores y compras cercanas, con descarga en CSV.
+  - Alertas → Un correo por la mañana con las compras abiertas nuevas de tu alerta, solo si hay.
+  - Servidor MCP → Seis herramientas para consultar las compras desde un asistente de IA.
+- Arquitectura:
+  - Carga → Un ETL diario en GitHub Actions aplana los datos OCDS con DuckDB y los carga a la base.
+  - Datos → Postgres en Supabase.
+  - Web → Next.js en Vercel: las páginas y la API JSON.
+  - MCP → Lee los datos por la API pública, sin base de datos ni secretos.
+- Decisión clave: Cargar cada día los datos abiertos OCDS en mi propia base Postgres. La web, las alertas y el MCP usan esos mismos datos.
+- Qué descarté: Depender de la consulta en vivo de OCDS: sirve para actualizar un detalle, no para buscar ni descubrir concursos nuevos.
+- Resultado: En producción en radarguatecompras.com, con carga diaria de datos abiertos, alertas por correo y un servidor MCP publicado en npm y en el MCP Registry.
+- Enlaces: los de la tarjeta y `MCP en npm ↗` → https://www.npmjs.com/package/radar-guatecompras-mcp
+
 ### banguat-mcp
 
 - Meta: Open Source · npm & MCP Registry
-- Descripción: Servidor MCP por stdio con 6 herramientas sobre el servicio SOAP del Banco de Guatemala, con caché.
+- Descripción: El Banco de Guatemala cotiza contra el dólar y con dos convenciones. Hice solo un servidor MCP que responde en quetzales; está publicado en npm.
 - Comando: `npx -y banguat-mcp` · botón `Copiar` → `Copiado` (si falla, `Reintentar`)
 - Chips: TypeScript · Node.js · MCP SDK · Zod · Vitest · GitHub Actions
 - Enlaces: `Repositorio ↗` → https://github.com/ottooniel/banguat-mcp · `npm ↗` → https://www.npmjs.com/package/banguat-mcp
@@ -138,16 +160,37 @@ Terminal. Los nombres de las herramientas son los del paquete 1.0.2 y las respue
 - Nombres accesibles: opciones, "Herramienta del servidor MCP"; botón en reposo, "Copiar el comando npx -y banguat-mcp". Avisos al copiar: "Comando copiado" · "No se pudo copiar".
 - Las otras tres herramientas son `tipo_cambio_moneda`, `tipo_cambio_moneda_rango` y `convertir_monto`. No existen `tipo_cambio_dia`, `tipo_cambio_rango` ni `variables_disponibles`, que aparecían en el prototipo.
 
+Modal:
+- Resumen: el mismo texto de la tarjeta.
+- Mi rol: Lo hice solo, del cliente SOAP a la publicación en npm, con agentes de IA como herramienta de desarrollo.
+- Problema: El euro llega como 1.0988 (USD por euro) y el peso mexicano como 19.02 (pesos por USD), datos del 20 nov. 2026. Un agente que lea la cifra tal cual diría que el euro está a Q1.10, cuando estaba a unos Q8.40.
+- Qué incluye:
+  - Dólar → Referencia del día y serie histórica, con resumen y puntos diarios, semanales o mensuales.
+  - Otras monedas → Quetzales por unidad y serie entre dos fechas.
+  - Conversión → Un monto a quetzales o desde quetzales.
+  - Catálogo → Las monedas que publica el servicio, con su código.
+- Arquitectura:
+  - Protocolo → MCP por stdio: corre con npx en la máquina de quien lo usa.
+  - Fuente → Servicio SOAP del Banco de Guatemala, con 10 segundos de espera como máximo.
+  - Caché → En memoria: 1 hora para el dato del día y 24 horas para las series.
+  - Pruebas → Vitest sobre respuestas reales del servicio guardadas en el repositorio.
+- Decisión clave: Convertir a quetzales según la convención de cada moneda: euro, libra y DEG vienen en USD por unidad; el resto, en unidades por USD. La conversión usa la referencia del dólar de la misma fecha o, si falta, la anterior más cercana.
+- Qué descarté: Exponer la cotización del SOAP tal cual, como hacía la primera versión. Al probarla contra el servicio real apareció el error del euro.
+- Resultado: Publicado en npm y en el registro oficial de MCP (versión 1.0.2), open source con licencia MIT. Directorios como mcprush y M8ven lo indexaron solos a los pocos días. M8ven reportó una dependencia vulnerable y anotaciones faltantes; lo corregí en la 1.0.2: npm audit quedó en 0 vulnerabilidades y las 6 herramientas declaran sus anotaciones completas.
+- Enlaces: los de la tarjeta y `Cambios de la 1.0.2 ↗` → https://github.com/ottooniel/banguat-mcp/compare/1ddce8e5...816d9aa0
+
 ### Portal 360
 
 - Flujo: Búsqueda de clientes → Vista 360 + historial → Ticket + seguimiento
 - Meta: NIU Solutions · Sector financiero · Proyecto privado
-- Texto: Portal interno de atención al cliente: búsqueda, vista 360 de personas y empresas, y tickets con formularios dinámicos que se arman desde HubDB.
+- Texto: Los agentes de atención necesitaban ver a cada cliente y registrar sus gestiones en un solo lugar. Desarrollé casi todo el portal; está en uso y negocio cambia los formularios sin pedir un desarrollador.
 - Chips: HubL · JavaScript · Serverless · HubDB
 - Botón: `Ver detalle →`
 
 Modal:
-- Resumen: Portal interno con el que los agentes de atención identifican a un cliente, consultan su información en una sola vista y registran cada gestión como un ticket con seguimiento.
+- Resumen: el mismo texto de la tarjeta.
+- Mi rol: Desarrollé casi todo el portal: frontend, funciones serverless, formularios en HubDB, administración y permisos. Otro desarrollador me apoyó en algunas fases. Trabajé con liderazgo de proyecto y directamente con el equipo de negocio del cliente.
+- Problema: Los agentes de atención necesitaban identificar a un cliente, consultar su información en una sola vista y registrar cada gestión como un ticket con seguimiento.
 - Qué incluye:
   - Vista 360 → Datos, notas e historial de tickets de una persona o empresa en una sola pantalla.
   - Tickets → Registro en tres pasos: clasificación, campos según el asunto y confirmación.
@@ -159,18 +202,22 @@ Modal:
   - Datos → Clientes y tickets en HubSpot; configuración de formularios en HubDB.
   - Permisos → Lo que cada persona ve y puede hacer depende de su rol.
 - Decisión clave: La clasificación, los campos y sus opciones se configuran en HubDB, así negocio cambia el formulario sin tocar código.
+- Qué descarté: Definir los formularios en código: cada cambio de negocio habría requerido un desarrollador y un despliegue.
+- Resultado: Está en uso por los agentes de atención. Negocio ya cambia los formularios desde HubDB sin pedir un desarrollador.
 - Nota: Proyecto privado de cliente: sin capturas ni demo pública.
 
 ### Portal para agentes de campo
 
 - Flujo: Plan de visitas → Mapa + ruta → Visita + formulario
 - Meta: NIU Solutions · Proyecto privado
-- Texto: Portal para equipos en campo: agenda de visitas, mapa de clientes y sucursales, formularios de visita y cotizador, con permisos por rol.
+- Texto: Los planes y las visitas de los equipos en campo se llevaban a mano. Como parte de un equipo, desarrollé visitas, mapas, supervisión y administración de un portal que hoy está en uso.
 - Chips: HubL · JavaScript · Serverless · HubDB · APIs de Google
 - Botón: `Ver detalle →`
 
 Modal:
-- Resumen: Portal web con el que los equipos en campo planifican sus visitas, ubican a sus clientes en el mapa y registran cada visita, con vistas de supervisión y administración.
+- Resumen: el mismo texto de la tarjeta.
+- Mi rol: Desarrollé una parte del portal: agenda, mapas, rutas y formularios de visita, además de supervisión, roles y administración. Otros desarrolladores hicieron el resto. Trabajamos con liderazgo de proyecto y diseño UX/UI.
+- Problema: Los planes y las visitas se llevaban a mano, en hojas de cálculo, papel o mensajes.
 - Qué incluye:
   - Planificación → Agenda de visitas y citas, con listados y vista general del plan.
   - Visitas → Ejecución en campo con mapa, ruta y formularios de visita y de cobranza.
@@ -184,11 +231,13 @@ Modal:
   - Lógica → Funciones serverless entre el portal y los datos de HubSpot.
   - Integración → API externa conectada con la API de HubSpot.
 - Decisión clave: Roles y permisos en HubDB para administrar accesos sin desplegar código.
+- Qué descarté: Definir los permisos en código: cada cambio de acceso habría requerido un despliegue.
+- Resultado: Está en uso por los equipos en campo.
 - Nota: Proyecto privado de cliente: sin capturas ni demo pública.
 
 ### Echo
 
-- Meta: Juego arcade · 32 KB · 0 librerías
+- Meta: Extra · Juego arcade · 32 KB · 0 librerías
 - Texto: Supervivencia en Canvas 2D y Web Audio con simulación determinista a 60 Hz.
 - Descripción accesible del video: Animación de Echo: un punto se mueve y su recorrido se convierte en ecos que lo siguen
 - Botón del video, solo con ícono. Nombre accesible: "Pausar video" mientras se reproduce y "Reproducir video" en pausa
@@ -203,7 +252,7 @@ Modal:
 - Peso → 32 KB en total.
 - Decisión clave: Simulación con paso fijo para que cada partida se reproduzca igual.
 
-Los tres modales llevan los rótulos "Arquitectura" y "Decisión clave". Los de los dos portales llevan además "Qué incluye", antes de "Arquitectura"; el de Echo no. Cada modal tiene su propio resumen, distinto del texto de la tarjeta.
+En el modal de Echo, el resumen es distinto del texto de la tarjeta.
 
 ## Experiencia
 

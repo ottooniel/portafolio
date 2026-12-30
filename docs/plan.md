@@ -27,9 +27,10 @@ Aprobado por Ottoniel el 2026-11-13. Si hay que cambiar el orden o el alcance de
 - [x] Fase 7.9 — Contacto, 404 y limpieza
 - [x] Fase 7.10 — Fichas de los portales
 - [x] Fase 7.11 — Tabla de certificaciones
+- [x] Fase 7.12 — Casos de proyecto
 - [ ] Fase 8 — Despliegue y release v1.0.0
 
-Las fases 0 a 7.3 están cerradas y describen el sitio hasta la v6. Se conservan como historial: donde contradigan a las fases 7.4 a 7.11, a `diseno.md` v7 o a `contenido.md`, mandan estos últimos.
+Las fases 0 a 7.3 están cerradas y describen el sitio hasta la v6. Se conservan como historial: donde contradigan a las fases 7.4 a 7.12, a `diseno.md` v7 o a `contenido.md`, mandan estos últimos.
 
 ## Reglas comunes a todas las fases
 
@@ -370,10 +371,21 @@ Para todas:
   - Desde 768 px, el emisor queda alineado con "NIU Solutions".
   - Sin desborde horizontal a 320, 390, 640, 768, 1024, 1200 y 1440 px. axe sin errores en reposo, en hover y con foco.
 
+### Fase 7.12 — Casos de proyecto
+
+- **Objetivo:** que cada proyecto se lea como un caso: problema, rol y resultado.
+- **Entra:** resumen nuevo en las cuatro tarjetas, detalle completo en el modal (también en Radar y banguat-mcp) y Echo al final, como extra.
+- **No entra:** cambios de paleta, tipografía o componentes visuales; quitar el `noindex` y el SEO que lo acompaña; Vercel Analytics, que va en otro PR.
+- **Rama / PR:** `feat/casos-proyecto` · `feat: reescribir los casos de proyecto`
+- **Criterios de aceptación:**
+  - Orden: Radar Guatecompras, banguat-mcp, Portal 360, Portal para agentes de campo y Echo.
+  - Los cuatro casos siguen el orden de bloques de `contenido.md`, sin datos que Ottoniel no haya dado.
+  - Sin desborde horizontal a 320, 390, 768, 1024 y 1440 px, ni en la página ni en los modales. axe sin errores con cada modal abierto.
+
 ## Fase 8 — Despliegue y release v1.0.0
 
 - **Objetivo:** producción en Vercel y primera versión etiquetada.
-- **Cuándo:** después de la fase 7.11. La v1.0.0 sale ya con el rediseño oscuro.
+- **Cuándo:** después de la fase 7.12. La v1.0.0 sale ya con el rediseño oscuro.
 - **Entra:** `CHANGELOG.md` (formato Keep a Changelog, escrito a mano), `package.json` a `1.0.0`, `metadataBase` con la URL final, casillas del plan completas. El `README.md` ya se reescribió junto con los docs de la v7; aquí solo se revisa.
 - **No entra:** quitar el `noindex` (decisión aparte de Ottoniel, irá como PR `feat:` propio y v1.1.0), dominio propio si no está definido, inglés.
 - **Rama / PR:** `chore/release-1.0.0` · `chore: preparar release v1.0.0`

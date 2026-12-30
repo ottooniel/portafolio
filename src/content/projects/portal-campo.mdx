@@ -4,7 +4,8 @@ export const meta = {
   tag: "NIU Solutions · Proyecto privado",
   flow: ["Plan de visitas", "Mapa + ruta", "Visita + formulario"],
   stack: ["HubL", "JavaScript", "Serverless", "HubDB", "APIs de Google"],
-  summary: "Portal web con el que los equipos en campo planifican sus visitas, ubican a sus clientes en el mapa y registran cada visita, con vistas de supervisión y administración.",
+  role: "Desarrollé una parte del portal: agenda, mapas, rutas y formularios de visita, además de supervisión, roles y administración. Otros desarrolladores hicieron el resto. Trabajamos con liderazgo de proyecto y diseño UX/UI.",
+  problem: "Los planes y las visitas se llevaban a mano, en hojas de cálculo, papel o mensajes.",
   features: [
     ["Planificación", "Agenda de visitas y citas, con listados y vista general del plan."],
     ["Visitas", "Ejecución en campo con mapa, ruta y formularios de visita y de cobranza."],
@@ -20,6 +21,8 @@ export const meta = {
     ["Integración", "API externa conectada con la API de HubSpot."],
   ],
   decision: "Roles y permisos en HubDB para administrar accesos sin desplegar código.",
+  discarded: "Definir los permisos en código: cada cambio de acceso habría requerido un despliegue.",
+  result: "Está en uso por los equipos en campo.",
 };
 
-Portal para equipos en campo: agenda de visitas, mapa de clientes y sucursales, formularios de visita y cotizador, con permisos por rol.
+Los planes y las visitas de los equipos en campo se llevaban a mano. Como parte de un equipo, desarrollé visitas, mapas, supervisión y administración de un portal que hoy está en uso.
