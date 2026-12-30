@@ -17,6 +17,8 @@ export default function ProjectDialog({
   const pressedBackdrop = useRef(false);
 
   const open = () => {
+    // WebKit no enfoca los botones al hacer clic. Con el foco aquí, el navegador lo devuelve al cerrar, también si cierra la paleta.
+    trigger.current?.focus({ preventScroll: true });
     dialog.current?.showModal();
     // El panel conserva su desplazamiento al cerrarse; cerrado no tiene caja, así que se reinicia después de abrir.
     if (panel.current) panel.current.scrollTop = 0;
