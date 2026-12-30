@@ -36,7 +36,7 @@ export default function Projects() {
                 delay={meta.kind === "echo" ? 100 : meta.kind === "map" ? 60 : 0}
                 className={
                   meta.kind === "echo"
-                    ? "md:col-span-3 lg:col-span-2 lg:row-span-2"
+                    ? "md:col-span-3 lg:col-span-2 lg:col-start-5 lg:row-span-2 lg:row-start-1"
                     : meta.kind === "form" ? "md:col-span-6 lg:col-span-4" : "md:col-span-3 lg:col-span-4"
                 }
               >

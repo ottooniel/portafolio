@@ -3,6 +3,7 @@ import BanguatTerminal from "./BanguatTerminal";
 import Card from "./Card";
 import ChipList from "./Chip";
 import ExternalLink from "./ExternalLink";
+import ProjectDetail from "./ProjectDetail";
 import RadarPanel from "./RadarPanel";
 
 export default function FlagshipCard({ meta, children }: { meta: FlagshipMeta; children: React.ReactNode }) {
@@ -25,12 +26,13 @@ export default function FlagshipCard({ meta, children }: { meta: FlagshipMeta; c
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
           <ChipList label={`Tecnologías de ${meta.title}`} items={meta.stack} />
-          <div className="flex flex-wrap gap-x-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             {meta.links.map((link) => (
               <ExternalLink key={link.href} href={link.href}>
                 {link.label}
               </ExternalLink>
             ))}
+            <ProjectDetail meta={meta}>{children}</ProjectDetail>
           </div>
         </div>
       </article>

@@ -24,24 +24,32 @@ export type TerminalData = {
   note: string;
 };
 
-// Insignia (v7): el cuerpo del MDX es la descripción y `panel`, la pieza interactiva.
-export type FlagshipMeta = {
-  kind: "flagship";
+// Detalle del modal, en este orden. Lo que Ottoniel no haya confirmado se deja fuera y no se muestra.
+type ProjectDetailMeta = {
   title: string;
   tag: string;
+  // Solo si el resumen del modal es distinto del texto de la tarjeta (Echo).
+  summary?: string;
+  role?: string;
+  problem?: string;
+  features?: [string, string][];
+  architecture: [string, string][];
+  decision: string;
+  discarded?: string;
+  result?: string;
+  // Enlaces de prueba que solo van en el modal, después de los de la tarjeta.
+  proof?: ProjectLink[];
+};
+
+// Insignia (v7): el cuerpo del MDX es la descripción y `panel`, la pieza interactiva.
+export type FlagshipMeta = ProjectDetailMeta & {
+  kind: "flagship";
   stack: string[];
   links: ProjectLink[];
   panel: ({ type: "radar" } & RadarPanelData) | ({ type: "terminal" } & TerminalData);
 };
 
-export type BentoMeta = {
-  title: string;
-  tag: string;
-  summary?: string;
-  features?: [string, string][];
-  architecture: [string, string][];
-  decision: string;
-} & (
+export type BentoMeta = ProjectDetailMeta & (
   | { kind: "form" | "map"; stack: string[]; flow: [string, string, string] }
   | { kind: "echo"; links: ProjectLink[]; description: string; playLabel: string; pauseLabel: string }
 );
@@ -51,9 +59,13 @@ export type ProjectMeta = FlagshipMeta | BentoMeta;
 export const detail = {
   open: "Ver detalle",
   close: "Cerrar",
+  role: "Mi rol",
+  problem: "Problema",
   features: "Qué incluye",
   architecture: "Arquitectura",
   decision: "Decisión clave",
+  discarded: "Qué descarté",
+  result: "Resultado",
   privateNote: "Proyecto privado de cliente: sin capturas ni demo pública.",
 };
 
@@ -64,6 +76,6 @@ export const projects = [
   { meta: radarGuatecompras, Body: RadarGuatecompras },
   { meta: banguatMcp, Body: BanguatMcp },
   { meta: portal360, Body: Portal360 },
-  { meta: echo, Body: Echo },
   { meta: portalCampo, Body: PortalCampo },
+  { meta: echo, Body: Echo },
 ];

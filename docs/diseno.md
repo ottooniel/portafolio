@@ -145,7 +145,7 @@ Las cifras usan `tabular-nums`. Títulos con `text-wrap: balance` y párrafos co
 
 ### Insignia
 
-Dos tarjetas en 12 columnas desde 1024 px: Radar ocupa 7 y banguat-mcp 5. Debajo, una columna. Padding 20 / 28 px y separación interna 24 px. Cada una lleva meta en mono 12 px, H3, descripción en `soft`, panel interactivo, chips y enlaces.
+Dos tarjetas en 12 columnas desde 1024 px: Radar ocupa 7 y banguat-mcp 5. Debajo, una columna. Padding 20 / 28 px y separación interna 24 px. Cada una lleva meta en mono 12 px, H3, descripción en `soft`, panel interactivo, chips, enlaces y "Ver detalle →".
 
 **Panel de Radar:**
 - Contenedor `obs`, borde blanco 10 %, radio 12. Barra superior con dos puntos grises, el dominio y la marca `MCP` con punto azul.
@@ -165,8 +165,8 @@ Cuadrícula de 6 columnas desde 768 px, a 20 px de las insignia:
 | Tarjeta | 768–1023 px | Desde 1024 px |
 |---|---|---|
 | Portal 360 | 6 columnas | 4 columnas |
-| Echo | 3 columnas | 2 columnas, 2 filas de alto |
 | Portal para agentes de campo | 3 columnas | 4 columnas |
+| Echo | 3 columnas | 2 columnas a la derecha, 2 filas de alto |
 
 Padding 20 / 24 px y separación 20 px. Cada tarjeta lleva meta, H3 `title-2`, texto, visual y, al pie, los chips y "Ver detalle →". Echo cambia los chips por los enlaces "Jugar" y "Repositorio".
 
@@ -179,8 +179,8 @@ Los visuales de los portales son dibujos propios: nunca capturas, marca ni datos
 ### Modal de detalle
 
 - Panel `lift`, máx. 640 px, radio 16, alto máximo 88dvh con desplazamiento interno, padding 24 / 32 px, sobre un velo negro al 65 %. En móvil sale desde abajo a todo el ancho, con radio solo arriba.
-- Meta, título (`h2`), botón de cerrar de 44 px, resumen, "Qué incluye" (opcional), "Arquitectura", un recuadro `obs` con "Decisión clave" y, según el proyecto, enlaces o la nota de proyecto privado.
-- "Qué incluye" y "Arquitectura" usan la misma lista: `dl` con hairlines y etiqueta de 112 px. "Qué incluye" solo aparece si el proyecto lo define: lo llevan los dos portales, Echo no.
+- Meta, título (`h2`), botón de cerrar de 44 px, resumen, "Mi rol", "Problema", "Qué incluye", "Arquitectura", un recuadro `obs` con "Decisión clave" y "Qué descarté", "Resultado" y, según el proyecto, enlaces o la nota de proyecto privado.
+- "Qué incluye" y "Arquitectura" usan la misma lista: `dl` con hairlines y etiqueta de 112 px. "Mi rol", "Problema" y "Resultado" son un párrafo bajo su rótulo. Un bloque sin contenido no aparece: Echo solo lleva "Arquitectura" y "Decisión clave".
 - La barra de desplazamiento va dentro del borde y de las esquinas redondeadas del panel.
 - Se prefiere `<dialog>` nativo con `showModal()`, como ya hacía el menú móvil: da foco atrapado y Esc sin código propio. Se cierra también con el velo. Un arrastre que empieza dentro del panel no lo cierra. El foco entra en "Cerrar" y vuelve al botón que lo abrió.
 - Entra como en el prototipo: `opacity` 0 → 1 y 14 px hacia arriba en 0.4 s.

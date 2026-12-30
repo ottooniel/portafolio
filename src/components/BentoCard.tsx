@@ -1,9 +1,9 @@
-import { detail, type BentoMeta } from "@/content/projects";
+import type { BentoMeta } from "@/content/projects";
 import Card from "./Card";
 import ChipList from "./Chip";
 import EchoTrailer from "./EchoTrailer";
 import ExternalLink from "./ExternalLink";
-import ProjectDialog from "./ProjectDialog";
+import ProjectDetail from "./ProjectDetail";
 
 function ProjectFlow({ steps }: { steps: string[] }) {
   return (
@@ -34,24 +34,7 @@ function ProjectFlow({ steps }: { steps: string[] }) {
   );
 }
 
-function DetailList({ title, items }: { title: string; items: [string, string][] }) {
-  return (
-    <>
-      <h3 className="mono-meta mt-6 mb-2 text-soft">{title}</h3>
-      <dl className="divide-y divide-white/10 border-y border-white/10">
-        {items.map(([label, value]) => (
-          <div key={label} className="grid gap-1 py-3 sm:grid-cols-[112px_1fr] sm:gap-6">
-            <dt className="mono-meta text-soft">{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </>
-  );
-}
-
 export default function BentoCard({ meta, children }: { meta: BentoMeta; children: React.ReactNode }) {
-  const titleId = `detail-${meta.kind}`;
   const links = meta.kind === "echo" && (
     <div className="flex flex-wrap gap-x-5">
       {meta.links.map(({ href, label }) => <ExternalLink key={href} href={href}>{label}</ExternalLink>)}
@@ -72,29 +55,7 @@ export default function BentoCard({ meta, children }: { meta: BentoMeta; childre
       )}
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
         {meta.kind === "echo" ? links : <ChipList label={`Tecnologías de ${meta.title}`} items={meta.stack} />}
-        <ProjectDialog
-          titleId={titleId}
-          openLabel={detail.open}
-          closeLabel={detail.close}
-          heading={
-            <div>
-              <p className="mono-meta mb-2 text-soft">{meta.tag}</p>
-              <h2 id={titleId} className="title-modal">{meta.title}</h2>
-            </div>
-          }
-        >
-          <div className="text-soft">{meta.summary ?? children}</div>
-          {meta.features && <DetailList title={detail.features} items={meta.features} />}
-          <DetailList title={detail.architecture} items={meta.architecture} />
-          <div className="mt-6 mb-5 rounded-xl border border-white/10 bg-obs p-4">
-            <h3 className="mono-meta mb-1 flex items-center gap-2 text-soft">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-              {detail.decision}
-            </h3>
-            <p>{meta.decision}</p>
-          </div>
-          {links || <p className="mono-meta text-soft">{detail.privateNote}</p>}
-        </ProjectDialog>
+        <ProjectDetail meta={meta}>{children}</ProjectDetail>
       </div>
     </Card>
   );
