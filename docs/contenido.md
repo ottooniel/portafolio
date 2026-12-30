@@ -73,7 +73,7 @@ En v7 este marquee reemplaza la sección Stack. Cada tarjeta de proyecto lleva a
 ### Radar Guatecompras
 
 - Meta: Producto propio · En producción · radarguatecompras.com
-- Descripción: La consulta en vivo de los datos abiertos de compras no permite buscar: pide el código de cada proceso. Hice solo una plataforma para encontrarlos y analizarlos, en producción y con carga diaria.
+- Descripción: La consulta en vivo de los datos abiertos de compras no permite buscar: pide el código de cada proceso. Desarrollé por mi cuenta una plataforma para encontrarlos y analizarlos, en producción y con carga diaria.
 - Chips: Next.js · OCDS · MCP
 - Enlaces: `radarguatecompras.com ↗` → https://radarguatecompras.com · `Repositorio ↗` → https://github.com/ottooniel/radar-guatecompras
 
@@ -113,7 +113,7 @@ Modal:
 ### banguat-mcp
 
 - Meta: Open Source · npm & MCP Registry
-- Descripción: El Banco de Guatemala cotiza contra el dólar y con dos convenciones. Hice solo un servidor MCP que responde en quetzales; está publicado en npm.
+- Descripción: El Banco de Guatemala cotiza contra el dólar y con dos convenciones. Desarrollé por mi cuenta un servidor MCP que responde en quetzales; está en npm.
 - Comando: `npx -y banguat-mcp` · botón `Copiar` → `Copiado` (si falla, `Reintentar`)
 - Chips: TypeScript · Node.js · MCP SDK · Zod · Vitest · GitHub Actions
 - Enlaces: `Repositorio ↗` → https://github.com/ottooniel/banguat-mcp · `npm ↗` → https://www.npmjs.com/package/banguat-mcp
@@ -183,7 +183,7 @@ Modal:
 
 - Flujo: Búsqueda de clientes → Vista 360 + historial → Ticket + seguimiento
 - Meta: NIU Solutions · Sector financiero · Proyecto privado
-- Texto: Los agentes de atención necesitaban ver a cada cliente y registrar sus gestiones en un solo lugar. Desarrollé casi todo el portal; está en uso y negocio cambia los formularios sin pedir un desarrollador.
+- Texto: Los agentes de atención necesitaban ver a cada cliente y registrar sus gestiones en un solo lugar. Desarrollé casi todo el portal; está en uso y el equipo de negocio cambia los formularios sin un desarrollador.
 - Chips: HubL · JavaScript · Serverless · HubDB
 - Botón: `Ver detalle →`
 
@@ -203,7 +203,7 @@ Modal:
   - Permisos → Lo que cada persona ve y puede hacer depende de su rol.
 - Decisión clave: La clasificación, los campos y sus opciones se configuran en HubDB, así negocio cambia el formulario sin tocar código.
 - Qué descarté: Definir los formularios en código: cada cambio de negocio habría requerido un desarrollador y un despliegue.
-- Resultado: Está en uso por los agentes de atención. Negocio ya cambia los formularios desde HubDB sin pedir un desarrollador.
+- Resultado: Está en uso por los agentes de atención. El equipo de negocio ya cambia los formularios desde HubDB sin ayuda de un desarrollador.
 - Nota: Proyecto privado de cliente: sin capturas ni demo pública.
 
 ### Portal para agentes de campo
