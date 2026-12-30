@@ -12,8 +12,15 @@ export default function ProjectDialog({
   children: React.ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const pressedBackdrop = useRef(false);
+
+  const open = () => {
+    dialog.current?.showModal();
+    // El panel conserva su desplazamiento al cerrarse; cerrado no tiene caja, así que se reinicia después de abrir.
+    if (panel.current) panel.current.scrollTop = 0;
+  };
 
   return (
     <>
@@ -21,7 +28,7 @@ export default function ProjectDialog({
         ref={trigger}
         type="button"
         aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}
+        onClick={open}
         className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-sm font-medium text-ink transition-colors hover:border-white/40 hover:bg-white/4"
       >
         {openLabel} <span aria-hidden="true">→</span>
@@ -40,7 +47,7 @@ export default function ProjectDialog({
         className="mx-auto mt-auto mb-0 w-full max-w-[640px] overflow-hidden rounded-t-2xl bg-lift p-0 text-ink backdrop:bg-black/65 open:animate-swap open:[animation-duration:400ms] sm:my-auto sm:rounded-2xl"
       >
         {/* Se desplaza el panel interior: así la barra queda dentro del borde y de las esquinas redondeadas. */}
-        <div className="body max-h-[88dvh] overflow-y-auto overscroll-contain rounded-[inherit] border border-white/10 p-6 sm:p-8">
+        <div ref={panel} className="body max-h-[88dvh] overflow-y-auto overscroll-contain rounded-[inherit] border border-white/10 p-6 sm:p-8">
           <div className="mb-4 flex items-start justify-between gap-4">
             {heading}
             <button
